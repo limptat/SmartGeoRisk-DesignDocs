@@ -1,0 +1,28 @@
+/* Live-preview helpers for the docs page. The components themselves are drawn by preview.css,
+   which build_css.py compiles from platform/src/styles.css, so previews always look like platform.
+   This file only adds what Tailwind's preflight would (in the base layer, so platform's component and
+   utility classes win) and the preview layout. Developers never see it. */
+
+/* ── Base (a small part of Tailwind's preflight) ─────────────────────────── */
+@layer base {
+  *, ::before, ::after { box-sizing: border-box; }
+  body { margin: 0; line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  button { margin: 0; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; }
+  /* Inside a preview: Tailwind's preflight, as platform's pages have it */
+  .ex-preview :where(*, ::before, ::after) { margin: 0; padding: 0; border: 0 solid; }
+  .ex-preview :where(h1, h2, h3, h4, h5, h6) { font-size: inherit; font-weight: inherit; }
+  .ex-preview :where(ol, ul, menu) { list-style: none; }
+  .ex-preview :where(a) { color: inherit; text-decoration: inherit; }
+  .ex-preview :where(img, svg, video, canvas) { display: block; vertical-align: middle; }
+  .ex-preview :where(button, input, select, optgroup, textarea) { font: inherit; letter-spacing: inherit; color: inherit; border-radius: 0; background-color: transparent; opacity: 1; }
+  .ex-preview :where(::placeholder) { opacity: 1; }
+  .ex-preview :where(dialog) { color: inherit; }
+}
+
+/* ── Preview layout (this design system's pages only; not needed in the app) */
+.ds-stage { padding: 24px; }
+.ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.ds-col { display: flex; flex-direction: column; gap: 16px; }
+.ds-backdrop { background: color-mix(in oklab, var(--color-abyss) 72%, var(--color-trench)); }   /* the dimmed page behind a dialog shown in place */
+[data-tip].ds-tip-open::after { opacity: 1; }
+.ds-note { margin: 0 0 12px; font-size: 12px; line-height: 16px; color: color-mix(in oklab, var(--color-ice) 60%, transparent); }

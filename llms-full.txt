@@ -1,0 +1,805 @@
+# SGR Design Kit: full reference
+
+> Design tokens, components and guidelines for building SGR screens. SGR (SmartGeoRisk AI) is ASH's offshore geohazard and marine operations platform: AI extracts knowledge from survey and geotechnical reports, ranks geohazard risk and supports vessel and anchor planning, with a full audit trail.
+
+This file is for Claude and other AI coding tools: everything in SGR Design Docs as plain text. Follow the rules first; the rest is the reference.
+
+## Rules for building SGR screens
+
+- Build screens from SGR's component classes: `.btn`, `[data-tip]`, `.toast`, `.panel`, `.tab`, `.nav-link`, `.field`, `.pill`, `.dialog`, `.mode-switch`, `.user-chip`, `.menu`, `.toggle`, `.value-box`, `.switch`, `.progress`, `.range`. Use the markup each component gives, add its variant class where it has them (for example `btn-primary`), and don't restyle the classes or rebuild them from utilities.
+- Take every colour from the SGR tokens: as Tailwind utilities (`bg-abyss`, `bg-trench`, `text-ice/70`, `border-ice/10`, `bg-sea`) or as CSS variables (`var(--color-trench)`). Never use Tailwind's default palette (`blue-500`, `gray-800`) or a hex value of your own.
+- Spacing, sizes and corners use Tailwind's standard scale on a 4px grid, as the tokens list. Controls are 40px tall (`h-10`), 32px in dense toolbars, 48px only for the one main action of an empty state.
+- Archivo (`font-sans`) for everything you read; JetBrains Mono (`font-mono`) for machine values: IDs, keys, survey references, coordinates, measurements, counters.
+- Dark mode is the default. Light mode swaps the same tokens under `data-color-mode="light"` on `<html>`, so never write a separate light colour into a component. Load `js/color-mode.js` in the `<head>`, before the stylesheet. Put `data-color-mode="dark"` on an area that must stay dark, such as video.
+- State lives in attributes, and the styles follow them: `aria-checked` on switches, `aria-selected` on tabs, `aria-current="page"` on nav links, `aria-pressed` on toggle buttons, `aria-invalid` on fields, and `disabled`. Bind your framework's state to these attributes.
+- One primary button (`btn-primary`) per view. `btn-danger` is only for stop and delete, behind a confirmation dialog.
+- Geohazard risk always uses the risk scale (`pill-risk-low` … `pill-risk-critical`, `text-risk-*`), with its word: never `color-alert` for risk, and never colour alone.
+- Icon-only buttons need an `aria-label` and a `data-tip` tooltip with the same words. Keep the visible focus outline on everything interactive.
+- Icons come from Lucide (lucide.dev, ISC License): inline SVG line icons on a 24px grid, 2px stroke, `stroke="currentColor"`. Take any new icon from Lucide, so it matches.
+- Write the product name as SmartGeoRisk AI, or SGR for short.
+
+## Set up
+
+1. Download the SGR Design Kit (`sgr-design-kit.zip`) and unzip it.
+2. With Tailwind CSS v4, use `tailwind/styles.css` as the main CSS file: it already imports Tailwind. Without Tailwind, link `css/sgr.css` instead.
+3. Put `fonts/` and `img/` in the static folder (`public/` in most frameworks).
+4. Load `js/color-mode.js` in the `<head>`, before the stylesheet, so the page never flashes the wrong mode.
+
+## Brand
+
+- **Name:** SmartGeoRisk AI; SGR for short. An ASH product
+- **Tagline:** Decide on solid ground
+- **Look:** Seabed Risk Intelligence: a slate survey chart, contours and hex-ranked risk, with the ASH blues for plans and signal
+- **Personality:** Evidence-led, precise, calm, decisive, industrial
+- **Modes:** Dark by default, with a light mode for bright rooms and printed maps
+
+## Guidelines
+
+### Colour
+
+- Dark mode is the default and the brand's home. Light mode swaps the same tokens under `data-color-mode="light"` on `<html>`; never write a separate light colour into a component.
+- Token names describe a **role**, not a hue: `color-ice` is the text colour (near-white in dark mode, slate navy in light), `color-abyss` is the page (slate in dark, a cool paper white in light).
+- Grounds, from back to front: `color-abyss` page → `color-trench` panels and dialogs → `color-hull` menus, toasts and raised controls.
+- Text is `color-ice`. Secondary text is `color-ice` at reduced opacity: 70% for supporting lines, 60–65% for paragraphs, 50–55% for metadata. In light mode, use 72% or more for anything under 24px so it stays at least 4.5:1.
+- Hairlines and tints are `color-ice` at low opacity, never a grey: 7% panel borders, 8–10% control borders, 14% field borders; 3–6% fills on quiet buttons, 10% when pressed.
+- One primary action per view, in `color-sea` with a white label.
+- `color-electric` is for focus, selection, signal and plans drawn on the map (the anchor pattern). `color-aqua` means approved or healthy. `color-warn` means waiting or caution. `color-alert` means error or destructive.
+- **Geohazard risk has its own scale**: `color-risk-low`, `color-risk-medium`, `color-risk-high` and `color-risk-critical`. Use it for risk and nothing else, and never use `color-alert` for risk: an error is not a hazard. Risk always comes with its word (*Low*, *Medium*, *High*, *Critical*); colour is never the only signal.
+- On maps, risk cells fill with their colour at 12% (low), 18% (medium), 26% (high) and 42% (critical), with a stronger outline, so higher risk reads first.
+- Status pills put the status colour on a 10% tint of itself with a 30% border (`.pill-live`, `.pill-warn`, `.pill-alert`); risk pills do the same with a square dot (`.pill-risk-*`, `.risk-dot`).
+- `color-signature` (ASH Signature Blue) carries the brand in large moments, such as the depth behind the login map. It is too dark for text in dark mode.
+- Live dots in light mode are `#00A08E`, a brighter teal than text-safe `color-aqua`: they are marks, not text (3.27:1 on white).
+
+### Type
+
+- Two families, the same as AIROV: **Archivo** (`--font-sans`) for everything, **JetBrains Mono** (`--font-mono`) for machine values: IDs, keys, survey references (*SBP line 14*), report sections (*GI report §4.2*), coordinates and measurements. Both are variable fonts in `fonts/`.
+- Archivo's width axis echoes the wide SGR wordmark: set `type-display` at `font-stretch: 125%`, `type-page-title` and `type-brand-title` at 112%. Everything else stays at 100%.
+- Weights: 400 for reading, 500 for labels and navigation, 600 for buttons and headings.
+- Headlines tighten slightly (`-0.01em`; `-0.025em` for `type-display`) and use line height 1.25 or less.
+- UI text is 14px (`type-body`); labels and pills 13px; metadata 12px. Paragraphs of explanation take line height 1.625.
+- Mono values are never truncated silently: wrap keys with `break-all` or truncate with a copy button next to them.
+
+### Space, size and shape
+
+- Everything sits on a 4px grid (the `space-*` tokens are Tailwind's steps).
+- Controls share fixed heights: `size-control` 40px for buttons, fields, value boxes and tabs; `size-control-sm` 32px in dense toolbars; `size-control-lg` 48px for the one main action of a form or an empty state, and the login fields. The app header is `size-header`, 64px.
+- Panels pad `space-5`; dialogs `space-6`. Pages use a `space-4` gutter on phones and `space-6` from 1024px.
+- Corners grow with the size of the surface: `radius-md` small controls and tooltips, `radius-lg` buttons and fields, `radius-xl` menus, toasts and findings on the map, `radius-2xl` panels and dialogs, `radius-full` pills, toggles, avatars and dots. The risk dot is the one small square (2px corners).
+- The layout works from 360px wide. Map views are built for large screens.
+
+### Surfaces and elevation
+
+- In dark mode, depth comes from the three grounds and hairlines, not shadows. Panels have a 7% `color-ice` border and no shadow.
+- Only floating layers cast shadows: `shadow-tip`, `shadow-menu`, `shadow-toast`, `shadow-dialog`. In light mode panels get the faint `shadow-panel`.
+- Findings and legends on a map are floating layers: `color-trench` at 85% with a backdrop blur, a 10% border and `shadow-xl`.
+- Dialogs dim the page with `color-abyss` at 72% and a 4px blur (light mode: slate navy at 32%).
+- Toasts and the sticky header are slightly translucent (`color-hull` at 95%, `color-abyss` at 85%) with a backdrop blur.
+
+### States
+
+- **Focus**: every interactive element shows a solid 2px `color-electric` outline with a 2px offset on keyboard focus (`:focus-visible`). Fields show focus with a `color-electric` border and a 4px ring at 15%.
+- **Hover**: raise the fill or text one step (`color-ice` 6% → 10% fill; 60% → 100% text). Primary buttons go to `#0A78F2` on hover and `#0560C9` when pressed.
+- **Current / selected**: full-strength text plus a 2px underline, `color-electric` in dark mode and `color-sea` in light (`.nav-link`, `.tab`). A selected card (a demo seat) gets a `color-electric` border and a Sea Blue tint.
+- **Disabled**: 50% opacity and a not-allowed cursor. A disabled button shows no tooltip.
+- **Invalid**: `color-alert` border and ring, with the message in words below the field. A wrong password shows one message above the form and clears the password.
+- **On / off**: `.toggle` turns `color-aqua` with the knob on the right.
+- **AI proposes, people approve**: an AI result waiting for review says so in words, in `color-electric` (*Suggested: shift 60 m north*); an approved one gets a `color-aqua` tick and who approved it (*Approved by geohazards specialist*).
+
+### Logo
+
+- Use the files in `img/`; never redraw or recolour them yourself. On white and light grounds use the colour logo `sgr-logo` (the symbol in Electric Cyan and Sea Blue, the wordmark in Sea Blue); on Signature Blue and dark grounds the reversed one, `sgr-logo-reversed` (the symbol in near-white and Electric Cyan, the wordmark in Electric Cyan).
+- Use the one-colour logos only where colour isn't possible: `sgr-logo-black` on light grounds, `sgr-logo-white` on dark grounds and photos.
+- For app icons, profile pictures and avatars, use the `sgr-icon` files: the symbol alone on a transparent square, in colour, reversed, black or white. Don't add a circle or rounded corners; the app store, the OS or the avatar slot applies its own shape.
+- Every file comes as SVG (for screens and code) and PNG (for documents, slides and places that don't take SVG).
+- The logo stacks *Smart* over *GeoRisk*, so it is compact: 64px tall on the login page (48px on phones). Where the full logo won't fit, show the symbol alone (`sgr-symbol-reversed.svg` dark, `sgr-symbol.svg` light).
+- Swap logos with the mode by placing both and toggling with `.logo-for-dark` / `.logo-for-light`.
+- `favicon.svg` is the symbol on a transparent square, for browser tabs.
+
+### Iconography
+
+- Line icons on a 24px grid, 2px stroke, round caps and joins, no fill, drawn inline as SVG with `stroke="currentColor"` so they take the text colour. They come from Lucide (lucide.dev, ISC License): take any new icon from Lucide, so it matches.
+- Default size 16px (`size-4`) beside 13–14px text, 18–20px in large buttons. A confirmation tick uses a 2.5px stroke.
+- A solid glyph only where a shape must read at a glance: the play triangle in "Run assessment".
+- Icon-only buttons always have an `aria-label` and a tooltip with the same words (`data-tip`).
+- The four seats have their own icons: layers (GIS analyst), triangle-alert (geohazards specialist), anchor (marine captain / engineer) and gauge (operations manager).
+
+## Tokens
+
+### Colour
+
+Dark is the default mode. Names match the Tailwind v4 theme in `tailwind/styles.css`, so `--color-sea` here is `bg-sea` there. Names describe a role, so in light mode `color-ice` is the dark text colour and `color-abyss` the light page.
+
+| Token | Dark | Light | Tailwind | Use |
+| --- | --- | --- | --- | --- |
+| `--color-signature` | #00338F | #00338F | `bg-signature text-signature border-signature` | ASH Signature Blue, shared with AIROV: large brand moments, such as the depth behind the login risk map, and in light mode large mono readouts on `color-trench` (11.2:1). Never text in dark mode (1.7:1 on `color-trench`). |
+| `--color-sea` | #026BE3 | #026BE3 | `bg-sea text-sea border-sea` | Sea Blue, the SGR wordmark. Fills of primary buttons (white label, 4.98:1), avatars, selected seats and the pressed mode switch in light mode; the current-page underline of `.nav-link` and `.tab` in light mode; the slider fill. Not text in dark mode (3.7:1). |
+| `--color-electric` | #00CCFF | #0079A8 | `bg-electric text-electric border-electric` | Electric Cyan. Focus outline on every control, selection, the current-page underline in dark mode, signal text, and plans drawn on the map (the anchor pattern, the scan line). As text it reads on `color-trench` and `color-hull` in both modes (4.88:1 light); on `color-abyss` in light mode it is 4.46:1, so use it there only at 24px or larger. |
+| `--color-aqua` | #45D6C5 | #00857A | `bg-aqua text-aqua border-aqua` | Aqua Teal: approved and healthy. `.pill-live`, the switched-on `.toggle`, the approved tick on a finding. Text reads on `color-trench` and `color-hull` in both modes (4.53:1 light). In light mode it misses 4.5:1 on `color-abyss` (4.14) and on its own 10% pill tint (3.97): the ASH value shared with AIROV, kept and flagged. |
+| `--color-ice` | #EEF2F6 | #0E1726 | `bg-ice text-ice border-ice` | Near-white in dark mode, slate navy in light: the text and icon colour on `color-abyss`, `color-trench` and `color-hull` (≥15:1 in both modes). At low opacity it draws every hairline (7–15%) and tint (3–10%). Secondary text is this at 55–80%. |
+| `--color-abyss` | #070B12 | #F2F5F8 | `bg-abyss text-abyss border-abyss` | Page background: slate, a little more neutral than AIROV's, so the risk colours lead (a cool paper white in light mode). Also the text colour on light fills: tooltips (on `color-ice`) and the switched-on toggle. |
+| `--color-trench` | #0D131D | #FFFFFF | `bg-trench text-trench border-trench` | Panels, dialogs and cards (`.panel`, `.dialog`), the entry panel on the login page and the findings on the map. |
+| `--color-hull` | #151D2A | #FFFFFF | `bg-hull text-hull border-hull` | Raised layers: menus, toasts, raised controls. |
+| `--color-warn` | #F5B544 | #875400 | `bg-warn text-warn border-warn` | Waiting states and warnings (`.pill-warn`, Caps Lock is on). Text reads on every surface and on its own pill tint in both modes (≥5.5:1). |
+| `--color-alert` | #FF7A85 | #C8323F | `bg-alert text-alert border-alert` | Errors and destructive actions (`.btn-danger`, `.pill-alert`, invalid fields, the wrong-password message). Text reads on every surface and its own tint in both modes (≥4.54:1). |
+| `--color-mist` | #8E9BAE | #5B6779 | `bg-mist text-mist border-mist` | Neutral metadata and seabed features on the map (pockmarks). Text reads on every surface in both modes (≥5.0:1). |
+| `--color-shade` | #000000 | rgba(14, 23, 38, 0.4) | `shadow-shade/50` | Drop-shadow colour, used through the `shadow-*` tokens. Light mode: slate navy at 40%. |
+
+### Typography
+
+`--font-sans`: "Archivo", ui-sans-serif, system-ui, sans-serif (Tailwind `font-sans`). `--font-mono`: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace (Tailwind `font-mono`).
+
+| Style | Size / line height / weight | Tailwind | Use |
+| --- | --- | --- | --- |
+| `type-display` | 4.05rem / 0.97 / 600 / -0.025em / width 125% | `text-[clamp(2.2275rem,4.6656vw,4.05rem)] font-semibold leading-[0.97] tracking-[-0.025em] [font-stretch:125%]` | Login hero headline only, at font-stretch 125%, in two lines. Fluid in the app: clamp(2.2275rem, 4.6656vw, 4.05rem); 4.05rem is its largest size. |
+| `type-page-title` | 2rem / 1.25 / 600 / -0.01em / width 112% | `text-[2rem] leading-tight font-semibold tracking-[-0.01em] [font-stretch:112%]` | The one headline of a page or empty state, at font-stretch 112%. |
+| `type-brand-title` | 1.8rem / 1.25 / 600 / -0.01em / width 112% | `text-[1.8rem] leading-tight font-semibold tracking-[-0.01em] [font-stretch:112%]` | Product name under the logo on the login panel, at font-stretch 112%. |
+| `type-title-xl` | 20px / 28px / 600 | `text-xl font-semibold` | Heading of a main work area (proposed: the study map). |
+| `type-title-lg` | 18px / 28px / 600 | `text-lg font-semibold` | Dialog titles, state headings, finding names on cards. |
+| `type-title` | 16px / 24px / 600 | `text-base font-semibold` | `.panel-title`: panel and step headings. |
+| `type-lead` | 18px / 1.625 / 400 | `text-lg leading-relaxed sm:text-xl` | Intro on the login panel, 20px from 640px wide; `color-ice` at 70%. |
+| `type-body-lg` | 16px / 1.625 / 400 | `text-base leading-relaxed` | Paragraph under a page title, `color-ice` at 65%. |
+| `type-body` | 14px / 20px / 400 | `text-sm` | Default UI text: fields, list rows, menu items (500), toasts. Explanatory paragraphs in panels and dialogs use line height 1.625. |
+| `type-button` | 14px / 20px / 600 | `text-sm font-semibold` | `.btn` labels; `.btn-sm` is 13px, `.btn-lg` 16px. |
+| `type-label` | 13px / 1.5 / 500 | `text-[13px] font-medium` | `.field-label`, `.pill` text, `.btn-sm` labels. |
+| `type-caption` | 12px / 16px / 400 | `text-xs` | Stat labels (`.eyebrow-stat`), definition labels in the account menu, tooltip text (500). |
+| `type-micro` | 11px / 1.5 / 500 | `text-[11px] font-medium` | Toggle labels (`.toggle`). |
+| `type-mono` | 13px / 1.5 / 400 | `font-mono text-[13px]` | Read-only values in `.value-box`: study IDs, API keys, survey line names. |
+| `type-mono-data` | 18px / 28px / 400 | `font-mono text-lg` | Large counters and readouts (findings, approved, survey area): `color-electric` in dark mode, `color-signature` in light. |
+| `type-mono-overlay` | 11px / 1.5 / 400 | `font-mono text-[11px] sm:text-xs` | Evidence references and measurements on the map and on findings: survey lines, report sections, scale bars. |
+
+### Spacing
+
+Tailwind's 4px scale (`--spacing: 0.25rem`). A token's number is the Tailwind step, with `_` for the point: `space-1_5` is `gap-1.5`, 6px.
+
+| Token | Value | Tailwind | Use |
+| --- | --- | --- | --- |
+| `--space-0_5` | 2px | `p-0.5` | Inset of the mode switch and the account button (`p-0.5`). |
+| `--space-1` | 4px | `p-1` | Value-box inset; gap between nav links. |
+| `--space-1_5` | 6px | `p-1.5` | Icon–label gap in `.btn-sm` and `.tab`; gap from a field label to its field; tooltip offset. |
+| `--space-2` | 8px | `p-2` | Icon–label gap in buttons and pills; gap between header controls on phones. |
+| `--space-2_5` | 10px | `p-2.5` | Menu-item padding and icon gap; toggle label padding. |
+| `--space-3` | 12px | `p-3` | Side padding of fields, `.btn-sm` and nav links; gap between cards and between dialog buttons. |
+| `--space-4` | 16px | `p-4` | Side padding of `.btn` and toasts; page gutter on phones; gap between form rows. |
+| `--space-5` | 20px | `p-5` | Panel padding (`.panel p-5`). |
+| `--space-6` | 24px | `p-6` | Dialog padding; `.btn-lg` side padding; page gutter from 1024px; gap above dialog buttons. |
+| `--space-8` | 32px | `p-8` | Gap between large page blocks. |
+| `--space-10` | 40px | `p-10` | Gap between page sections. |
+| `--space-12` | 48px | `p-12` | Gap from a page intro to its content (`mt-12`). |
+| `--space-14` | 56px | `p-14` | Top and bottom padding of a page section on phones (`py-14`). |
+| `--space-24` | 96px | `p-24` | Top and bottom padding of a page section from 1024px (`lg:py-24`). |
+
+### Size
+
+Fixed heights of controls and the header.
+
+| Token | Value | Tailwind | Use |
+| --- | --- | --- | --- |
+| `--size-toggle` | 24px | `h-6` | Height of `.toggle`. |
+| `--size-pill` | 28px | `h-7` | Height of `.pill`; avatars and mode-switch buttons. |
+| `--size-control-sm` | 32px | `h-8` | Height of `.btn-sm` (and width of `.btn-sm.btn-icon`). |
+| `--size-control` | 40px | `h-10` | Default height of `.btn`, `.field`, `.value-box` and `.tab`. |
+| `--size-control-lg` | 48px | `h-12` | Height of `.btn-lg`: the one main action of an empty state. |
+| `--size-header` | 64px | `h-16` | Height of the app header. |
+
+### Radius
+
+Tailwind v4's radius scale, same names.
+
+| Token | Value | Tailwind | Use |
+| --- | --- | --- | --- |
+| `--radius-sm` | 4px | `rounded-sm` | Focus outline of the logo link; small inline marks. |
+| `--radius-md` | 6px | `rounded-md` | `.btn-sm`, tooltips, the role chip. |
+| `--radius-lg` | 8px | `rounded-lg` | `.btn`, `.field`, `.value-box`, `.menu-item`, `.nav-link`. |
+| `--radius-xl` | 12px | `rounded-xl` | `.menu` and toasts. |
+| `--radius-2xl` | 16px | `rounded-2xl` | `.panel` and `.dialog`. |
+| `--radius-full` | 9999px | `rounded-full` | `.pill`, `.toggle`, `.mode-switch`, avatars, live dots. |
+
+### Shadow
+
+Only floating layers cast shadows. Shadow colour is `color-shade` at the strength each note gives.
+
+| Token | Dark | Light | Use |
+| --- | --- | --- | --- |
+| `--shadow-panel` | `none` | `0 1px 3px 0 rgba(11, 30, 63, 0.04), 0 1px 2px -1px rgba(11, 30, 63, 0.04)` | `.panel` in light mode (Tailwind `shadow-sm shadow-shade/10`). Dark mode separates panels with a hairline only. |
+| `--shadow-tip` | `0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3)` | `0 10px 15px -3px rgba(11, 30, 63, 0.12), 0 4px 6px -4px rgba(11, 30, 63, 0.12)` | Tooltips (`shadow-lg shadow-shade/30`). |
+| `--shadow-menu` | `0 25px 50px -12px rgba(0, 0, 0, 0.4)` | `0 20px 25px -5px rgba(11, 30, 63, 0.1), 0 8px 10px -6px rgba(11, 30, 63, 0.1)` | `.menu` (dark `shadow-2xl shadow-shade/40`, light `shadow-xl shadow-shade/25`). |
+| `--shadow-toast` | `0 25px 50px -12px rgba(0, 0, 0, 0.4)` | `0 25px 50px -12px rgba(11, 30, 63, 0.16)` | Toasts (`shadow-2xl shadow-shade/40`). |
+| `--shadow-dialog` | `0 25px 50px -12px rgba(0, 0, 0, 0.5)` | `0 25px 50px -12px rgba(11, 30, 63, 0.2)` | `.dialog` (`shadow-2xl shadow-shade/50`). |
+
+## Components
+
+Every component's classes are in `tailwind/styles.css` (with Tailwind) and `css/sgr.css` (without).
+
+### Button
+
+Buttons start, confirm and cancel things; `.btn` plus one colour variant and, if needed, a size.
+
+#### When to use
+
+- **`btn-primary`** (Sea Blue, white label): the one action the view is for. One per view.
+- **`btn-secondary`**: the other choices beside it, and the safe choice in a confirmation ("Keep study").
+- **`btn-ghost`**: quiet actions in toolbars, panels and value boxes (Copy, Show, Cancel).
+- **`btn-danger`**: actions that delete or withdraw something ("Delete study"). Always behind a confirmation dialog.
+- Sizes: default 40px (`size-control`); `btn-sm` 32px for dense toolbars; `btn-lg` 48px only for the main action of an empty state. `btn-icon` makes it square.
+
+#### Markup
+
+```html
+<button type="button" class="btn btn-primary btn-lg">
+  <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">…</svg>
+  Run assessment
+</button>
+<button type="button" class="btn btn-secondary">Keep study</button>
+<button type="button" class="btn btn-danger">Delete study</button>
+
+<!-- Icon only: aria-label and a tooltip with the same words -->
+<button type="button" class="btn btn-ghost btn-sm btn-icon" aria-label="Copy study ID" data-tip="Copy study ID">
+  <svg class="size-4" …>…</svg>
+</button>
+```
+
+#### The consumer provides
+
+A verb-first label in sentence case, an optional 16px icon (20px in `btn-lg`) before it, and `type="button"` unless it submits a form. Icon-only buttons need `aria-label` and `data-tip`. Toggle-style ghost buttons use `aria-pressed`; add `aria-pressed:bg-ice/10 aria-pressed:text-ice` for the pressed look, as SGR does.
+
+#### States
+
+Hover raises the fill one step; primary goes to `#0A78F2`, pressed `#0560C9`. Keyboard focus: 2px `color-electric` outline, 2px offset. Disabled: 50% opacity, not-allowed cursor, no tooltip.
+
+#### Don't
+
+- Don't put two primary buttons in one view, or a primary button inside a dialog that destroys something (use `btn-danger`).
+- Don't use `btn-danger` as a red "primary": it is for stop and delete only.
+
+Contrast: the white label on `#0A78F2` (hover) is 4.22:1, just under 4.5:1. That is the source value, kept; the resting state is 4.98:1.
+
+### Tooltip
+
+A short label that appears under an icon-only control on hover and keyboard focus, written in `data-tip`.
+
+#### When to use
+
+Every icon-only button gets one, with the same words as its `aria-label`. Also for a one-line explanation of a compact control ("Auto-rank: rank the risk again after each change"). Never for information the user must read to finish a task.
+
+#### Markup
+
+```html
+<button type="button" class="btn btn-ghost btn-sm btn-icon"
+        aria-label="Copy study ID" data-tip="Copy study ID">…</button>
+
+<!-- Centred under a wide control -->
+<button … data-tip="Fit the map to the study area" data-tip-center>Fit</button>
+<!-- Opens upwards, for controls near the bottom edge -->
+<button … data-tip="Clear log" data-tip-up>…</button>
+```
+
+#### Look
+
+`color-abyss` text on `color-ice` (light on dark, dark on light), 12px medium, `radius-md`, `shadow-tip`. It opens below the control, aligned to its right edge, 6px away. A disabled control shows no tooltip.
+
+### Toast
+
+A short message that confirms something happened, at the bottom centre of the screen; it leaves by itself after 3.2s.
+
+#### When to use
+
+Results of the user's own actions ("Finding approved"), and background events worth a glance. Never for errors that need a decision (use **Dialog**) or that belong to a field (use the field's error).
+
+#### Tones
+
+`toast-info` (`color-electric` icon), `toast-success` (`color-aqua` tick), `toast-alert` (`color-alert` icon). The text stays `color-ice`; only the icon carries the tone.
+
+#### Markup
+
+```html
+<div class="pointer-events-none fixed inset-x-4 bottom-6 z-[100] flex flex-col items-center gap-2" role="status" aria-live="polite">
+  <div class="flex max-w-md items-start gap-3 rounded-xl border border-ice/10 bg-hull/95 px-4 py-3 text-sm text-ice shadow-2xl shadow-shade/40 backdrop-blur">
+    <svg class="mt-px size-4 shrink-0 text-aqua" …>…</svg><span>Finding approved</span>
+  </div>
+</div>
+```
+
+#### The consumer provides
+
+One outlet per page (`role="status"`, `aria-live="polite"`) and a `toast(message, { tone, duration })` call: a small toast helper or service in whatever framework you use. Toasts rise 8px and fade in over 300ms.
+
+Toasts are built from utilities only; there is no component class.
+
+### Panel
+
+The basic container: a `color-trench` card with a 7% `color-ice` hairline and `radius-2xl` corners.
+
+#### When to use
+
+Group one topic on a page: a step, a settings block, a study's details, a findings list. Panels sit on `color-abyss`. Don't nest panels; inside a panel, separate parts with a 1px `color-ice` 7–8% rule.
+
+#### Markup
+
+```html
+<section class="panel p-5">
+  <h2 class="panel-title">Run the assessment</h2>
+  <p class="mt-1 text-sm leading-relaxed text-ice/60">AI ranks each geohazard and links it to its evidence.</p>
+</section>
+
+<!-- Stat tiles: a small label (.eyebrow-stat) over a value in the logo colours -->
+<dl class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+  <div class="panel px-4 py-3">
+    <dt class="eyebrow-stat">Findings</dt>
+    <dd class="mt-1 font-mono text-lg text-electric light:text-signature">42</dd>
+  </div>
+</dl>
+```
+
+#### The consumer provides
+
+Padding (`p-5`, 20px, is standard; `p-4` in tight side panels), a `.panel-title` heading (16px, 600) and the content. Secondary text inside is `color-ice` at 60–65%.
+
+#### Modes
+
+Dark: border only, no shadow. Light: a 10% border and the faint `shadow-panel`.
+
+### Tab
+
+Switches between views of one panel: a row of text tabs on a hairline, the selected tab underlined.
+
+#### When to use
+
+Views of the same thing: a finding's Evidence, Map and Audit trail. Not for page navigation (use **NavLink**).
+
+#### Markup
+
+```html
+<div role="tablist" aria-label="Finding" class="flex gap-5 border-b border-ice/[0.07] px-4">
+  <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="finding-evidence">Evidence</button>
+  <button type="button" role="tab" class="tab" aria-selected="true" aria-controls="finding-audit">
+    Audit trail <span class="rounded-full bg-ice/10 px-1.5 font-mono text-[11px]">14</span>
+  </button>
+</div>
+<div id="finding-audit" role="tabpanel">…</div>
+```
+
+#### The consumer provides
+
+`role="tablist"` with an `aria-label`, `aria-selected` on each tab, the panels, and arrow-key movement between tabs. A count goes in a mono 11px chip after the label.
+
+#### Look
+
+14px medium, `color-ice` at 55% (light 68%); hover and selected at full strength. The selected underline is 2px, `color-electric` in dark mode and `color-sea` in light, sitting on the list's bottom hairline.
+
+### Nav link
+
+The main navigation in the app header: full-height links, the current page in full-strength text with a 2px underline on the header's bottom edge.
+
+#### When to use
+
+Only for the top-level product areas: Studies, Geohazards, Marine ops and Reports (proposed until the app pages are designed). Use the short labels at every width. For switching views inside a page, use **Tab**.
+
+#### Markup
+
+```html
+<header class="sticky top-0 z-40 flex h-16 items-center gap-3 border-b border-ice/[0.07] bg-abyss/85 px-4 backdrop-blur-md sm:gap-6 lg:px-6">
+  <!-- logo -->
+  <nav aria-label="Main" class="flex gap-1 self-stretch">
+    <a href="/studies" class="nav-link">Studies</a>
+    <a href="/geohazards" class="nav-link" aria-current="page">Geohazards</a>
+    <a href="/marine-ops" class="nav-link">Marine ops</a>
+  </nav>
+</header>
+```
+
+#### The consumer provides
+
+The header (64px, `size-header`), and `aria-current="page"` on the current link. Most routers can set it for you: React Router `NavLink` and Vue Router `RouterLink` add it on their own, and Angular's `routerLinkActive` does with `ariaCurrentWhenActive="page"`. In SvelteKit, Astro or plain HTML, set it from the current URL.
+
+#### Look
+
+16px medium, `color-ice` at 60% (light 72%). Hover: full text and a 20% underline. Current: full text, underline `color-electric` (dark) or `color-sea` (light). Focus outline sits inside the link.
+
+### Field
+
+A single-line text input: `.field` with a `.field-label` above it, and a hint or an error below.
+
+#### When to use
+
+Any typed value: names, search, study names, notes. For a value the user only reads and copies, use **ValueBox**. For on/off, use **Toggle**.
+
+#### Markup
+
+```html
+<label class="field-label" for="studyName">Study name</label>
+<input id="studyName" class="field mt-1.5" autocomplete="off"
+       aria-describedby="studyName-hint studyName-error">
+<p id="studyName-hint" class="mt-2 text-sm text-ice/50">Shown on reports and in the audit trail.</p>
+
+<!-- On error: set aria-invalid="true" on the input and show the message -->
+<p id="studyName-error" class="mt-2 flex items-center gap-1.5 text-sm text-alert" role="alert">
+  <svg class="size-4 shrink-0" …>…</svg><span>Enter a study name to continue.</span>
+</p>
+```
+
+#### The consumer provides
+
+A visible label (never a placeholder alone), an `id` that ties label, hint and error together, `aria-invalid="true"` when the value is wrong, and an error message that says how to fix it ("Enter a study name to continue.").
+
+#### States
+
+Hover: border to 25% (light 35%). Focus: `color-electric` border plus a 4px ring at 15%. Invalid: `color-alert` border; the ring turns `color-alert` on focus. Placeholder: `color-ice` at 35% (light 55%), for examples only.
+
+#### Notes
+
+- The login page uses a larger field: 48px tall, 16px side padding, 16px text (`h-12 px-4 text-base`).
+- The hint and the error message are plain utilities, not component classes.
+
+### Pill
+
+A status label: one or two words on a 10% tint of the status colour, with a 30% border. `.live-dot` adds a pulsing dot.
+
+#### When to use
+
+- **`pill-live`** (`color-aqua`): running, approved, healthy. Add a `.live-dot` while something is running.
+- **`pill-idle`**: nothing happening yet ("Not run yet").
+- **`pill-warn`** (`color-warn`): waiting or needs attention ("Awaiting review").
+- **`pill-alert`** (`color-alert`): failed ("Ingest failed").
+- **Risk pills** (`pill-risk-low`, `pill-risk-medium`, `pill-risk-high`, `pill-risk-critical`): a geohazard's ranked risk, with a square `.risk-dot`. The square sets risk apart from the round status dot. Use them wherever a finding, a map cell or a study shows its risk, and in map legends.
+
+#### In the product
+
+- **Findings** on the login risk map, and in every findings list: the risk pill beside the finding's name (*Shallow gas* · Critical), compact (`h-6 gap-1.5 px-2 text-xs`).
+- **Run status** in the app header, after the nav (proposed): `pill-live` with a live dot and the count (*2 running*), or `pill-idle` *No runs in progress*.
+- **Operating limits** in marine operations, compact (`h-6 px-2.5 text-xs`): *Within limits* (`pill-live`), *Near limit* (`pill-warn`) or *Over limit* (`pill-alert`) against the vessel's limits. Its `title` lists the limits.
+
+#### Markup
+
+```html
+<span class="pill pill-live"><span class="live-dot"></span>Running</span>
+<span class="pill pill-warn">Awaiting review</span>
+
+<!-- Geohazard risk -->
+<span class="pill pill-risk-critical"><span class="risk-dot"></span>Critical</span>
+
+<!-- Compact, on a card -->
+<span class="pill pill-risk-high h-6 gap-1.5 px-2 text-xs"><span class="risk-dot"></span>High</span>
+<span class="pill pill-alert h-6 px-2.5 text-xs" title="Operating limits: waves 2.5 m, wind 30 kn, current 2 kn">Over limit</span>
+```
+
+#### Rules
+
+- A pill always has words; colour is never the only signal.
+- The live dot pulses a beacon ring every 2.4s; with reduced motion it stays still.
+- In light mode the dot inside `pill-live` is `#00A08E`, brighter than the text (it is a mark, not text).
+
+Contrast: in light mode `pill-live` text on its own tint is 3.97:1, under 4.5:1. That is the source value, kept and flagged; the other pills pass in both modes.
+
+### Dialog
+
+A modal on `color-trench` (`radius-2xl`, `shadow-dialog`, up to 32rem wide) over a dimmed, blurred page.
+
+#### When to use
+
+Confirm something that can't be undone ("Delete this study?"), or a short focused task (Approve a finding with a note). Not for messages that need no decision (use **Toast**).
+
+#### Markup
+
+```html
+<dialog class="dialog" aria-labelledby="end-title">
+  <form method="dialog" class="p-6">
+    <h2 id="end-title" class="text-lg font-semibold">Delete this study?</h2>
+    <p class="mt-2 text-sm leading-relaxed text-ice/65">Its findings, approvals and audit trail go for everyone on the project. The survey files you brought in stay in the data hub.</p>
+    <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+      <button value="cancel" class="btn btn-secondary" autofocus>Keep study</button>
+      <button value="end" class="btn btn-danger">Delete study</button>
+    </div>
+  </form>
+</dialog>
+```
+
+#### The consumer provides
+
+Opening it with `showModal()`, a question as the title, the consequence in the body, and two buttons: the safe choice first in the code (it gets `autofocus`, and sits on the left on wide screens, at the bottom on phones), the action last. The native `<dialog>` works in every framework; a framework dialog (Radix, Headless UI, Angular CDK) is fine too.
+
+#### Backdrop
+
+`color-abyss` at 72% with a 4px blur; light mode navy at 32%.
+
+### Mode switch
+
+The light/dark switch: two round icon buttons in a pill, the current mode pressed.
+
+#### When to use
+
+In the app header (and at the top of the login panel). One per screen area; any number of switches stay in step.
+
+#### Markup
+
+```html
+<div class="mode-switch mode-switch-compact" role="group" aria-label="Colour mode">
+  <button type="button" data-set-mode="light" aria-pressed="false" aria-label="Light mode" data-tip="Light mode">…sun…</button>
+  <button type="button" data-set-mode="dark" aria-pressed="true" aria-label="Dark mode" data-tip="Dark mode">…moon…</button>
+</div>
+```
+
+#### The consumer provides
+
+Nothing else: `js/color-mode.js` runs every switch on the page. It sets `data-color-mode` on `<html>`, saves the choice (`sgr.colorMode`), updates `aria-pressed` on every switch and the `theme-color` meta. See **Dark and light mode**.
+
+#### Look
+
+Dark: the pressed button gets a 10% `color-ice` fill. Light: the pressed button is `color-sea` with a white icon. `mode-switch-compact` (header on phones, under 640px) hides the pressed button, leaving one button for the other mode.
+
+### Profile dropdown
+
+The account button at the right of the app header, and the menu it opens with the user's name, role and Sign out. The button shows an initials avatar, the user's name and a chevron. The menu (`role="menu"`) sits on `color-hull` with `radius-xl` and `shadow-menu`, and fades and drops 4px into place in 150ms.
+
+#### Markup
+
+```html
+<div class="relative">
+  <button type="button" class="user-chip" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu">
+    <span class="grid size-7 place-items-center rounded-full bg-sea text-xs font-semibold text-white" aria-hidden="true">AR</span>
+    <span class="hidden max-w-32 truncate text-sm font-medium md:block">Aisha Rahman</span>
+    <span class="sr-only md:hidden">Account menu</span>
+    <svg class="chevron hidden size-4 text-ice/50 sm:block" …>…</svg>
+  </button>
+  <div id="user-menu" class="menu absolute top-full right-0 z-50 mt-2 w-64" role="menu" aria-label="Account" tabindex="-1" hidden>
+    <dl class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 px-4 pt-3.5 pb-3">…</dl>
+    <div class="h-px bg-ice/[0.08]" role="separator"></div>
+    <div class="p-1.5">
+      <button type="button" role="menuitem" class="menu-item"><svg class="size-4" …>…</svg>Sign out</button>
+    </div>
+  </div>
+</div>
+```
+
+#### The consumer provides
+
+The user's initials, name and role; `aria-expanded` on the button kept in step with the menu; and keyboard behaviour: arrow keys move between items, Escape and an outside click close the menu and return focus to the button. Any headless menu does this for you: Radix or Headless UI (React), Headless UI (Vue), Angular CDK Menu, or a few lines of plain JavaScript.
+
+#### Responsive
+
+The button is the same height as the mode switch (34px). Under 768px only the avatar shows (the name moves into the menu); the chevron hides under 640px. The chevron turns 180° while the menu is open.
+
+#### Menu items
+
+`.menu-item`: 14px medium, `color-ice` at 80% (light 85%), a 16px icon first, 6% fill on hover, 8% on keyboard focus. Keep the menu to a handful of items.
+
+#### Other dropdowns
+
+The same `.menu` and `.menu-item` classes make SGR's other dropdowns, such as the study picker and the map filters. For a choice inside one, use `role="menuitemradio"` (one of several) or `role="menuitemcheckbox"` (any number, as in the map filters) with `aria-checked`, and show the state with a tick that is only visible when checked:
+
+```html
+<button type="button" role="menuitemradio" aria-checked="true" class="menu-item">
+  <svg class="size-4 shrink-0 text-electric light:text-sea" …>…tick…</svg>
+  <span class="truncate">Pipeline route</span>
+</button>
+<button type="button" role="menuitemradio" aria-checked="false" class="menu-item">
+  <svg class="invisible size-4 shrink-0 text-electric light:text-sea" …>…tick…</svg>
+  <span class="truncate">Anchor pattern</span>
+</button>
+```
+
+### Toggle
+
+An on/off switch with its label inside: a 24px pill whose knob slides across and turns `color-aqua` when on.
+
+#### When to use
+
+A setting that takes effect at once: AI suggestions On/Off, Auto-rank. For choices that need a Save, use a checkbox in a form instead.
+
+#### Markup
+
+```html
+<!-- On / Off label -->
+<button type="button" role="switch" aria-checked="false" aria-label="AI suggestions" class="toggle">
+  <span aria-hidden="true" class="toggle-knob"></span>
+  <span class="toggle-off" aria-hidden="true">Off</span><span class="toggle-on" aria-hidden="true">On</span>
+</button>
+
+<!-- Named setting, explained by a tooltip -->
+<button type="button" role="switch" aria-checked="true" aria-label="Auto-rank" class="toggle"
+        data-tip="Auto-rank: rank the risk again after each change">
+  <span aria-hidden="true" class="toggle-knob"></span>Auto
+</button>
+```
+
+#### The consumer provides
+
+`role="switch"`, `aria-checked`, an accessible name (`aria-label` when the visible label is just On/Off), and the click handler that flips `aria-checked`.
+
+Contrast: in light mode the "On" label (`color-abyss` on `color-aqua`) is 3.99:1, under 4.5:1 for 11px text. That is the source value, kept and flagged; dark mode is 7.4:1.
+
+### Value box
+
+A read-only machine value in mono type, with ghost icon buttons to copy or reveal it.
+
+#### When to use
+
+Study IDs, API keys, survey line names, coordinates: anything the user copies into another tool, such as ArcGIS. Never for editable input (use **Field**).
+
+#### Markup
+
+```html
+<span class="field-label" id="key-label">API key</span>
+<div class="value-box mt-1.5">
+  <span class="min-w-0 flex-1 break-all" aria-labelledby="key-label">…</span>
+  <button type="button" class="btn btn-ghost btn-sm btn-icon" aria-pressed="false"
+          aria-label="Show API key" data-tip="Show key">…eye icon…</button>
+  <button type="button" class="btn btn-ghost btn-sm btn-icon"
+          aria-label="Copy API key" data-tip="Copy API key">…copy icon…</button>
+</div>
+```
+
+#### The consumer provides
+
+A label, the value, and the buttons. Secrets (API keys) are hidden by default with a Show button (`aria-pressed`). Long keys wrap with `break-all`; addresses truncate. After a copy, the icon turns into a `color-aqua` tick for 1.6s and the label and tooltip say "Copied".
+
+### Switch
+
+A compact on/off control for a list of settings: a 32 × 18 track whose knob slides right and turns the track `color-sea` when on. The row's own text names it.
+
+#### When to use
+
+Many settings in one list, each taking effect at once, such as the study map's **Map layers**. For a single live process with its state written inside (AI suggestions On/Off, Auto-rank), use **Toggle**, which turns aqua. For a choice that waits for Save, use a checkbox in a form.
+
+#### Markup
+
+```html
+<div class="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 hover:bg-ice/[0.04]">
+  <button type="button" role="switch" aria-checked="true" class="switch"
+          aria-labelledby="layer-risk" aria-describedby="layer-risk-hint"></button>
+  <span class="min-w-0 flex-1 leading-tight">
+    <span id="layer-risk" class="block truncate text-sm font-medium">Risk ranking</span>
+    <span id="layer-risk-hint" class="mt-0.5 block truncate text-xs text-ice/50">AI-ranked, specialist-approved · per study</span>
+  </span>
+  <span class="shrink-0 font-mono text-xs text-ice/55">195</span>
+</div>
+```
+
+Group rows under a `.group-label` (11px, uppercase, 0.12em tracking, `color-ice` at 45%). The study map groups its layers, for example *Seabed*, *Geohazards*, *Assets* and *Marine operations*.
+
+The hint says what the layer shows, then where its data comes from and how often it updates, after a middle dot: *MBES grid, 1 m · Atlas Geosurvey, 2026*. The count on the right is how many items the layer draws; leave it out for layers that are a field or a display aid (Bathymetry, Grid).
+
+#### A key under the row
+
+A layer whose colours carry meaning shows a key under its row while it is on, indented to the row's text with a left rule (`ml-[1.375rem] border-l border-ice/10 pl-3`), and hidden while it is off:
+
+- **A ramp** for a continuous scale: a 6px rounded bar with the scale's colours, and its stops below in 11px mono (*−68 m · −85 m · −103 m*).
+- **Swatches** for bands: a 10px square per band, each with its words (*Low*, *Medium*, *High*, *Critical* under the risk ranking, in the risk colours).
+
+```html
+<div class="ml-[1.375rem] border-l border-ice/10 py-1 pr-2 pl-3" aria-label="Depth key">
+  <span class="block h-1.5 rounded-full" style="background:linear-gradient(90deg, #00CCFF, #026BE3, #00338F)"></span>
+  <span class="mt-1 flex justify-between font-mono text-[11px] text-ice/55"><span>−68 m</span><span>−85 m</span><span>−103 m</span></span>
+</div>
+```
+
+The key's colours are the ones the layer draws with in the current colour mode, so redraw it when the mode changes.
+
+#### The consumer provides
+
+`role="switch"`, `aria-checked` kept in step, the name through `aria-labelledby` (and a hint through `aria-describedby`), and the click handler. Let the whole row toggle the switch, not only the track. Remember the choices if they should outlast the visit, and offer a way back to the defaults (the Map layers panel has **Reset** in its footer, beside a line naming the data sources).
+
+#### Look
+
+Off: a 10% `color-ice` track with a 15% border and an 80% `color-ice` knob. On: `color-sea` track and border with a white knob; hover lightens the blue. The knob slides in 150ms (none with reduced motion). Focus shows the 2px Electric Cyan outline.
+
+### Progress
+
+A 6px bar that fills to show how far something has got: survey data coming in, an assessment running, a report exporting.
+
+#### Markup
+
+```html
+<div class="progress" role="progressbar" aria-label="SSS mosaics"
+     aria-valuemin="0" aria-valuemax="100" aria-valuenow="64">
+  <span style="width: 64%"></span>
+</div>
+
+<!-- Finished, paused or failed -->
+<div class="progress" data-tone="done">…</div>
+<div class="progress" data-tone="warn">…</div>
+<div class="progress" data-tone="alert">…</div>
+```
+
+#### Tones
+
+| Tone | Fill | Means |
+| --- | --- | --- |
+| (none) | `color-electric` (dark), `color-sea` (light) | In progress |
+| `done` | `color-aqua` | Complete, up to date |
+| `warn` | `color-warn` | Paused or waiting |
+| `alert` | `color-alert` | Failed |
+
+#### The consumer provides
+
+The width of the inner `span` (0–100%), `aria-valuenow` kept in step, and an accessible name. Put the number or state in text beside the bar too, such as *Ingesting · 64%*: the bar alone isn't enough. The fill eases to its new width over 700ms (none with reduced motion).
+
+### Range
+
+A slider for a value on a scale, such as the opacity of the risk layer on the study map. A 6px track filled in `color-sea` up to the thumb, and a 16px Sea Blue thumb with a white ring.
+
+#### Markup
+
+```html
+<label class="flex items-center gap-3 text-xs text-ice/60">
+  <span class="shrink-0">Opacity</span>
+  <input type="range" class="range" min="10" max="100" step="5" value="70"
+         style="--value: 66.7%" aria-label="Risk layer opacity" />
+  <span class="w-9 shrink-0 text-right font-mono text-ice/70">70%</span>
+</label>
+```
+
+#### The consumer provides
+
+`--value`, the filled share of the track, kept in step on `input`: `(value − min) / (max − min) × 100%`. Show the current value as text beside the slider, in mono. The native input gives keyboard support (arrow keys, Home, End).
+
+## Class reference
+
+### Which class uses which token
+
+| Class | Uses |
+| --- | --- |
+| `.btn-primary` | `color-sea` fill, white label; hover `#0A78F2`, pressed `#0560C9` |
+| `.btn-secondary` | `color-ice` at 6% fill, 10% border (light: `color-trench` fill, 15% border) |
+| `.btn-ghost` | `color-ice` at 70% text (light 80%); 6% fill on hover |
+| `.btn-danger` | `color-alert` text, 10% fill, 35% border |
+| `.panel` | `color-trench`, `radius-2xl`, `color-ice` 7% border, `shadow-panel` |
+| `.field` | `color-abyss` at 70%, `radius-lg`, `size-control`; focus `color-electric` border + 4px ring at 15% |
+| `.pill-live` / `-warn` / `-alert` | that colour as text, 10% fill, 30% border |
+| `.pill-risk-low` / `-medium` / `-high` / `-critical` | that risk colour as text, 10% fill, 30% border; `.risk-dot` a 2px-rounded square in the same colour |
+| `.nav-link`, `.tab` | current item underline `color-electric` (dark) / `color-sea` (light) |
+| `.toggle` | on: `color-aqua` fill, `color-abyss` label |
+| `.menu`, toast | `color-hull`, `radius-xl`, `shadow-menu` / `shadow-toast` |
+| `.dialog` | `color-trench`, `radius-2xl`, `shadow-dialog` |
+| Focus (every control) | 2px solid `color-electric` outline, 2px offset |
+
+### Other classes
+
+- `.scroll-thin`: Small helpers
+- `.logo-for-dark`, `.logo-for-light`: Logo that swaps with the mode: <img class="logo-for-dark"> + <img class="logo-for-light">
+- `.brand-floor`: Depth behind the map: Signature Blue rising from the floor, a Sea Blue glow over the vessel.
+- `.risk-scan`: The scan runs once on the brand panel; its children read --scan.
+- `.risk-contours`, `.c-minor`, `.c-major`, `.c-grid`: Contours and graticule: c-minor every 1 m, c-major every 5 m, c-grid the graticule. They fade in on load.
+- `.risk-cells`, `.r1`, `.r2`, `.r3`, `.r4`: Risk cells, revealed behind the scan line
+- `.scan-line`: The scan line: Electric Cyan, crossing the map once on load at --scan, with a soft glow
+- `.risk-plan`, `.pockmark`, `.mooring`, `.is-conflict`, `.anchor`, `.keepout`, `.vessel`, `.hazard`, `.hazard-core`, `.leader`, `.leader-end`: The plan: seabed features, the anchor pattern and the findings' leader lines
+- `.risk-ping`, `.is-critical`, `.is-high`: A ring breathes out of the critical finding and the conflicting anchor, after the scan
+- `.risk-stage`, `.map-pin`, `.map-finding`: HTML on the map: findings and the legend, placed in map units
+- `.map-scale`: The scale bar is 100 map units: 200 m
+
+## Dark and light mode
+
+- `data-color-mode="dark"` (the default) or `"light"` on `<html>` sets the mode. The colour tokens are redefined under it, so every `bg-*`, `text-*` and `border-*` follows on its own.
+- `js/color-mode.js` sets the mode before the first paint, saves the choice in `localStorage` under `sgr.colorMode` and keeps open tabs in step. From your own code: `SGR.colorMode.set('light')`, `.toggle()`, `.get()`, and `.subscribe(fn)` to redraw canvas drawings when the mode changes.
+- `data-color-mode="dark"` on any element keeps that area dark inside a light page (a dark basemap, say).
+- With Tailwind, the `light:` variant is for the rare change only light mode needs; it skips anything inside a forced-dark area.
+- Canvas, D3 and WebGL drawings can't read CSS variables: import the palette from `tokens/sgr-colors.ts` and redraw when the mode changes.
+
+## Open source
+
+Fonts: both free for commercial and personal use; keep the licence with the font files when you share them.
+
+| Font | Made by | Licence | Source |
+| --- | --- | --- | --- |
+| Archivo | Omnibus-Type (Héctor Gatti) | SIL Open Font License 1.1 | https://github.com/Omnibus-Type/Archivo |
+| JetBrains Mono | JetBrains (Philipp Nurullin, Konstantin Bulenkov) | SIL Open Font License 1.1 | https://github.com/JetBrains/JetBrainsMono |
+
+Icons: take any new icon from Lucide. Both licences allow free commercial use; keep the copyright and licence notice with copies of the icons.
+
+| Icons | Made by | Licence | Source |
+| --- | --- | --- | --- |
+| Lucide | Lucide Icons and Contributors | ISC License | https://lucide.dev/license |
+| Feather: a few Lucide icons, including the close (x) icon | Cole Bemis | MIT License | https://lucide.dev/license |
+
+## Files in the SGR Design Kit
+
+- `tailwind/styles.css`: With Tailwind v4: tokens, light mode and every component class, your main CSS file
+- `css/sgr.css`: Without Tailwind: the same, compiled to plain CSS (one file to link)
+- `css/tokens.css`: Without Tailwind: the tokens only, as CSS variables
+- `js/color-mode.js`: Dark and light mode: first paint, mode switches, saved choice
+- `tokens/sgr-colors.ts`: Colours for canvas, D3 and WebGL, in any framework
+- `tokens/tokens.json`: Every token with its usage note
+- `tokens/tokens.dtcg.json`: W3C design-token JSON (Tokens Studio for Figma)
+- `fonts/`: Archivo and JetBrains Mono, variable woff2 (SIL OFL)
+- `img/`: Logos and app icons (SVG and PNG), favicon and background images
+- `guidelines.md`: These guidelines as plain text
+- `CLAUDE.md`: SGR's rules for Claude Code: put it in your project root

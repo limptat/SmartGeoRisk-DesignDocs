@@ -1,0 +1,21 @@
+<!-- @dsCard group="Navigation" height=92 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Tab — preview</title></head>
+<body>
+<div class="ds-stage">
+  <div role="tablist" aria-label="Finding" class="flex gap-5 border-b border-ice/[0.07] px-4">
+    <button type="button" role="tab" class="tab" aria-selected="false">Evidence <span class="rounded-full bg-ice/10 px-1.5 font-mono text-[11px]">3</span></button>
+    <button type="button" role="tab" class="tab" aria-selected="false">Map</button>
+    <button type="button" role="tab" class="tab" aria-selected="true">Audit trail <span class="rounded-full bg-ice/10 px-1.5 font-mono text-[11px]">14</span></button>
+  </div>
+</div>
+<script>
+document.querySelectorAll('[role=tab]').forEach(function (t) {
+  t.addEventListener('click', function () {
+    document.querySelectorAll('[role=tab]').forEach(function (o) { o.setAttribute('aria-selected', String(o === t)); });
+  });
+});
+</script>
+</body>
+</html>

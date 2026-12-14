@@ -1,0 +1,21 @@
+<!-- @dsCard group="Forms" height=96 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Range — preview</title></head>
+<body>
+<div class="ds-stage" style="max-width:340px">
+  <label class="flex items-center gap-3 text-xs text-ice/60">
+    <span class="shrink-0">Opacity</span>
+    <input type="range" class="range" min="10" max="100" step="5" value="70" style="--value:66.7%" aria-label="Risk layer opacity" data-range />
+    <span class="w-9 shrink-0 text-right font-mono text-ice/70" data-range-value>70%</span>
+  </label>
+</div>
+<script>
+var r = document.querySelector('[data-range]'), out = document.querySelector('[data-range-value]');
+r.addEventListener('input', function () {
+  r.style.setProperty('--value', ((r.value - r.min) / (r.max - r.min)) * 100 + '%');
+  out.textContent = r.value + '%';
+});
+</script>
+</body>
+</html>

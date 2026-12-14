@@ -1,0 +1,30 @@
+<!-- @dsCard group="Navigation" height=300 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Profile dropdown — preview</title></head>
+<body>
+<div class="ds-stage">
+  <div class="ml-auto w-64">
+    <div class="flex justify-end">
+      <button type="button" class="user-chip" aria-haspopup="menu" aria-expanded="true" aria-controls="pd-menu">
+        <span class="grid size-7 shrink-0 place-items-center rounded-full bg-sea text-xs font-semibold text-white" aria-hidden="true">AR</span>
+        <span class="max-w-32 truncate text-sm font-medium">Aisha Rahman</span>
+        <svg class="chevron size-4 shrink-0 text-ice/50 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+    <div id="pd-menu" class="menu mt-2 w-64" role="menu" aria-label="Account">
+      <dl class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 px-4 pt-3.5 pb-3">
+        <dt class="text-xs text-ice/55">Name</dt>
+        <dd class="truncate text-sm font-semibold">Aisha Rahman</dd>
+        <dt class="text-xs text-ice/55">Role</dt>
+        <dd><span class="inline-flex items-center gap-1.5 rounded-md border border-ice/10 bg-ice/[0.05] px-2 py-0.5 text-xs font-medium text-ice/85">Geohazards specialist</span></dd>
+      </dl>
+      <div class="h-px bg-ice/[0.08]" role="separator"></div>
+      <div class="p-1.5">
+        <button type="button" role="menuitem" class="menu-item"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

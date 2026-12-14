@@ -1,0 +1,17 @@
+<!-- @dsCard group="Actions" height=92 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Toggle — preview</title></head>
+<body>
+<div class="ds-stage ds-row" style="gap:24px">
+  <button type="button" role="switch" aria-checked="false" aria-label="AI suggestions" class="toggle"><span aria-hidden="true" class="toggle-knob"></span><span class="toggle-off" aria-hidden="true">Off</span><span class="toggle-on" aria-hidden="true">On</span></button>
+  <button type="button" role="switch" aria-checked="true" aria-label="AI suggestions" class="toggle"><span aria-hidden="true" class="toggle-knob"></span><span class="toggle-off" aria-hidden="true">Off</span><span class="toggle-on" aria-hidden="true">On</span></button>
+  <button type="button" role="switch" aria-checked="true" aria-label="Auto-rank" class="toggle" data-tip="Auto-rank: rank the risk again after each change" data-tip-center><span aria-hidden="true" class="toggle-knob"></span>Auto</button>
+</div>
+<script>
+document.querySelectorAll('.toggle').forEach(function (t) {
+  t.addEventListener('click', function () { t.setAttribute('aria-checked', String(t.getAttribute('aria-checked') !== 'true')); });
+});
+</script>
+</body>
+</html>

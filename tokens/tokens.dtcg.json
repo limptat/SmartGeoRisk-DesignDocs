@@ -1,0 +1,86 @@
+{
+  "dark": {
+    "color": {
+      "signature": { "$type": "color", "$value": "#00338F" },
+      "sea": { "$type": "color", "$value": "#026BE3" },
+      "electric": { "$type": "color", "$value": "#00CCFF" },
+      "aqua": { "$type": "color", "$value": "#45D6C5" },
+      "ice": { "$type": "color", "$value": "#EEF2F6" },
+      "abyss": { "$type": "color", "$value": "#070B12" },
+      "trench": { "$type": "color", "$value": "#0D131D" },
+      "hull": { "$type": "color", "$value": "#151D2A" },
+      "warn": { "$type": "color", "$value": "#F5B544" },
+      "alert": { "$type": "color", "$value": "#FF7A85" },
+      "mist": { "$type": "color", "$value": "#8E9BAE" },
+      "shade": { "$type": "color", "$value": "#000000" },
+      "risk-low": { "$type": "color", "$value": "#46D39A" },
+      "risk-medium": { "$type": "color", "$value": "#F2C94C" },
+      "risk-high": { "$type": "color", "$value": "#FF9142" },
+      "risk-critical": { "$type": "color", "$value": "#FF5A6E" }
+    }
+  },
+  "light": {
+    "color": {
+      "signature": { "$type": "color", "$value": "#00338F" },
+      "sea": { "$type": "color", "$value": "#026BE3" },
+      "electric": { "$type": "color", "$value": "#0079A8" },
+      "aqua": { "$type": "color", "$value": "#00857A" },
+      "ice": { "$type": "color", "$value": "#0E1726" },
+      "abyss": { "$type": "color", "$value": "#F2F5F8" },
+      "trench": { "$type": "color", "$value": "#FFFFFF" },
+      "hull": { "$type": "color", "$value": "#FFFFFF" },
+      "warn": { "$type": "color", "$value": "#875400" },
+      "alert": { "$type": "color", "$value": "#C8323F" },
+      "mist": { "$type": "color", "$value": "#5B6779" },
+      "shade": { "$type": "color", "$value": "rgba(14, 23, 38, 0.4)" },
+      "risk-low": { "$type": "color", "$value": "#0B7A54" },
+      "risk-medium": { "$type": "color", "$value": "#8A6300" },
+      "risk-high": { "$type": "color", "$value": "#B14C09" },
+      "risk-critical": { "$type": "color", "$value": "#C8283E" }
+    }
+  },
+  "global": {
+    "spacing": {
+      "0_5": { "$type": "dimension", "$value": "2px" },
+      "1": { "$type": "dimension", "$value": "4px" },
+      "1_5": { "$type": "dimension", "$value": "6px" },
+      "2": { "$type": "dimension", "$value": "8px" },
+      "2_5": { "$type": "dimension", "$value": "10px" },
+      "3": { "$type": "dimension", "$value": "12px" },
+      "4": { "$type": "dimension", "$value": "16px" },
+      "5": { "$type": "dimension", "$value": "20px" },
+      "6": { "$type": "dimension", "$value": "24px" },
+      "8": { "$type": "dimension", "$value": "32px" },
+      "10": { "$type": "dimension", "$value": "40px" },
+      "12": { "$type": "dimension", "$value": "48px" },
+      "14": { "$type": "dimension", "$value": "56px" },
+      "24": { "$type": "dimension", "$value": "96px" }
+    },
+    "radius": {
+      "sm": { "$type": "dimension", "$value": "4px" },
+      "md": { "$type": "dimension", "$value": "6px" },
+      "lg": { "$type": "dimension", "$value": "8px" },
+      "xl": { "$type": "dimension", "$value": "12px" },
+      "2xl": { "$type": "dimension", "$value": "16px" },
+      "full": { "$type": "dimension", "$value": "9999px" }
+    },
+    "size": {
+      "toggle": { "$type": "dimension", "$value": "24px" },
+      "pill": { "$type": "dimension", "$value": "28px" },
+      "control-sm": { "$type": "dimension", "$value": "32px" },
+      "control": { "$type": "dimension", "$value": "40px" },
+      "control-lg": { "$type": "dimension", "$value": "48px" },
+      "header": { "$type": "dimension", "$value": "64px" }
+    },
+    "font": {
+      "sans": {
+        "$type": "fontFamily",
+        "$value": ["Archivo", "ui-sans-serif", "system-ui", "sans-serif"]
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"]
+      }
+    }
+  }
+}

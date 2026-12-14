@@ -1,0 +1,41 @@
+<!-- @dsCard group="Actions" height=330 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Switch — preview</title></head>
+<body>
+<div class="ds-stage" style="max-width:340px">
+  <div class="rounded-2xl border border-ice/10 bg-abyss/85 px-2 pt-1 pb-2">
+    <p class="group-label px-2 pt-2 pb-1">Seabed</p>
+    <div class="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 hover:bg-ice/[0.04]" data-row data-key="key-wind">
+      <button type="button" role="switch" aria-checked="true" class="switch" aria-labelledby="sw-wind" aria-describedby="sw-wind-hint"></button>
+      <span class="min-w-0 flex-1 leading-tight"><span id="sw-wind" class="block truncate text-sm font-medium">Bathymetry</span><span id="sw-wind-hint" class="mt-0.5 block truncate text-xs text-ice/50">MBES grid, 1 m · Atlas Geosurvey, 2026</span></span>
+    </div>
+    <div id="key-wind" class="mb-2 ml-[1.375rem] border-l border-ice/10 py-1 pr-2 pl-3" aria-label="Depth key">
+      <span class="block h-1.5 rounded-full" style="background:linear-gradient(90deg, rgba(0,204,255,1), rgba(2,107,227,1), rgba(0,51,143,1))"></span>
+      <span class="mt-1 flex justify-between font-mono text-[11px] text-ice/55"><span>−68 m</span><span>−85 m</span><span>−103 m</span></span>
+    </div>
+    <p class="group-label px-2 pt-2 pb-1">Geohazards</p>
+    <div class="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 hover:bg-ice/[0.04]" data-row>
+      <button type="button" role="switch" aria-checked="true" class="switch" aria-labelledby="sw-ais" aria-describedby="sw-ais-hint"></button>
+      <span class="min-w-0 flex-1 leading-tight"><span id="sw-ais" class="block truncate text-sm font-medium">Risk ranking</span><span id="sw-ais-hint" class="mt-0.5 block truncate text-xs text-ice/50">AI-ranked, specialist-approved · per study</span></span>
+      <span class="shrink-0 font-mono text-xs text-ice/55">195</span>
+    </div>
+    <div class="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 hover:bg-ice/[0.04]" data-row>
+      <button type="button" role="switch" aria-checked="false" class="switch" aria-labelledby="sw-cables" aria-describedby="sw-cables-hint"></button>
+      <span class="min-w-0 flex-1 leading-tight"><span id="sw-cables" class="block truncate text-sm font-medium">Pipelines &amp; cables</span><span id="sw-cables-hint" class="mt-0.5 block truncate text-xs text-ice/50">Existing assets · client GIS</span></span>
+      <span class="shrink-0 font-mono text-xs text-ice/55">13</span>
+    </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll('[data-row]').forEach(function (row) {
+  row.addEventListener('click', function () {
+    var s = row.querySelector('.switch');
+    var on = s.getAttribute('aria-checked') !== 'true';
+    s.setAttribute('aria-checked', String(on));
+    if (row.dataset.key) document.getElementById(row.dataset.key).hidden = !on;
+  });
+});
+</script>
+</body>
+</html>

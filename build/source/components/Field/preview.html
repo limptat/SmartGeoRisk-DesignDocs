@@ -1,0 +1,23 @@
+<!-- @dsCard group="Forms" height=268 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Field — preview</title></head>
+<body>
+<div class="ds-stage grid items-start gap-6 sm:grid-cols-2">
+  <div>
+    <label class="field-label" for="op">Study name</label>
+    <input id="op" class="field mt-1.5" placeholder="e.g. Block 4C pipeline route" value="Block 4C pipeline route">
+    <p class="mt-2 text-sm text-ice/50">Shown on reports and in the audit trail.</p>
+  </div>
+  <div>
+    <label class="field-label" for="op2">Study name</label>
+    <input id="op2" class="field mt-1.5" aria-invalid="true" aria-describedby="op2-error" placeholder="e.g. Block 4C pipeline route">
+    <p id="op2-error" class="mt-2 flex items-center gap-1.5 text-sm text-alert" role="alert"><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span>Enter a study name to continue.</span></p>
+  </div>
+  <div>
+    <label class="field-label" for="q">Search studies</label>
+    <input id="q" type="search" class="field mt-1.5" placeholder="Field, block or geohazard">
+  </div>
+</div>
+</body>
+</html>
