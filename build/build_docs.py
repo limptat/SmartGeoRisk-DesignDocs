@@ -131,7 +131,7 @@ site_comp_css = site_comp_css.replace('url("../img/', 'url("img/')
 for f in ("archivo-variable.woff2", "jetbrains-mono-variable.woff2"): shutil.copy(FONTS / f, OUT / "fonts" / f)
 LOGOS = ["sgr-logo.svg", "sgr-logo-reversed.svg", "sgr-symbol.svg", "sgr-symbol-reversed.svg"]
 FROM_LOGOS = ["favicon.svg"]   # made by build_logos.py from platform's file (transparent), so not copied here
-IMAGERY = []   # no background images yet: the login risk map is inline SVG in platform/login.html
+IMAGERY = []   # no background images yet: the login seabed relief is inline SVG in platform/login.html
 for f in LOGOS + IMAGERY: shutil.copy(SRC / f, OUT / "img" / f)
 for f in sorted(x.name for x in SRC.iterdir() if x.is_file() and x.name not in LOGOS + IMAGERY + FROM_LOGOS and not x.name.startswith(".")):
     print(f"NOTE  platform/assets/img/{f} is new: add it to LOGOS or IMAGERY in build_docs.py (and a note in source/assets) to publish it")   # same flat folder as platform, so the stylesheets' ../img/ paths work
@@ -753,7 +753,7 @@ for c in sorted(in_components - DOC_CLASSES - KNOWN_OTHER):
 other_rows = [[" ".join(f"<code>.{esc(c)}</code>" for c in other[k]), md_inline(esc(k))] for k in order]
 page("class-reference", "Reference", "Class reference", "Which tokens each component class uses, and every other class in the stylesheet. Each component class works live on its component page.", [
     sec("class-reference", "Classes", md(CLASSREF)),
-    sec("class-reference", "Other classes", "<p>The rest of the classes in <code>tailwind/styles.css</code> and <code>css/sgr.css</code>, with what SmartGeoRisk uses them for: the login page's risk map and small helpers. This list is read from the stylesheet on every update.</p>"
+    sec("class-reference", "Other classes", "<p>The rest of the classes in <code>tailwind/styles.css</code> and <code>css/sgr.css</code>, with what SmartGeoRisk uses them for: the login page's seabed relief and small helpers. This list is read from the stylesheet on every update.</p>"
         + table(["Classes", "What they're for"], other_rows)),
 ])
 

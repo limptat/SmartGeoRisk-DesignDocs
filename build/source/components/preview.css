@@ -2178,268 +2178,62 @@
 :is(.pill-live, .text-aqua) .live-dot:not(.text-abyss):where([data-color-mode="light"] *):not(:where([data-color-mode="dark"] *)), .live-dot.text-aqua:where([data-color-mode="light"] *):not(:where([data-color-mode="dark"] *)) {
   color: #00A08E;
 }
-@property --scan {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 115%;
+.relief-panel:not([data-color-mode="light"] *) {
+  --color-abyss: #100A07;
 }
-.brand-floor {
-  background: radial-gradient(85% 60% at 0% 110%, rgb(0 51 143 / 0.5), transparent 70%), radial-gradient(38% 32% at 77% 38%, rgb(2 107 227 / 0.16), transparent 70%);
+.relief-panel {
+  background-color: var(--color-abyss);
 }
-[data-color-mode="light"] .brand-floor {
-  background: radial-gradient(85% 60% at 0% 110%, rgb(0 51 143 / 0.14), transparent 70%), radial-gradient(38% 32% at 77% 38%, rgb(2 107 227 / 0.09), transparent 70%);
+.relief-sky {
+  background: radial-gradient(70% 45% at 60% 28%, rgb(2 107 227 / 0.22), transparent 70%), radial-gradient(90% 55% at 0% 110%, rgb(0 51 143 / 0.35), transparent 70%);
 }
-.risk-scan {
-  animation: risk-scan 2.8s cubic-bezier(0.45, 0.05, 0.3, 1) 0.35s both;
+[data-color-mode="light"] .relief-sky {
+  background: radial-gradient(70% 45% at 60% 28%, rgb(2 107 227 / 0.1), transparent 70%), radial-gradient(90% 55% at 0% 110%, rgb(0 51 143 / 0.08), transparent 70%);
 }
-@keyframes risk-scan {
-  from {
-    --scan: -8%;
-  }
-  to {
-    --scan: 115%;
-  }
-}
-.risk-contours {
-  animation: risk-fade 1.4s ease-out both;
-}
-.risk-contours .c-minor {
-  stroke: #026BE3;
-  stroke-opacity: 0.3;
-}
-.risk-contours .c-major {
-  stroke: #00CCFF;
-  stroke-opacity: 0.28;
-}
-.risk-contours .c-grid {
-  stroke: var(--color-ice);
-  stroke-opacity: 0.05;
-}
-[data-color-mode="light"] .risk-contours .c-minor {
-  stroke-opacity: 0.2;
-}
-[data-color-mode="light"] .risk-contours .c-major {
-  stroke: #00338F;
-  stroke-opacity: 0.24;
-}
-[data-color-mode="light"] .risk-contours .c-grid {
-  stroke-opacity: 0.07;
-}
-@keyframes risk-fade {
-  from {
-    opacity: 0;
-  }
-}
-.risk-cells {
-  mask-image: linear-gradient(90deg, #000 calc(var(--scan) - 8%), rgb(0 0 0 / 0.4) calc(var(--scan) - 1%), transparent var(--scan));
-}
-.risk-cells use {
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-.risk-cells .r1 {
-  fill: var(--color-risk-low);
-  fill-opacity: 0.12;
-  stroke: var(--color-risk-low);
-  stroke-opacity: 0.42;
-}
-.risk-cells .r2 {
-  fill: var(--color-risk-medium);
-  fill-opacity: 0.18;
-  stroke: var(--color-risk-medium);
-  stroke-opacity: 0.55;
-}
-.risk-cells .r3 {
-  fill: var(--color-risk-high);
-  fill-opacity: 0.26;
-  stroke: var(--color-risk-high);
-  stroke-opacity: 0.7;
-}
-.risk-cells .r4 {
-  fill: var(--color-risk-critical);
-  fill-opacity: 0.42;
-  stroke: var(--color-risk-critical);
-  stroke-opacity: 0.9;
-}
-[data-color-mode="light"] .risk-cells .r1 {
-  fill-opacity: 0.1;
-  stroke-opacity: 0.35;
-}
-[data-color-mode="light"] .risk-cells .r2 {
-  fill-opacity: 0.14;
-  stroke-opacity: 0.45;
-}
-.scan-line {
-  position: absolute;
-  inset-block: 0;
-  left: var(--scan);
-  width: 2px;
-  translate: -1px 0;
-  pointer-events: none;
-  background: linear-gradient(transparent, var(--color-electric) 18%, var(--color-electric) 82%, transparent);
-  box-shadow: 0 0 28px 6px color-mix(in srgb, #00CCFF 35%, transparent);
-  @supports (color: color-mix(in lab, red, red)) {
-    box-shadow: 0 0 28px 6px color-mix(in srgb, var(--color-electric) 35%, transparent);
-  }
-  animation: scan-line 2.8s cubic-bezier(0.45, 0.05, 0.3, 1) 0.35s both;
-}
-@keyframes scan-line {
-  0% {
-    opacity: 0;
-  }
-  8%, 86% {
-    opacity: 0.85;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-.risk-plan .pockmark {
-  fill: color-mix(in srgb, #070B12 40%, transparent);
-  @supports (color: color-mix(in lab, red, red)) {
-    fill: color-mix(in srgb, var(--color-abyss) 40%, transparent);
-  }
-  stroke: var(--color-mist);
-  stroke-opacity: 0.75;
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-.risk-plan .mooring {
-  stroke: var(--color-electric);
-  stroke-opacity: 0.75;
-  stroke-width: 1.3;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: draw 0.7s ease-out both;
-  animation-delay: calc(1.3s + var(--i) * 60ms);
-}
-.risk-plan .mooring.is-conflict {
-  stroke: var(--color-risk-high);
-  stroke-opacity: 1;
-  stroke-width: 1.6;
-}
-.risk-plan .anchor {
+.relief .occlude {
   fill: var(--color-abyss);
-  stroke: var(--color-electric);
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
-  animation: risk-fade 0.4s ease-out both;
-  animation-delay: calc(1.8s + var(--i) * 60ms);
 }
-.risk-plan .anchor.is-conflict {
-  fill: var(--color-risk-high);
-  stroke: var(--color-risk-high);
+.relief {
+  --relief-line: var(--color-ice);
 }
-.risk-plan .keepout {
+[data-color-mode="light"] .relief {
+  --relief-line: #00338F;
+}
+.relief .profile {
   fill: none;
-  stroke: var(--color-electric);
-  stroke-opacity: 0.4;
-  stroke-dasharray: 3 5;
+  stroke: var(--relief-line);
+  stroke-opacity: var(--o);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
+  animation: relief-in 0.9s ease-out both;
+  animation-delay: calc(0.1s + var(--k) * 16ms);
 }
-.risk-plan .vessel {
-  fill: var(--color-electric);
-}
-.risk-plan .hazard {
+.relief .glint {
   fill: none;
-  stroke: var(--color-risk-critical);
-  stroke-opacity: 0.85;
-  stroke-dasharray: 4 4;
-  stroke-width: 1.25;
-  vector-effect: non-scaling-stroke;
-}
-.risk-plan .hazard-core {
-  fill: var(--color-risk-critical);
-}
-.risk-plan .leader {
-  stroke: var(--color-ice);
-  stroke-opacity: 0.45;
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-  fill: none;
-  animation: risk-fade 0.5s ease-out both;
-  animation-delay: var(--d);
-}
-.risk-plan .leader-end {
-  fill: var(--color-ice);
-  fill-opacity: 0.7;
-  animation: risk-fade 0.5s ease-out both;
-  animation-delay: var(--d);
-}
-[data-color-mode="light"] .risk-plan .anchor {
-  fill: #FFFFFF;
-}
-[data-color-mode="light"] .risk-plan .anchor.is-conflict {
-  fill: var(--color-risk-high);
-}
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-.risk-ping {
-  transform-box: fill-box;
-  transform-origin: center;
-  fill: none;
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
-  animation: risk-ping 2.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
-  animation-delay: var(--d, 3s);
+  stroke: var(--color-electric);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 0 1;
   opacity: 0;
+  filter: drop-shadow(0 0 3px #026BE3);
 }
-.risk-ping.is-critical {
-  stroke: var(--color-risk-critical);
+[data-color-mode="light"] .relief .profile {
+  stroke-opacity: calc(var(--o) * 0.8);
 }
-.risk-ping.is-high {
-  stroke: var(--color-risk-high);
+[data-color-mode="light"] .relief .glint {
+  stroke: #026BE3;
+  filter: none;
 }
-@keyframes risk-ping {
-  0% {
-    transform: scale(0.4);
-    opacity: 0.9;
-  }
-  100% {
-    transform: scale(2.4);
-    opacity: 0;
-  }
-}
-.risk-stage {
-  container-type: size;
-}
-.map-pin {
-  --u: max(100cqw, 100cqh);
-  position: absolute;
-  left: calc(50% + (var(--vx) - 500) * var(--u) / 1000);
-  top: calc(50% + (var(--vy) - 500) * var(--u) / 1000);
-}
-.map-finding {
-  animation: finding-in 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
-  animation-delay: var(--d);
-}
-@keyframes finding-in {
+@keyframes relief-in {
   from {
     opacity: 0;
-    translate: 0 6px;
-  }
-}
-.map-scale {
-  width: calc(100 * max(100cqw, 100cqh) / 1000);
-}
-@container (width < 38rem) {
-  .map-pin, .map-legend {
-    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .risk-scan, .risk-contours, .map-finding, .risk-plan .leader, .risk-plan .leader-end, .risk-plan .anchor {
+  .relief .profile {
     animation: none;
   }
-  .risk-plan .mooring {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-  .scan-line, .risk-ping {
+  .relief .glint {
     display: none;
   }
 }
@@ -2606,9 +2400,6 @@
 }
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
-    :root, :host {
-      --scan: 115%;
-    }
     *, ::before, ::after, ::backdrop {
       --tw-border-style: solid;
       --tw-leading: initial;

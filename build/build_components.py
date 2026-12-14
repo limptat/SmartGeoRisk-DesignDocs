@@ -322,7 +322,7 @@ A status label: one or two words on a 10% tint of the status colour, with a 30% 
 
 ## In the product
 
-- **Findings** on the login risk map, and in every findings list: the risk pill beside the finding's name (*Shallow gas* · Critical), compact (`h-6 gap-1.5 px-2 text-xs`).
+- **Findings** in every findings list: the risk pill beside the finding's name (*Shallow gas* · Critical), compact (`h-6 gap-1.5 px-2 text-xs`).
 - **Run status** in the app header, after the nav (proposed): `pill-live` with a live dot and the count (*2 running*), or `pill-idle` *No runs in progress*.
 - **Operating limits** in marine operations, compact (`h-6 px-2.5 text-xs`): *Within limits* (`pill-live`), *Near limit* (`pill-warn`) or *Over limit* (`pill-alert`) against the vessel's limits. Its `title` lists the limits.
 

@@ -14,7 +14,7 @@ TODAY = datetime.date.today().isoformat()
 # ── Colour ── (name, dark, light, usage)  — order as in src/styles.css
 COLORS = [
     ("color-signature", "#00338f", "#00338f",
-     "ASH Signature Blue, shared with AIROV: large brand moments, such as the depth behind the login risk map, and in light mode large mono readouts on `color-trench` (11.2:1). Never text in dark mode (1.7:1 on `color-trench`)."),
+     "ASH Signature Blue, shared with AIROV: large brand moments, such as the depth behind the login seabed relief, and in light mode large mono readouts on `color-trench` (11.2:1). Never text in dark mode (1.7:1 on `color-trench`)."),
     ("color-sea", "#026be3", "#026be3",
      "Sea Blue, the SmartGeoRisk wordmark. Fills of primary buttons (white label, 4.98:1), avatars, selected seats and the pressed mode switch in light mode; the current-page underline of `.nav-link` and `.tab` in light mode; the slider fill. Not text in dark mode (3.7:1)."),
     ("color-electric", "#00ccff", "#0079a8",

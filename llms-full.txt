@@ -111,7 +111,7 @@ Dark is the default mode. Names match the Tailwind v4 theme in `tailwind/styles.
 
 | Token | Dark | Light | Tailwind | Use |
 | --- | --- | --- | --- | --- |
-| `--color-signature` | #00338F | #00338F | `bg-signature text-signature border-signature` | ASH Signature Blue, shared with AIROV: large brand moments, such as the depth behind the login risk map, and in light mode large mono readouts on `color-trench` (11.2:1). Never text in dark mode (1.7:1 on `color-trench`). |
+| `--color-signature` | #00338F | #00338F | `bg-signature text-signature border-signature` | ASH Signature Blue, shared with AIROV: large brand moments, such as the depth behind the login seabed relief, and in light mode large mono readouts on `color-trench` (11.2:1). Never text in dark mode (1.7:1 on `color-trench`). |
 | `--color-sea` | #026BE3 | #026BE3 | `bg-sea text-sea border-sea` | Sea Blue, the SmartGeoRisk wordmark. Fills of primary buttons (white label, 4.98:1), avatars, selected seats and the pressed mode switch in light mode; the current-page underline of `.nav-link` and `.tab` in light mode; the slider fill. Not text in dark mode (3.7:1). |
 | `--color-electric` | #00CCFF | #0079A8 | `bg-electric text-electric border-electric` | Electric Cyan. Focus outline on every control, selection, the current-page underline in dark mode, signal text, and plans drawn on the map (the anchor pattern, the scan line). As text it reads on `color-trench` and `color-hull` in both modes (4.88:1 light); on `color-abyss` in light mode it is 4.46:1, so use it there only at 24px or larger. |
 | `--color-aqua` | #45D6C5 | #00857A | `bg-aqua text-aqua border-aqua` | Aqua Teal: approved and healthy. `.pill-live`, the switched-on `.toggle`, the approved tick on a finding. Text reads on `color-trench` and `color-hull` in both modes (4.53:1 light). In light mode it misses 4.5:1 on `color-abyss` (4.14) and on its own 10% pill tint (3.97): the ASH value shared with AIROV, kept and flagged. |
@@ -444,7 +444,7 @@ A status label: one or two words on a 10% tint of the status colour, with a 30% 
 
 #### In the product
 
-- **Findings** on the login risk map, and in every findings list: the risk pill beside the finding's name (*Shallow gas* · Critical), compact (`h-6 gap-1.5 px-2 text-xs`).
+- **Findings** in every findings list: the risk pill beside the finding's name (*Shallow gas* · Critical), compact (`h-6 gap-1.5 px-2 text-xs`).
 - **Run status** in the app header, after the nav (proposed): `pill-live` with a live dot and the count (*2 running*), or `pill-idle` *No runs in progress*.
 - **Operating limits** in marine operations, compact (`h-6 px-2.5 text-xs`): *Within limits* (`pill-live`), *Near limit* (`pill-warn`) or *Over limit* (`pill-alert`) against the vessel's limits. Its `title` lists the limits.
 
@@ -756,15 +756,11 @@ A slider for a value on a scale, such as the opacity of the risk layer on the st
 
 - `.scroll-thin`: Small helpers
 - `.logo-for-dark`, `.logo-for-light`: Logo that swaps with the mode: <img class="logo-for-dark"> + <img class="logo-for-light">
-- `.brand-floor`: Depth behind the map: Signature Blue rising from the floor, a Sea Blue glow over the vessel.
-- `.risk-scan`: The scan runs once on the brand panel; its children read --scan.
-- `.risk-contours`, `.c-minor`, `.c-major`, `.c-grid`: Contours and graticule: c-minor every 1 m, c-major every 5 m, c-grid the graticule. They fade in on load.
-- `.risk-cells`, `.r1`, `.r2`, `.r3`, `.r4`: Risk cells, revealed behind the scan line
-- `.scan-line`: The scan line: Electric Cyan, crossing the map once on load at --scan, with a soft glow
-- `.risk-plan`, `.pockmark`, `.mooring`, `.is-conflict`, `.anchor`, `.keepout`, `.vessel`, `.hazard`, `.hazard-core`, `.leader`, `.leader-end`: The plan: seabed features, the anchor pattern and the findings' leader lines
-- `.risk-ping`, `.is-critical`, `.is-high`: A ring breathes out of the critical finding and the conflicting anchor, after the scan
-- `.risk-stage`, `.map-pin`, `.map-finding`: HTML on the map: findings and the legend, placed in map units
-- `.map-scale`: The scale bar is 100 map units: 200 m
+- `.relief-panel`: The brand panel is dark chocolate in dark mode; the sign-in side keeps the slate surfaces. Redefining --color-abyss here also recolours the profile fills and the headline scrim inside the panel.
+- `.relief-sky`: Depth behind the terrain: a Sea Blue glow over the seamount, Signature Blue rising from the floor
+- `.relief`, `.occlude`: Each profile is filled with the page colour, so nearer profiles hide the ones behind
+- `.profile`: Profiles: hairlines in the line colour, fading with distance (--o), appearing far to near on load (--k)
+- `.glint`: The glints: short lights in the brand colours, Electric Cyan with a Sea Blue glow (Sea Blue in light mode). login.js starts them one by one, each on a profile picked at random and placed right after it, so nearer profiles still hide it. It sets the dash and the width (2 px on screen) and runs each one with Web Animations.
 
 ## Dark and light mode
 
