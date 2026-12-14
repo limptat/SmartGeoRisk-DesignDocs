@@ -1,4 +1,4 @@
-"""Rebuild SGR Design Docs from the platform prototype.
+"""Rebuild SmartGeoRisk Design Docs from the platform prototype.
 
     python3 designDocs/build/build.py              # platform is the folder next to designDocs
     python3 designDocs/build/build.py /path/to/platform

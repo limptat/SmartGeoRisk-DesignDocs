@@ -1,8 +1,8 @@
-# SGR guidelines
+# SmartGeoRisk guidelines
 
-SGR (SmartGeoRisk AI) is ASH's offshore geohazard and marine operations platform: AI extracts knowledge from survey and geotechnical reports, ranks geohazard risk and supports vessel and anchor planning, with a full audit trail.
+SmartGeoRisk is ASH's offshore geohazard and marine operations platform: AI extracts knowledge from survey and geotechnical reports, ranks geohazard risk and supports vessel and anchor planning, with a full audit trail.
 
-- **Name:** SmartGeoRisk AI; SGR for short. An ASH product
+- **Name:** SmartGeoRisk. An ASH product
 - **Tagline:** Decide on solid ground
 - **Look:** Seabed Risk Intelligence: a slate survey chart, contours and hex-ranked risk, with the ASH blues for plans and signal
 - **Personality:** Evidence-led, precise, calm, decisive, industrial
@@ -26,7 +26,7 @@ SGR (SmartGeoRisk AI) is ASH's offshore geohazard and marine operations platform
 ## Type
 
 - Two families, the same as AIROV: **Archivo** (`--font-sans`) for everything, **JetBrains Mono** (`--font-mono`) for machine values: IDs, keys, survey references (*SBP line 14*), report sections (*GI report §4.2*), coordinates and measurements. Both are variable fonts in `fonts/`.
-- Archivo's width axis echoes the wide SGR wordmark: set `type-display` at `font-stretch: 125%`, `type-page-title` and `type-brand-title` at 112%. Everything else stays at 100%.
+- Archivo's width axis echoes the wide SmartGeoRisk wordmark: set `type-display` at `font-stretch: 125%`, `type-page-title` and `type-brand-title` at 112%. Everything else stays at 100%.
 - Weights: 400 for reading, 500 for labels and navigation, 600 for buttons and headings.
 - Headlines tighten slightly (`-0.01em`; `-0.025em` for `type-display`) and use line height 1.25 or less.
 - UI text is 14px (`type-body`); labels and pills 13px; metadata 12px. Paragraphs of explanation take line height 1.625.

@@ -1,8 +1,8 @@
 /* ──────────────────────────────────────────────────────────────────────────
-   SGR colour mode — dark (default) or light
+   SmartGeoRisk colour mode — dark (default) or light
 
    Load this in <head>, before the stylesheet, so a page never flashes the
-   wrong mode. It sets data-color-mode on <html>; the SGR stylesheet's colour
+   wrong mode. It sets data-color-mode on <html>; the SmartGeoRisk stylesheet's colour
    tokens follow that attribute. The choice is remembered in
    localStorage and kept in step across open tabs.
 
@@ -12,8 +12,8 @@
        <button type="button" data-set-mode="dark"  aria-pressed="true"  …>…</button>
      </div>
 
-   In any framework: SGR.colorMode.set('light' | 'dark'), .toggle() and .get().
-   SGR.colorMode.subscribe(fn) calls fn(mode) on every change, e.g. to redraw
+   In any framework: SmartGeoRisk.colorMode.set('light' | 'dark'), .toggle() and .get().
+   SmartGeoRisk.colorMode.subscribe(fn) calls fn(mode) on every change, e.g. to redraw
    canvas, D3 or WebGL drawings; it returns a function that unsubscribes.
    ────────────────────────────────────────────────────────────────────────── */
 (() => {
@@ -68,5 +68,5 @@
     if (event.key === KEY && MODES.includes(event.newValue) && event.newValue !== get()) apply(event.newValue);
   });
 
-  window.SGR = { ...(window.SGR || {}), colorMode: { get, set, toggle, subscribe } };
+  window.SmartGeoRisk = { ...(window.SmartGeoRisk || {}), colorMode: { get, set, toggle, subscribe } };
 })();

@@ -36,7 +36,7 @@ The button is the same height as the mode switch (34px). Under 768px only the av
 
 ## Other dropdowns
 
-The same `.menu` and `.menu-item` classes make SGR's other dropdowns, such as the study picker and the map filters. For a choice inside one, use `role="menuitemradio"` (one of several) or `role="menuitemcheckbox"` (any number, as in the map filters) with `aria-checked`, and show the state with a tick that is only visible when checked:
+The same `.menu` and `.menu-item` classes make SmartGeoRisk's other dropdowns, such as the study picker and the map filters. For a choice inside one, use `role="menuitemradio"` (one of several) or `role="menuitemcheckbox"` (any number, as in the map filters) with `aria-checked`, and show the state with a tick that is only visible when checked:
 
 ```html
 <button type="button" role="menuitemradio" aria-checked="true" class="menu-item">

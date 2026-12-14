@@ -1,8 +1,8 @@
-// SGR colours for canvas, D3 and WebGL code, which can't read CSS variables.
+// SmartGeoRisk colours for canvas, D3 and WebGL code, which can't read CSS variables.
 
 export type ColorMode = 'dark' | 'light';
 
-export const SGR_COLORS = {
+export const SMARTGEORISK_COLORS = {
   dark: {
     signature: '#00338F',
     sea: '#026BE3',
@@ -44,4 +44,4 @@ export const SGR_COLORS = {
 // Live dots in light mode use a brighter teal than text-safe aqua.
 export const LIVE_MARK_LIGHT = '#00A08E';
 
-export const colorsFor = (mode: ColorMode) => SGR_COLORS[mode];
+export const colorsFor = (mode: ColorMode) => SMARTGEORISK_COLORS[mode];

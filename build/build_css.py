@@ -52,7 +52,7 @@ with tempfile.TemporaryDirectory() as tmp:
     preview = (tmp / "css" / "preview.css").read_text() if r.returncode == 0 else None
     if preview is None: print("WARNING: Tailwind failed on the previews; kept the existing preview.css.\n" + r.stderr[-400:])
     used = json.loads((tmp / "node_modules" / "tailwindcss" / "package.json").read_text())["version"]
-header = (f"/* SGR — plain CSS for projects without Tailwind.\n"
+header = (f"/* SmartGeoRisk — plain CSS for projects without Tailwind.\n"
           f"   Compiled by Tailwind {used} from platform/src/styles.css: tokens, light mode, base styles and every\n"
           f"   component class (btn, panel, field, pill, tab, toggle, menu, dialog…). No utility classes.\n"
           f"   Fonts load from ../fonts/ and images from ../img/. Set data-color-mode=\"light\" on <html> for light mode. */\n")

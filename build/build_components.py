@@ -1,4 +1,4 @@
-"""Writes project/components/<Comp>/README.md and preview.html for the SGR design system.
+"""Writes project/components/<Comp>/README.md and preview.html for the SmartGeoRisk design system.
 Markup and icons follow the platform prototype pages. Edit the components here, then run build.py."""
 import shutil, pathlib, sys, textwrap
 
@@ -85,7 +85,7 @@ Buttons start, confirm and cancel things; `.btn` plus one colour variant and, if
 
 ## The consumer provides
 
-A verb-first label in sentence case, an optional 16px icon (20px in `btn-lg`) before it, and `type="button"` unless it submits a form. Icon-only buttons need `aria-label` and `data-tip`. Toggle-style ghost buttons use `aria-pressed`; add `aria-pressed:bg-ice/10 aria-pressed:text-ice` for the pressed look, as SGR does.
+A verb-first label in sentence case, an optional 16px icon (20px in `btn-lg`) before it, and `type="button"` unless it submits a form. Icon-only buttons need `aria-label` and `data-tip`. Toggle-style ghost buttons use `aria-pressed`; add `aria-pressed:bg-ice/10 aria-pressed:text-ice` for the pressed look, as SmartGeoRisk does.
 
 ## States
 
@@ -215,7 +215,7 @@ C["ValueBox"] = (page("Forms", 200, "ValueBox", f"""
   <div>
     <span class="field-label" id="rtmp-label">Study ID</span>
     <div class="value-box mt-1.5">
-      <span class="min-w-0 flex-1 truncate" aria-labelledby="rtmp-label">SGR-B4C-2026-0412</span>
+      <span class="min-w-0 flex-1 truncate" aria-labelledby="rtmp-label">SmartGeoRisk-B4C-2026-0412</span>
       <button type="button" class="btn btn-ghost btn-sm btn-icon" aria-label="Copy study ID" data-tip="Copy study ID">{COPY4}</button>
     </div>
   </div>
@@ -576,7 +576,7 @@ The button is the same height as the mode switch (34px). Under 768px only the av
 
 ## Other dropdowns
 
-The same `.menu` and `.menu-item` classes make SGR's other dropdowns, such as the study picker and the map filters. For a choice inside one, use `role="menuitemradio"` (one of several) or `role="menuitemcheckbox"` (any number, as in the map filters) with `aria-checked`, and show the state with a tick that is only visible when checked:
+The same `.menu` and `.menu-item` classes make SmartGeoRisk's other dropdowns, such as the study picker and the map filters. For a choice inside one, use `role="menuitemradio"` (one of several) or `role="menuitemcheckbox"` (any number, as in the map filters) with `aria-checked`, and show the state with a tick that is only visible when checked:
 
 ```html
 <button type="button" role="menuitemradio" aria-checked="true" class="menu-item">
