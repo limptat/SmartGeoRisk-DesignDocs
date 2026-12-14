@@ -1,6 +1,6 @@
-# SmartGeoRisk Design Docs
+# Smart GeoRisk Design Docs
 
-The SmartGeoRisk design system for developers in any frontend framework: design tokens, components and guidelines. Tailwind first, with a plain-CSS option.
+The Smart GeoRisk design system for developers in any frontend framework: design tokens, components and guidelines. Tailwind first, with a plain-CSS option.
 
 ## Put it online
 
@@ -13,9 +13,9 @@ Visitors use the sun and moon buttons to see every token and component in light 
 ```
 designDocs/
 ├─ index.html               the site: tokens, components, guidelines and code to copy
-├─ sgr-design-kit.zip     the SmartGeoRisk Design Kit: every file a developer needs, in one download
+├─ sgr-design-kit.zip     the Smart GeoRisk Design Kit: every file a developer needs, in one download
 ├─ guidelines.md            the written guidelines as plain text
-├─ llms.txt                 for Claude and other AI tools: what SmartGeoRisk is and where everything is
+├─ llms.txt                 for Claude and other AI tools: what Smart GeoRisk is and where everything is
 ├─ llms-full.txt            for Claude and other AI tools: everything on the site in one plain-text file
 ├─ tailwind/
 │  └─ styles.css            WITH TAILWIND v4: tokens, light mode and every component class, ready for any framework
@@ -35,9 +35,9 @@ designDocs/
 
 ## For developers
 
-The SmartGeoRisk Design Kit works in Angular, Gatsby, Laravel, Next.js, Nuxt, Qwik, React, SolidJS, Svelte, Vue or plain HTML. Start with **Download the SmartGeoRisk Design Kit** on the site.
+The Smart GeoRisk Design Kit works in Angular, Gatsby, Laravel, Next.js, Nuxt, Qwik, React, SolidJS, Svelte, Vue or plain HTML. Start with **Download the Smart GeoRisk Design Kit** on the site.
 
-Building with Claude? Give it the address of the site's `llms.txt`. In a project, put the kit's `CLAUDE.md` and `llms-full.txt` in the root, so Claude Code follows SmartGeoRisk on every task.
+Building with Claude? Give it the address of the site's `llms.txt`. In a project, put the kit's `CLAUDE.md` and `llms-full.txt` in the root, so Claude Code follows Smart GeoRisk on every task.
 
 - **With Tailwind v4 (recommended):** use the kit's `tailwind/styles.css` as your main CSS file, as it is, and put its `fonts/` and `img/` in your static folder (`public/` in most frameworks). Tailwind finds your class names on its own.
 - **Without Tailwind:** put the kit's `css/`, `fonts/` and `img/` side by side in your static folder and link `css/sgr.css`. The component classes work as they are.

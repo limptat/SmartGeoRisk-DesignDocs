@@ -59,7 +59,7 @@ def icon(symbol_svg):
             f'<g transform="translate({x:.2f} {y:.2f}) scale({s:.4f})">{body}</g></svg>\n')
 
 def no_tile(svg):
-    """ded's favicon is the symbol on a transparent ground. SmartGeoRisk's platform favicon already is; a tile, if one is ever added, comes off."""
+    """ded's favicon is the symbol on a transparent ground. Smart GeoRisk's platform favicon already is; a tile, if one is ever added, comes off."""
     out, n = re.subn(r"<rect\b[^>]*/>", "", svg, count=1)
     return out
 

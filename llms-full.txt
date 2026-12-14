@@ -1,13 +1,13 @@
-# SmartGeoRisk Design Kit: full reference
+# Smart GeoRisk Design Kit: full reference
 
-> Design tokens, components and guidelines for building SmartGeoRisk screens. SmartGeoRisk is ASH's offshore geohazard and marine operations platform: AI extracts knowledge from survey and geotechnical reports, ranks geohazard risk and supports vessel and anchor planning, with a full audit trail.
+> Design tokens, components and guidelines for building Smart GeoRisk screens. Smart GeoRisk is ASH's offshore geohazard and marine operations platform: AI extracts knowledge from survey and geotechnical reports, ranks geohazard risk and supports vessel and anchor planning, with a full audit trail.
 
-This file is for Claude and other AI coding tools: everything in SmartGeoRisk Design Docs as plain text. Follow the rules first; the rest is the reference.
+This file is for Claude and other AI coding tools: everything in Smart GeoRisk Design Docs as plain text. Follow the rules first; the rest is the reference.
 
-## Rules for building SmartGeoRisk screens
+## Rules for building Smart GeoRisk screens
 
-- Build screens from SmartGeoRisk's component classes: `.btn`, `[data-tip]`, `.toast`, `.panel`, `.tab`, `.nav-link`, `.field`, `.pill`, `.dialog`, `.mode-switch`, `.user-chip`, `.menu`, `.toggle`, `.value-box`, `.switch`, `.progress`, `.range`. Use the markup each component gives, add its variant class where it has them (for example `btn-primary`), and don't restyle the classes or rebuild them from utilities.
-- Take every colour from the SmartGeoRisk tokens: as Tailwind utilities (`bg-abyss`, `bg-trench`, `text-ice/70`, `border-ice/10`, `bg-sea`) or as CSS variables (`var(--color-trench)`). Never use Tailwind's default palette (`blue-500`, `gray-800`) or a hex value of your own.
+- Build screens from Smart GeoRisk's component classes: `.btn`, `[data-tip]`, `.toast`, `.panel`, `.tab`, `.nav-link`, `.field`, `.pill`, `.dialog`, `.mode-switch`, `.user-chip`, `.menu`, `.toggle`, `.value-box`, `.switch`, `.progress`, `.range`. Use the markup each component gives, add its variant class where it has them (for example `btn-primary`), and don't restyle the classes or rebuild them from utilities.
+- Take every colour from the Smart GeoRisk tokens: as Tailwind utilities (`bg-abyss`, `bg-trench`, `text-ice/70`, `border-ice/10`, `bg-sea`) or as CSS variables (`var(--color-trench)`). Never use Tailwind's default palette (`blue-500`, `gray-800`) or a hex value of your own.
 - Spacing, sizes and corners use Tailwind's standard scale on a 4px grid, as the tokens list. Controls are 40px tall (`h-10`), 32px in dense toolbars, 48px only for the one main action of an empty state.
 - Archivo (`font-sans`) for everything you read; JetBrains Mono (`font-mono`) for machine values: IDs, keys, survey references, coordinates, measurements, counters.
 - Dark mode is the default. Light mode swaps the same tokens under `data-color-mode="light"` on `<html>`, so never write a separate light colour into a component. Load `js/color-mode.js` in the `<head>`, before the stylesheet. Put `data-color-mode="dark"` on an area that must stay dark, such as video.
@@ -16,18 +16,18 @@ This file is for Claude and other AI coding tools: everything in SmartGeoRisk De
 - Geohazard risk always uses the risk scale (`pill-risk-low` … `pill-risk-critical`, `text-risk-*`), with its word: never `color-alert` for risk, and never colour alone.
 - Icon-only buttons need an `aria-label` and a `data-tip` tooltip with the same words. Keep the visible focus outline on everything interactive.
 - Icons come from Lucide (lucide.dev, ISC License): inline SVG line icons on a 24px grid, 2px stroke, `stroke="currentColor"`. Take any new icon from Lucide, so it matches.
-- Write the product name in full: SmartGeoRisk. Never shorten it, and don't add “AI”.
+- Write the product name in full, as two words: Smart GeoRisk. Never shorten it, and don't add “AI”.
 
 ## Set up
 
-1. Download the SmartGeoRisk Design Kit (`sgr-design-kit.zip`) and unzip it.
+1. Download the Smart GeoRisk Design Kit (`sgr-design-kit.zip`) and unzip it.
 2. With Tailwind CSS v4, use `tailwind/styles.css` as the main CSS file: it already imports Tailwind. Without Tailwind, link `css/sgr.css` instead.
 3. Put `fonts/` and `img/` in the static folder (`public/` in most frameworks).
 4. Load `js/color-mode.js` in the `<head>`, before the stylesheet, so the page never flashes the wrong mode.
 
 ## Brand
 
-- **Name:** SmartGeoRisk
+- **Name:** Smart GeoRisk
 - **Tagline:** Decide on solid ground
 - **Look:** Seabed Risk Intelligence: the seabed as a survey-grade terrain wireframe in perspective, with short Electric Cyan lights that stop and blink as they read it, and the ASH blues for plans and signal
 - **Personality:** Evidence-led, precise, calm, decisive, industrial
@@ -53,7 +53,7 @@ This file is for Claude and other AI coding tools: everything in SmartGeoRisk De
 ### Type
 
 - Two families, the same as AIROV: **Archivo** (`--font-sans`) for everything, **JetBrains Mono** (`--font-mono`) for machine values: IDs, keys, survey references (*SBP line 14*), report sections (*GI report §4.2*), coordinates and measurements. Both are variable fonts in `fonts/`.
-- Archivo's width axis echoes the wide SmartGeoRisk wordmark: set `type-display` at `font-stretch: 125%`, `type-page-title` and `type-brand-title` at 112%. Everything else stays at 100%.
+- Archivo's width axis echoes the wide Smart GeoRisk wordmark: set `type-display` at `font-stretch: 125%`, `type-page-title` and `type-brand-title` at 112%. Everything else stays at 100%.
 - Weights: 400 for reading, 500 for labels and navigation, 600 for buttons and headings.
 - Headlines tighten slightly (`-0.01em`; `-0.025em` for `type-display`) and use line height 1.25 or less.
 - UI text is 14px (`type-body`); labels and pills 13px; metadata 12px. Paragraphs of explanation take line height 1.625.
@@ -112,7 +112,7 @@ Dark is the default mode. Names match the Tailwind v4 theme in `tailwind/styles.
 | Token | Dark | Light | Tailwind | Use |
 | --- | --- | --- | --- | --- |
 | `--color-signature` | #00338F | #00338F | `bg-signature text-signature border-signature` | ASH Signature Blue, shared with AIROV: large brand moments, such as the depth behind the login seabed relief, and in light mode large mono readouts on `color-trench` (11.2:1). Never text in dark mode (1.7:1 on `color-trench`). |
-| `--color-sea` | #026BE3 | #026BE3 | `bg-sea text-sea border-sea` | Sea Blue, the SmartGeoRisk wordmark. Fills of primary buttons (white label, 4.98:1), avatars, selected seats and the pressed mode switch in light mode; the current-page underline of `.nav-link` and `.tab` in light mode; the slider fill. Not text in dark mode (3.7:1). |
+| `--color-sea` | #026BE3 | #026BE3 | `bg-sea text-sea border-sea` | Sea Blue, the Smart GeoRisk wordmark. Fills of primary buttons (white label, 4.98:1), avatars, selected seats and the pressed mode switch in light mode; the current-page underline of `.nav-link` and `.tab` in light mode; the slider fill. Not text in dark mode (3.7:1). |
 | `--color-electric` | #00CCFF | #0079A8 | `bg-electric text-electric border-electric` | Electric Cyan. Focus outline on every control, selection, the current-page underline in dark mode, signal text, and plans drawn on the map (the anchor pattern, the scan line). As text it reads on `color-trench` and `color-hull` in both modes (4.88:1 light); on `color-abyss` in light mode it is 4.46:1, so use it there only at 24px or larger. |
 | `--color-aqua` | #45D6C5 | #00857A | `bg-aqua text-aqua border-aqua` | Aqua Teal: approved and healthy. `.pill-live`, the switched-on `.toggle`, the approved tick on a finding. Text reads on `color-trench` and `color-hull` in both modes (4.53:1 light). In light mode it misses 4.5:1 on `color-abyss` (4.14) and on its own 10% pill tint (3.97): the ASH value shared with AIROV, kept and flagged. |
 | `--color-ice` | #EEF2F6 | #0E1726 | `bg-ice text-ice border-ice` | Near-white in dark mode, slate navy in light: the text and icon colour on `color-abyss`, `color-trench` and `color-hull` (≥15:1 in both modes). At low opacity it draws every hairline (7–15%) and tint (3–10%). Secondary text is this at 55–80%. |
@@ -240,7 +240,7 @@ Buttons start, confirm and cancel things; `.btn` plus one colour variant and, if
 
 #### The consumer provides
 
-A verb-first label in sentence case, an optional 16px icon (20px in `btn-lg`) before it, and `type="button"` unless it submits a form. Icon-only buttons need `aria-label` and `data-tip`. Toggle-style ghost buttons use `aria-pressed`; add `aria-pressed:bg-ice/10 aria-pressed:text-ice` for the pressed look, as SmartGeoRisk does.
+A verb-first label in sentence case, an optional 16px icon (20px in `btn-lg`) before it, and `type="button"` unless it submits a form. Icon-only buttons need `aria-label` and `data-tip`. Toggle-style ghost buttons use `aria-pressed`; add `aria-pressed:bg-ice/10 aria-pressed:text-ice` for the pressed look, as Smart GeoRisk does.
 
 #### States
 
@@ -564,7 +564,7 @@ The button is the same height as the mode switch (34px). Under 768px only the av
 
 #### Other dropdowns
 
-The same `.menu` and `.menu-item` classes make SmartGeoRisk's other dropdowns, such as the study picker and the map filters. For a choice inside one, use `role="menuitemradio"` (one of several) or `role="menuitemcheckbox"` (any number, as in the map filters) with `aria-checked`, and show the state with a tick that is only visible when checked:
+The same `.menu` and `.menu-item` classes make Smart GeoRisk's other dropdowns, such as the study picker and the map filters. For a choice inside one, use `role="menuitemradio"` (one of several) or `role="menuitemcheckbox"` (any number, as in the map filters) with `aria-checked`, and show the state with a tick that is only visible when checked:
 
 ```html
 <button type="button" role="menuitemradio" aria-checked="true" class="menu-item">
@@ -787,7 +787,7 @@ Icons: take any new icon from Lucide. Both licences allow free commercial use; k
 | Lucide | Lucide Icons and Contributors | ISC License | https://lucide.dev/license |
 | Feather: a few Lucide icons, including the close (x) icon | Cole Bemis | MIT License | https://lucide.dev/license |
 
-## Files in the SmartGeoRisk Design Kit
+## Files in the Smart GeoRisk Design Kit
 
 - `tailwind/styles.css`: With Tailwind v4: tokens, light mode and every component class, your main CSS file
 - `css/sgr.css`: Without Tailwind: the same, compiled to plain CSS (one file to link)
@@ -799,4 +799,4 @@ Icons: take any new icon from Lucide. Both licences allow free commercial use; k
 - `fonts/`: Archivo and JetBrains Mono, variable woff2 (SIL OFL)
 - `img/`: Logos and app icons (SVG and PNG), favicon and background images
 - `guidelines.md`: These guidelines as plain text
-- `CLAUDE.md`: SmartGeoRisk's rules for Claude Code: put it in your project root
+- `CLAUDE.md`: Smart GeoRisk's rules for Claude Code: put it in your project root

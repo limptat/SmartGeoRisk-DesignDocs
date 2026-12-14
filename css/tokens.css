@@ -1,4 +1,4 @@
-/* SmartGeoRisk tokens as CSS variables only, for projects without Tailwind that want the colours, fonts and
+/* Smart GeoRisk tokens as CSS variables only, for projects without Tailwind that want the colours, fonts and
    sizes but not the component classes. Dark is the default; light applies under data-color-mode="light". */
 
 :root,

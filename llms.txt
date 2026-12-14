@@ -1,12 +1,12 @@
-# SmartGeoRisk Design Kit
+# Smart GeoRisk Design Kit
 
-> Design tokens, components and guidelines for building SmartGeoRisk screens. SmartGeoRisk is ASH's offshore geohazard and marine operations platform: AI extracts knowledge from survey and geotechnical reports, ranks geohazard risk and supports vessel and anchor planning, with a full audit trail.
+> Design tokens, components and guidelines for building Smart GeoRisk screens. Smart GeoRisk is ASH's offshore geohazard and marine operations platform: AI extracts knowledge from survey and geotechnical reports, ranks geohazard risk and supports vessel and anchor planning, with a full audit trail.
 
-Build SmartGeoRisk screens with the component classes and tokens in `tailwind/styles.css` (Tailwind CSS v4) or `css/sgr.css` (plain CSS). Never invent colours, fonts or sizes: use the tokens. Dark mode is the default; light mode is the same tokens under `data-color-mode="light"`. Icons come from Lucide (ISC License); the fonts are Archivo and JetBrains Mono (SIL Open Font License 1.1).
+Build Smart GeoRisk screens with the component classes and tokens in `tailwind/styles.css` (Tailwind CSS v4) or `css/sgr.css` (plain CSS). Never invent colours, fonts or sizes: use the tokens. Dark mode is the default; light mode is the same tokens under `data-color-mode="light"`. Icons come from Lucide (ISC License); the fonts are Archivo and JetBrains Mono (SIL Open Font License 1.1).
 
 ## Docs
 
-- [Full reference](llms-full.txt): rules for building SmartGeoRisk screens, the guidelines, every token, every component's markup and rules, and the class reference, in one file. Read this first.
+- [Full reference](llms-full.txt): rules for building Smart GeoRisk screens, the guidelines, every token, every component's markup and rules, and the class reference, in one file. Read this first.
 - [Guidelines](guidelines.md): the design guidelines only.
 
 ## Files
@@ -17,8 +17,8 @@ Build SmartGeoRisk screens with the component classes and tokens in `tailwind/st
 - [js/color-mode.js](js/color-mode.js): dark and light mode.
 - [tokens/tokens.json](tokens/tokens.json): every token with its usage note.
 - [tokens/sgr-colors.ts](tokens/sgr-colors.ts): colours for canvas, D3 and WebGL.
-- [sgr-design-kit.zip](sgr-design-kit.zip): the SmartGeoRisk Design Kit: all of the above, the fonts, the logos, and a CLAUDE.md for Claude Code.
+- [sgr-design-kit.zip](sgr-design-kit.zip): the Smart GeoRisk Design Kit: all of the above, the fonts, the logos, and a CLAUDE.md for Claude Code.
 
 ## Optional
 
-- [SmartGeoRisk Design Docs](index.html): the same, for people, with live examples and code for every framework.
+- [Smart GeoRisk Design Docs](index.html): the same, for people, with live examples and code for every framework.

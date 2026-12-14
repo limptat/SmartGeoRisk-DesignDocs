@@ -1,4 +1,4 @@
-"""SmartGeoRisk design tokens — docs-style site (top bar, sidebar, one page per topic, On this page, search).
+"""Smart GeoRisk design tokens — docs-style site (top bar, sidebar, one page per topic, On this page, search).
 Run through build.py. Reads build/source and ../platform; writes the designDocs folder in place."""
 import base64, html, json, pathlib, re, shutil, sys
 import markdown
@@ -62,7 +62,7 @@ STYLES = (PLATFORM / "src" / "styles.css").read_text()
 # Tailwind's automatic source detection instead of platform's @source paths, and font and image URLs
 # that point at the app's static folder (/fonts/, /img/). Every change below is checked; a miss is printed.
 DED_HEADER = """/* ──────────────────────────────────────────────────────────────────────────
-   SmartGeoRisk — design tokens and shared components (Tailwind CSS v4)
+   Smart GeoRisk — design tokens and shared components (Tailwind CSS v4)
 
    Use this file as your app's main CSS file, in any framework: React,
    Next.js, Gatsby, Vue, Nuxt, Angular, Svelte, SolidJS, Qwik, Laravel, or
@@ -92,7 +92,7 @@ def for_ded(css):
     sub(r'@import "tailwindcss" source\(none\);\s*(?:@source [^;]+;\s*)+', lambda m: DED_IMPORT + "\n\n", "the @import and @source lines")
     sub(r'/\* Fonts are self-hosted[^*]*\*/', "/* Fonts are self-hosted. The URLs assume fonts/ is in your static folder; change them if it isn't. */", "the font comment")
     sub(r'url\("\.\./fonts/', 'url("/fonts/', "font URLs")
-    if 'url("../img/' in out: sub(r'url\("\.\./img/', 'url("/img/', "image URLs")   # SmartGeoRisk's stylesheet has no images yet
+    if 'url("../img/' in out: sub(r'url\("\.\./img/', 'url("/img/', "image URLs")   # Smart GeoRisk's stylesheet has no images yet
     sub(r" Wired up by theme\.js\.", "", "the theme.js note")
     sub(r"app\.js handles keys and closing", "your code handles keys and closing", "the app.js note")
     return out
@@ -107,7 +107,7 @@ def js_for_ded(js):
         new, n = re.subn(pattern, repl, out, flags=flags)
         if n: out = new
         else: print(f"NOTE  js/color-mode.js: {what} not found in platform's theme.js, left as it is")
-    sub(r"the colour tokens in\n\s*src/styles\.css follow that attribute", "the SmartGeoRisk stylesheet's colour\n   tokens follow that attribute", "the stylesheet path")
+    sub(r"the colour tokens in\n\s*src/styles\.css follow that attribute", "the Smart GeoRisk stylesheet's colour\n   tokens follow that attribute", "the stylesheet path")
     sub(r"\n   Angular mapping\n.*?(?=\n   ─)", lambda m: (
         "\n   In any framework: SmartGeoRisk.colorMode.set('light' | 'dark'), .toggle() and .get().\n"
         "   SmartGeoRisk.colorMode.subscribe(fn) calls fn(mode) on every change, e.g. to redraw\n"
@@ -118,9 +118,9 @@ MODE_JS = js_for_ded(MODE_JS_SRC)
 (OUT / "js/color-mode.js").write_text(MODE_JS)
 (OUT / "tailwind").mkdir(exist_ok=True)
 (OUT / "tailwind/styles.css").write_text(STYLES)
-(OUT / "css/tokens.css").write_text("/* SmartGeoRisk tokens as CSS variables only, for projects without Tailwind that want the colours, fonts and\n   sizes but not the component classes. Dark is the default; light applies under data-color-mode=\"light\". */\n\n" + PLAIN)
+(OUT / "css/tokens.css").write_text("/* Smart GeoRisk tokens as CSS variables only, for projects without Tailwind that want the colours, fonts and\n   sizes but not the component classes. Dark is the default; light applies under data-color-mode=\"light\". */\n\n" + PLAIN)
 PLAIN_CSS = (OUT / "css/sgr.css").read_text() if (OUT / "css/sgr.css").exists() else ""   # made by build_css.py
-(OUT / "tokens/sgr-colors.ts").write_text("// SmartGeoRisk colours for canvas, D3 and WebGL code, which can't read CSS variables.\n\n" + TS)
+(OUT / "tokens/sgr-colors.ts").write_text("// Smart GeoRisk colours for canvas, D3 and WebGL code, which can't read CSS variables.\n\n" + TS)
 (OUT / "tokens/tokens.dtcg.json").write_text(DTCG)
 # The live previews are drawn by platform's own CSS (preview.css, compiled by build_css.py), plus
 # bundle.css: a small base reset and the preview layout. Neither is a deliverable.
@@ -371,13 +371,13 @@ def sec(pid, title, body, subs=None):
 
 readme = (DS / "README.md").read_text()
 rest = readme[readme.index("## "):]
-LEAD = "SmartGeoRisk is ASH's offshore geohazard and marine operations platform: AI extracts knowledge from survey and geotechnical reports, ranks geohazard risk and supports vessel and anchor planning, with a full audit trail."
-FACTS = [("Name", "SmartGeoRisk"), ("Tagline", "Decide on solid ground"),
+LEAD = "Smart GeoRisk is ASH's offshore geohazard and marine operations platform: AI extracts knowledge from survey and geotechnical reports, ranks geohazard risk and supports vessel and anchor planning, with a full audit trail."
+FACTS = [("Name", "Smart GeoRisk"), ("Tagline", "Decide on solid ground"),
          ("Look", "Seabed Risk Intelligence: the seabed as a survey-grade terrain wireframe in perspective, with short Electric Cyan lights that stop and blink as they read it, and the ASH blues for plans and signal"),
          ("Personality", "Evidence-led, precise, calm, decisive, industrial"),
          ("Modes", "Dark by default, with a light mode for bright rooms and printed maps")]
 FACTS_HTML = '<dl class="facts">' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in FACTS) + "</dl>"
-(OUT / "guidelines.md").write_text("# SmartGeoRisk guidelines\n\n" + LEAD + "\n\n" + "\n".join(f"- **{k}:** {v}" for k, v in FACTS) + "\n\n" + rest)
+(OUT / "guidelines.md").write_text("# Smart GeoRisk guidelines\n\n" + LEAD + "\n\n" + "\n".join(f"- **{k}:** {v}" for k, v in FACTS) + "\n\n" + rest)
 GUIDE = {m.group(1).strip(): m.group(2) for m in re.finditer(r"^## (.+?)\n(.*?)(?=^## |\Z)", rest, re.S | re.M)}
 
 # Overview. The cover is the login page's seabed relief, read from platform on every build (the same terrain,
@@ -395,8 +395,8 @@ else:
     HERO = ("hero-art stripes", "")
 CARDS = [("colour", "Foundations", "Colour, type, spacing, size and radius, dark and light mode, and shadows."),
          ("c-button", "Components", "Buttons, icons, states and every other component, live, with code for every framework in the menu, its Tailwind source and plain CSS."),
-         ("claude", "Build with Claude", "Give Claude these docs, then ask for the SmartGeoRisk page you need."),
-         ("token-files", "Reference", "Every file in the SmartGeoRisk Design Kit, and which tokens each component class uses.")]
+         ("claude", "Build with Claude", "Give Claude these docs, then ask for the Smart GeoRisk page you need."),
+         ("token-files", "Reference", "Every file in the Smart GeoRisk Design Kit, and which tokens each component class uses.")]
 cards = "".join(f'<a class="card-link" href="#{h}"><span class="card-title">{t}</span><span class="card-text">{d}</span><span class="card-go">{I_RIGHT}</span></a>' for h, t, d in CARDS)
 FILES = [("tailwind/styles.css", "With Tailwind v4: tokens, light mode and every component class, your main CSS file"),
          ("css/sgr.css", "Without Tailwind: the same, compiled to plain CSS (one file to link)"),
@@ -406,9 +406,9 @@ FILES = [("tailwind/styles.css", "With Tailwind v4: tokens, light mode and every
          ("tokens/tokens.json", "Every token with its usage note"), ("tokens/tokens.dtcg.json", "W3C design-token JSON (Tokens Studio for Figma)"),
          ("fonts/", "Archivo and JetBrains Mono, variable woff2 (SIL OFL)"),
          ("img/", "Logos and app icons (SVG and PNG), favicon and background images"), ("guidelines.md", "These guidelines as plain text"),
-         ("llms.txt", "For Claude and other AI tools: what SmartGeoRisk is and where everything is"),
+         ("llms.txt", "For Claude and other AI tools: what Smart GeoRisk is and where everything is"),
          ("llms-full.txt", "Everything on this site in one plain-text file, for Claude and other AI tools"),
-         ("CLAUDE.md", "SmartGeoRisk's rules for Claude Code: put it in your project root")]
+         ("CLAUDE.md", "Smart GeoRisk's rules for Claude Code: put it in your project root")]
 KIT_ONLY = {"CLAUDE.md"}   # written into the kit zip only: a CLAUDE.md at the site's root would steer Claude Code working on these docs
 KIT = "sgr-design-kit.zip"
 def file_actions(p):
@@ -423,13 +423,13 @@ def file_row(p, d):
 files_rows = [file_row(p, d) for p, d in FILES]
 FILES_HEAD = ["File", "What it is", '<span class="sr-only">Download or open</span>']
 def kit_button(cls="btn btn-primary"):
-    return f'<a class="{cls}" href="{KIT}" download="{KIT}" data-download data-kit>{I_DOWNLOAD}<span>Download the SmartGeoRisk Design Kit</span></a>'
+    return f'<a class="{cls}" href="{KIT}" download="{KIT}" data-download data-kit>{I_DOWNLOAD}<span>Download the Smart GeoRisk Design Kit</span></a>'
 KIT_NOTE = "<code>sgr-design-kit.zip</code>: every file below in one download"
-page("overview", "Getting started", "SmartGeoRisk", LEAD, [
+page("overview", "Getting started", "Smart GeoRisk", LEAD, [
     sec("overview", "", f'<div class="cards">{cards}</div>'),
-    sec("overview", "What's included", f'<p>Every file is generated from the same data, so they always agree. Download them all in one go as the SmartGeoRisk Design Kit, or one at a time below. Click a value, a variable or a code block anywhere on this site to copy it.</p><p class="kit-row">{kit_button()}<span class="kit-note">{KIT_NOTE}</span></p>{table(FILES_HEAD, files_rows, "files")}'),
+    sec("overview", "What's included", f'<p>Every file is generated from the same data, so they always agree. Download them all in one go as the Smart GeoRisk Design Kit, or one at a time below. Click a value, a variable or a code block anywhere on this site to copy it.</p><p class="kit-row">{kit_button()}<span class="kit-note">{KIT_NOTE}</span></p>{table(FILES_HEAD, files_rows, "files")}'),
     sec("overview", "Set up", '<ol class="setup">'
-        '<li><strong>Download the SmartGeoRisk Design Kit</strong> above and unzip it.</li>'
+        '<li><strong>Download the Smart GeoRisk Design Kit</strong> above and unzip it.</li>'
         '<li><strong>With Tailwind CSS v4</strong>, use <code>tailwind/styles.css</code> as your main CSS file: it already imports Tailwind. '
         'To set up Tailwind itself, follow <a href="https://tailwindcss.com/docs/installation" target="_blank" rel="noopener">Tailwind\'s install guide</a> for your framework. '
         '<strong>Without Tailwind</strong>, link <code>css/sgr.css</code> instead.</li>'
@@ -450,7 +450,7 @@ page("colour-mode", "Foundations", "Dark and light mode", "Dark is the default a
     sec("colour-mode", "Keeping an area dark", "<p>Put <code>data-color-mode=\"dark\"</code> on any element to keep it dark inside a light page. A dark basemap can, so its colours stay true. Switch modes to see it.</p>"
         f'<figure class="example"><div class="ex-preview stripes">{forced_preview}</div>{code_window([("HTML", "html", FORCED)])}</figure>'),
     sec("colour-mode", "One-off light tweaks", "<p>With Tailwind, the stylesheet adds a <code>light:</code> variant for the rare change that only light mode needs. It skips anything inside a forced-dark area. Without Tailwind, write the same as a <code>[data-color-mode=\"light\"]</code> selector.</p>" + code_window([("HTML", "html", '<div class="bg-sea/10 light:bg-sea/[0.07]">…</div>')])),
-    sec("colour-mode", "Switching modes", "<p><code>js/color-mode.js</code> is the same script SmartGeoRisk uses, in plain JavaScript, so it works in any framework. Load it in the <code>&lt;head&gt;</code>, before the stylesheet. It sets the mode before the first paint, wires up every <a href=\"#c-modeswitch\">Mode switch</a> on the page (buttons with <code>data-set-mode</code>), saves the choice, keeps open tabs in step, turns transitions off while the mode changes, and updates the <code>theme-color</code> meta.</p>"
+    sec("colour-mode", "Switching modes", "<p><code>js/color-mode.js</code> is the same script Smart GeoRisk uses, in plain JavaScript, so it works in any framework. Load it in the <code>&lt;head&gt;</code>, before the stylesheet. It sets the mode before the first paint, wires up every <a href=\"#c-modeswitch\">Mode switch</a> on the page (buttons with <code>data-set-mode</code>), saves the choice, keeps open tabs in step, turns transitions off while the mode changes, and updates the <code>theme-color</code> meta.</p>"
         + code_window([("index.html", "html", '<script src="/js/color-mode.js"></script>\n<link rel="stylesheet" href="/styles.css">')])
         + "<p>From your own code, use <code>SmartGeoRisk.colorMode</code>: <code>set('light')</code>, <code>toggle()</code>, <code>get()</code>, and <code>subscribe(fn)</code> to redraw canvas drawings when the mode changes.</p>"
         + code_window([("color-mode.js", "js", MODE_JS)])),
@@ -623,7 +623,7 @@ def logo_tile(base, title, ground, kind):
     note = logo_notes.get(base + ".svg", "")
     dl = lambda href, fmt: (f'<a class="btn btn-ghost btn-sm fmt" href="{href}" download="{esc(href.split("/")[-1])}" data-download '
                             f'aria-label="Download {esc(base)}.{fmt.lower()}" data-tip="Download {fmt}">{I_DOWNLOAD}<span>{fmt}</span></a>')
-    return (f'<article class="asset"><div class="asset-art {ground} {kind}"><img src="{svg}" alt="SmartGeoRisk {esc(title.lower())}"></div>'
+    return (f'<article class="asset"><div class="asset-art {ground} {kind}"><img src="{svg}" alt="Smart GeoRisk {esc(title.lower())}"></div>'
             f'<div class="asset-meta"><span class="asset-name">{esc(title)}</span><div class="asset-actions">'
             + dl(svg, "SVG") + (dl(png, "PNG") if has_png else "")
             + f'<a class="btn btn-ghost btn-sm btn-icon" href="{svg}" target="_blank" rel="noopener" aria-label="Open {esc(base)}.svg" data-tip="Open">{I_OPEN}</a>'
@@ -636,7 +636,7 @@ page("states", "Components", "States", "Hover, focus, current, disabled, invalid
 page("logo", "Getting started", "Logo", "The logo, the app icon and the symbol, for every ground. Each file comes as SVG and PNG.", [sec("logo", "Rules", md(GUIDE["Logo"]))] + logo_secs)
 ICON_EX = '<button type="button" class="btn btn-ghost btn-sm btn-icon" aria-label="Copy study ID" data-tip="Copy study ID">\n  <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"\n       stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>\n    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>\n  </svg>\n</button>'
 page("icons", "Components", "Icons", "Line icons on a 24px grid, drawn inline so they take the text colour.", [sec("icons", "Rules", md(GUIDE["Iconography"])), sec("icons", "Example", code_window([("HTML", "html", ICON_EX)])),
-    sec("icons", "Open source", "<p>SmartGeoRisk's icons come from " + ext("https://lucide.dev", "Lucide") + ", an open-source icon set, drawn inline as SVG. "
+    sec("icons", "Open source", "<p>Smart GeoRisk's icons come from " + ext("https://lucide.dev", "Lucide") + ", an open-source icon set, drawn inline as SVG. "
         "Need a new icon? Take it from Lucide, so it matches the rest.</p>"
         + table(["Icons", "Made by", "Licence", "Source"], credit_rows(ICON_SOURCES), "credits")
         + "<p>Both licences allow free commercial use. Their one condition: keep the copyright and licence notice with copies of the icons.</p>")])
@@ -644,8 +644,8 @@ page("icons", "Components", "Icons", "Line icons on a 24px grid, drawn inline so
 # The rules for Claude, shown on Build with Claude and written into the kit as CLAUDE.md (llms-full.txt starts with them too)
 MAIN_CLASSES = {"ProfileDropdown": [".user-chip", ".menu"]}   # components with more than one main class
 COMP_CLASSES = ", ".join(f"`{k}`" for n in ORDER for k in MAIN_CLASSES.get(n, KEYS[n][:1]))
-AI_RULES = f"""- Build screens from SmartGeoRisk's component classes: {COMP_CLASSES}. Use the markup each component gives, add its variant class where it has them (for example `btn-primary`), and don't restyle the classes or rebuild them from utilities.
-- Take every colour from the SmartGeoRisk tokens: as Tailwind utilities (`bg-abyss`, `bg-trench`, `text-ice/70`, `border-ice/10`, `bg-sea`) or as CSS variables (`var(--color-trench)`). Never use Tailwind's default palette (`blue-500`, `gray-800`) or a hex value of your own.
+AI_RULES = f"""- Build screens from Smart GeoRisk's component classes: {COMP_CLASSES}. Use the markup each component gives, add its variant class where it has them (for example `btn-primary`), and don't restyle the classes or rebuild them from utilities.
+- Take every colour from the Smart GeoRisk tokens: as Tailwind utilities (`bg-abyss`, `bg-trench`, `text-ice/70`, `border-ice/10`, `bg-sea`) or as CSS variables (`var(--color-trench)`). Never use Tailwind's default palette (`blue-500`, `gray-800`) or a hex value of your own.
 - Spacing, sizes and corners use Tailwind's standard scale on a 4px grid, as the tokens list. Controls are 40px tall (`h-10`), 32px in dense toolbars, 48px only for the one main action of an empty state.
 - Archivo (`font-sans`) for everything you read; JetBrains Mono (`font-mono`) for machine values: IDs, keys, survey references, coordinates, measurements, counters.
 - Dark mode is the default. Light mode swaps the same tokens under `data-color-mode="light"` on `<html>`, so never write a separate light colour into a component. Load `js/color-mode.js` in the `<head>`, before the stylesheet. Put `data-color-mode="dark"` on an area that must stay dark, such as video.
@@ -654,10 +654,10 @@ AI_RULES = f"""- Build screens from SmartGeoRisk's component classes: {COMP_CLAS
 - Geohazard risk always uses the risk scale (`pill-risk-low` … `pill-risk-critical`, `text-risk-*`), with its word: never `color-alert` for risk, and never colour alone.
 - Icon-only buttons need an `aria-label` and a `data-tip` tooltip with the same words. Keep the visible focus outline on everything interactive.
 - Icons come from Lucide (lucide.dev, ISC License): inline SVG line icons on a 24px grid, 2px stroke, `stroke="currentColor"`. Take any new icon from Lucide, so it matches.
-- Write the product name in full: SmartGeoRisk. Never shorten it, and don't add “AI”."""
-CLAUDE_MD = f"""# SmartGeoRisk
+- Write the product name in full, as two words: Smart GeoRisk. Never shorten it, and don't add “AI”."""
+CLAUDE_MD = f"""# Smart GeoRisk
 
-This project's screens use the SmartGeoRisk Design Kit. {LEAD} Follow these rules for every change to the UI.
+This project's screens use the Smart GeoRisk Design Kit. {LEAD} Follow these rules for every change to the UI.
 
 ## Rules
 
@@ -665,7 +665,7 @@ This project's screens use the SmartGeoRisk Design Kit. {LEAD} Follow these rule
 
 ## Reference
 
-Before building or changing a screen, read `llms-full.txt` from the SmartGeoRisk Design Kit (keep it next to this file). It has every component's markup and rules, every token and the design guidelines.
+Before building or changing a screen, read `llms-full.txt` from the Smart GeoRisk Design Kit (keep it next to this file). It has every component's markup and rules, every token and the design guidelines.
 
 ## Files from the kit
 
@@ -677,9 +677,9 @@ Before building or changing a screen, read `llms-full.txt` from the SmartGeoRisk
 
 # Getting started › Build with Claude: give Claude these docs, then ask for a page
 LLMS_URL = "https://your-docs-address/llms.txt"   # docs.js swaps in this site's own address once it's online
-PROMPT_CHAT = f"""Read {LLMS_URL} and follow the SmartGeoRisk Design Kit.
+PROMPT_CHAT = f"""Read {LLMS_URL} and follow the Smart GeoRisk Design Kit.
 
-Build a new Studies page for SmartGeoRisk in React with Tailwind CSS v4.
+Build a new Studies page for Smart GeoRisk in React with Tailwind CSS v4.
 It lists the studies in a project: name, field, owner, last run, findings by risk and status.
 Status is a pill: running, awaiting review, approved or failed. Clicking a row opens the study.
 One primary action: New study.
@@ -691,13 +691,13 @@ Status is a pill: running, awaiting review, approved or failed. Clicking a row o
 One primary action: New study. Add it to the main navigation first."""
 def with_llms_url(html):   # mark the address in rendered code so docs.js can fill in the real one
     return html.replace(LLMS_URL, f'<span data-llms-url>{LLMS_URL}</span>')
-page("claude", "Getting started", "Build with Claude", "Claude can build SmartGeoRisk pages that follow these docs. Give it the SmartGeoRisk Design Kit's rules, then ask for the page you need.", [
+page("claude", "Getting started", "Build with Claude", "Claude can build Smart GeoRisk pages that follow these docs. Give it the Smart GeoRisk Design Kit's rules, then ask for the page you need.", [
     sec("claude", "Give Claude the docs", "<p>Every rule, token and component on this site is also in plain text that Claude reads in one go. Pick the way you work:</p>"
         "<ul><li><strong>In a Claude chat</strong>: paste the address of these docs' <code>llms.txt</code>, <code data-llms-url>" + LLMS_URL + "</code>, or attach <code>llms-full.txt</code> from the kit. "
-        "In a Claude Project, add <code>llms-full.txt</code> to the Project's files, so every chat in it follows SmartGeoRisk.</li>"
+        "In a Claude Project, add <code>llms-full.txt</code> to the Project's files, so every chat in it follows Smart GeoRisk.</li>"
         "<li><strong>In Claude Code</strong>, in your app's code: put the kit's <code>CLAUDE.md</code> and <code>llms-full.txt</code> in the project root. Claude Code reads <code>CLAUDE.md</code> at the start of every session, "
-        "so it follows SmartGeoRisk on every task. Already have a <code>CLAUDE.md</code>? Add these rules to it.</li></ul>"
-        + table(FILES_HEAD, [file_row("llms.txt", "The index: what SmartGeoRisk is and where everything is"), file_row("llms-full.txt", "Everything on this site in one plain-text file, rules first"),
+        "so it follows Smart GeoRisk on every task. Already have a <code>CLAUDE.md</code>? Add these rules to it.</li></ul>"
+        + table(FILES_HEAD, [file_row("llms.txt", "The index: what Smart GeoRisk is and where everything is"), file_row("llms-full.txt", "Everything on this site in one plain-text file, rules first"),
                              file_row("CLAUDE.md", "The rules for Claude Code, below")], "files")
         + code_window([("CLAUDE.md", "markdown", CLAUDE_MD)])),
     sec("claude", "Create a new page", "<p>Tell Claude what the page is for, not how to style it: the docs already cover the look. A good request says:</p>"
@@ -709,25 +709,25 @@ page("claude", "Getting started", "Build with Claude", "Claude can build SmartGe
         + "<p>Claude picks the components and tokens from the docs: here a <code>.panel</code> with the list, <code>.pill-live</code> and the other status pills, and one <code>.btn-primary</code>. "
         "Ask for changes the same way, in words: “make the status filter a row of tabs”.</p>"),
     sec("claude", "Check what Claude made", "<ul>"
-        "<li>Only SmartGeoRisk's component classes and tokens: no new hex colours, no Tailwind default palette (<code>blue-500</code>), no other fonts.</li>"
+        "<li>Only Smart GeoRisk's component classes and tokens: no new hex colours, no Tailwind default palette (<code>blue-500</code>), no other fonts.</li>"
         "<li>Any new icon comes from Lucide, drawn like the others: 24px grid, 2px stroke.</li>"
         "<li>One primary button. Anything that stops or deletes asks first, with <code>.btn-danger</code>.</li>"
         "<li>Switch to light mode: everything still reads, and nothing stays dark that shouldn't.</li>"
         "<li>Tab through the page: every control shows the focus outline, and icon-only buttons have a label and a tooltip.</li>"
         "<li>Narrow the window to 360px: nothing overflows.</li>"
-        "<li>The name is SmartGeoRisk, written in full.</li></ul>"
+        "<li>The name is Smart GeoRisk: two words, written in full.</li></ul>"
         "<p>If something is off, tell Claude which rule it missed: “the Delete button needs a confirmation dialog, as the Button rules say”.</p>"),
-    sec("claude", "Keep Claude in step", "<p>The address of <code>llms.txt</code> always gives the current SmartGeoRisk. If you copied <code>CLAUDE.md</code> and <code>llms-full.txt</code> into a project, "
-        "download the kit again when SmartGeoRisk changes and replace both.</p>"),
+    sec("claude", "Keep Claude in step", "<p>The address of <code>llms.txt</code> always gives the current Smart GeoRisk. If you copied <code>CLAUDE.md</code> and <code>llms-full.txt</code> into a project, "
+        "download the kit again when Smart GeoRisk changes and replace both.</p>"),
 ])
 PAGES.insert(1, PAGES.pop())   # right after Overview
 
 # Reference
-page("token-files", "Reference", "Files", "Every file a developer needs, also in the SmartGeoRisk Design Kit. Both stylesheets are made from the same source every time, so they always match.", [
+page("token-files", "Reference", "Files", "Every file a developer needs, also in the Smart GeoRisk Design Kit. Both stylesheets are made from the same source every time, so they always match.", [
     sec("token-files", "", f'<p class="kit-row">{kit_button()}<span class="kit-note">{KIT_NOTE}</span></p>'),
     sec("token-files", "With Tailwind: styles.css", "<p><code>tailwind/styles.css</code>: tokens, light mode and component classes for Tailwind v4. Use it as your main CSS file.</p>" + code_window([("styles.css", "css", STYLES)])),
     sec("token-files", "Without Tailwind: sgr.css", f'<p><code>css/sgr.css</code>: the same stylesheet compiled by Tailwind into plain CSS, so it needs nothing else. Link it once. Each component page shows its part under <strong>Without Tailwind</strong>.</p><p class="kit-row"><a class="btn btn-secondary btn-sm" href="css/sgr.css" download="sgr.css" data-download>{I_DOWNLOAD}<span>Download sgr.css</span></a><a class="btn btn-ghost btn-sm" href="css/sgr.css" target="_blank" rel="noopener">{I_OPEN}<span>Open</span></a></p>'),
-    sec("token-files", "Mode script: color-mode.js", "<p><code>js/color-mode.js</code>: dark and light mode, the same script SmartGeoRisk uses. See <a href=\"#colour-mode\">Dark and light mode</a>.</p>"),
+    sec("token-files", "Mode script: color-mode.js", "<p><code>js/color-mode.js</code>: dark and light mode, the same script Smart GeoRisk uses. See <a href=\"#colour-mode\">Dark and light mode</a>.</p>"),
     sec("token-files", "Tokens only: tokens.css", "<p><code>css/tokens.css</code>: just the CSS variables, dark and light, for a project that wants the colours and sizes but not the components.</p>" + code_window([("tokens.css", "css", PLAIN)])),
     sec("token-files", "TypeScript", "<p><code>tokens/sgr-colors.ts</code>, for canvas, D3 and WebGL code in any framework.</p>" + code_window([("sgr-colors.ts", "ts", TS)])),
     sec("token-files", "Design-token JSON", "<p><code>tokens/tokens.dtcg.json</code>, the W3C format. Tokens Studio can bring it into Figma if the team ever wants the same values there.</p>" + code_window([("tokens.dtcg.json", "json", DTCG)])),
@@ -763,14 +763,14 @@ for c in sorted(in_components - DOC_CLASSES - KNOWN_OTHER):
 other_rows = [[" ".join(f"<code>.{esc(c)}</code>" for c in other[k]), md_inline(esc(k))] for k in order]
 page("class-reference", "Reference", "Class reference", "Which tokens each component class uses, and every other class in the stylesheet. Each component class works live on its component page.", [
     sec("class-reference", "Classes", md(CLASSREF)),
-    sec("class-reference", "Other classes", "<p>The rest of the classes in <code>tailwind/styles.css</code> and <code>css/sgr.css</code>, with what SmartGeoRisk uses them for: the login page's seabed relief and small helpers. This list is read from the stylesheet on every update.</p>"
+    sec("class-reference", "Other classes", "<p>The rest of the classes in <code>tailwind/styles.css</code> and <code>css/sgr.css</code>, with what Smart GeoRisk uses them for: the login page's seabed relief and small helpers. This list is read from the stylesheet on every update.</p>"
         + table(["Classes", "What they're for"], other_rows)),
 ])
 
 # ── navigation, TOC, prev/next ──────────────────────────────────────────────
-# Sidebar order. The groups keep their order; inside each, pages go by how much they are used: by how often SmartGeoRisk's
+# Sidebar order. The groups keep their order; inside each, pages go by how much they are used: by how often Smart GeoRisk's
 # screens use each component and token (counted in the prototype), with Colour ahead of Spacing because spacing is
-# Tailwind's standard scale while the colours are SmartGeoRisk's own. A page not listed here goes last in its group, with a NOTE.
+# Tailwind's standard scale while the colours are Smart GeoRisk's own. A page not listed here goes last in its group, with a NOTE.
 GROUP_ORDER = ["Getting started", "Foundations", "Components", "Reference"]
 NAV_ORDER = ["overview", "logo", "claude",
              "colour", "typography", "spacing", "size", "radius", "colour-mode", "shadow",
@@ -804,14 +804,14 @@ SITE_CSS = (HERE / "docs.css").read_text()
 SITE_JS = (HERE / "docs.js").read_text()
 tokens_css = PLAIN   # the page's own tokens (dark + light), not a deliverable
 # ── For Claude and other AI tools: llms.txt, llms-full.txt and the kit's CLAUDE.md ──
-# Made from the same sources as the pages, so they change whenever SmartGeoRisk does. No date in them: same sources, same files.
+# Made from the same sources as the pages, so they change whenever Smart GeoRisk does. No date in them: same sources, same files.
 def demote(text, by):
     return re.sub(r"^(#{1,4}) ", lambda m: "#" * (len(m.group(1)) + by) + " ", text, flags=re.M)
 def cell(t): return str(t).replace("|", "\\|").replace("\n", " ")
 def md_table(head, rows):
     return "| " + " | ".join(head) + " |\n|" + " --- |" * len(head) + "\n" + "".join("| " + " | ".join(cell(c) for c in r) + " |\n" for r in rows)
-SUMMARY = "Design tokens, components and guidelines for building SmartGeoRisk screens. " + LEAD
-SETUP_MD = """1. Download the SmartGeoRisk Design Kit (`sgr-design-kit.zip`) and unzip it.
+SUMMARY = "Design tokens, components and guidelines for building Smart GeoRisk screens. " + LEAD
+SETUP_MD = """1. Download the Smart GeoRisk Design Kit (`sgr-design-kit.zip`) and unzip it.
 2. With Tailwind CSS v4, use `tailwind/styles.css` as the main CSS file: it already imports Tailwind. Without Tailwind, link `css/sgr.css` instead.
 3. Put `fonts/` and `img/` in the static folder (`public/` in most frameworks).
 4. Load `js/color-mode.js` in the `<head>`, before the stylesheet, so the page never flashes the wrong mode."""
@@ -845,13 +845,13 @@ CREDITS_MD = ("Fonts: both free for commercial and personal use; keep the licenc
               + "\nIcons: take any new icon from Lucide. Both licences allow free commercial use; keep the copyright and licence notice with copies of the icons.\n\n"
               + md_table(["Icons", "Made by", "Licence", "Source"], [list(r) for r in ICON_SOURCES]))
 FILES_MD = "".join(f"- `{pth}`: {d}\n" for pth, d in FILES if pth not in ("llms.txt", "llms-full.txt"))   # the kit has neither llms.txt nor a copy of this file listed
-LLMS_FULL = f"""# SmartGeoRisk Design Kit: full reference
+LLMS_FULL = f"""# Smart GeoRisk Design Kit: full reference
 
 > {SUMMARY}
 
-This file is for Claude and other AI coding tools: everything in SmartGeoRisk Design Docs as plain text. Follow the rules first; the rest is the reference.
+This file is for Claude and other AI coding tools: everything in Smart GeoRisk Design Docs as plain text. Follow the rules first; the rest is the reference.
 
-## Rules for building SmartGeoRisk screens
+## Rules for building Smart GeoRisk screens
 
 {AI_RULES}
 
@@ -904,19 +904,19 @@ Every component's classes are in `tailwind/styles.css` (with Tailwind) and `css/
 ## Open source
 
 {CREDITS_MD}
-## Files in the SmartGeoRisk Design Kit
+## Files in the Smart GeoRisk Design Kit
 
 {FILES_MD}"""
 (OUT / "llms-full.txt").write_text(LLMS_FULL)
-LLMS = f"""# SmartGeoRisk Design Kit
+LLMS = f"""# Smart GeoRisk Design Kit
 
 > {SUMMARY}
 
-Build SmartGeoRisk screens with the component classes and tokens in `tailwind/styles.css` (Tailwind CSS v4) or `css/sgr.css` (plain CSS). Never invent colours, fonts or sizes: use the tokens. Dark mode is the default; light mode is the same tokens under `data-color-mode="light"`. Icons come from Lucide (ISC License); the fonts are Archivo and JetBrains Mono (SIL Open Font License 1.1).
+Build Smart GeoRisk screens with the component classes and tokens in `tailwind/styles.css` (Tailwind CSS v4) or `css/sgr.css` (plain CSS). Never invent colours, fonts or sizes: use the tokens. Dark mode is the default; light mode is the same tokens under `data-color-mode="light"`. Icons come from Lucide (ISC License); the fonts are Archivo and JetBrains Mono (SIL Open Font License 1.1).
 
 ## Docs
 
-- [Full reference](llms-full.txt): rules for building SmartGeoRisk screens, the guidelines, every token, every component's markup and rules, and the class reference, in one file. Read this first.
+- [Full reference](llms-full.txt): rules for building Smart GeoRisk screens, the guidelines, every token, every component's markup and rules, and the class reference, in one file. Read this first.
 - [Guidelines](guidelines.md): the design guidelines only.
 
 ## Files
@@ -927,19 +927,19 @@ Build SmartGeoRisk screens with the component classes and tokens in `tailwind/st
 - [js/color-mode.js](js/color-mode.js): dark and light mode.
 - [tokens/tokens.json](tokens/tokens.json): every token with its usage note.
 - [tokens/sgr-colors.ts](tokens/sgr-colors.ts): colours for canvas, D3 and WebGL.
-- [sgr-design-kit.zip](sgr-design-kit.zip): the SmartGeoRisk Design Kit: all of the above, the fonts, the logos, and a CLAUDE.md for Claude Code.
+- [sgr-design-kit.zip](sgr-design-kit.zip): the Smart GeoRisk Design Kit: all of the above, the fonts, the logos, and a CLAUDE.md for Claude Code.
 
 ## Optional
 
-- [SmartGeoRisk Design Docs](index.html): the same, for people, with live examples and code for every framework.
+- [Smart GeoRisk Design Docs](index.html): the same, for people, with live examples and code for every framework.
 """
 (OUT / "llms.txt").write_text(LLMS)
 
 # ── The download kit: everything a developer needs, in one zip ─────────────
 import zipfile
-KIT_README = """# SmartGeoRisk Design Kit
+KIT_README = """# Smart GeoRisk Design Kit
 
-Everything a developer needs to build SmartGeoRisk screens in Angular, Gatsby, Laravel, Next.js, Nuxt, Qwik, React, SolidJS, Svelte, Vue or plain HTML.
+Everything a developer needs to build Smart GeoRisk screens in Angular, Gatsby, Laravel, Next.js, Nuxt, Qwik, React, SolidJS, Svelte, Vue or plain HTML.
 
 - `tailwind/styles.css`: with Tailwind CSS v4, use it as your main CSS file.
 - `css/sgr.css`: without Tailwind, link this one file instead.
@@ -948,9 +948,9 @@ Everything a developer needs to build SmartGeoRisk screens in Angular, Gatsby, L
 - `tokens/`: colours for canvas, D3 and WebGL code (TypeScript), and every token as JSON.
 - `fonts/` and `img/`: put both in your app's static folder (`public/` in most frameworks).
 - `guidelines.md`: the design guidelines as plain text.
-- `CLAUDE.md` and `llms-full.txt`: for Claude Code. Put both in your project root, so Claude follows SmartGeoRisk on every task. Already have a `CLAUDE.md`? Add this one's rules to it.
+- `CLAUDE.md` and `llms-full.txt`: for Claude Code. Put both in your project root, so Claude follows Smart GeoRisk on every task. Already have a `CLAUDE.md`? Add this one's rules to it.
 
-Every component, with code to copy for your framework, is in SmartGeoRisk Design Docs.
+Every component, with code to copy for your framework, is in Smart GeoRisk Design Docs.
 """
 KIT_FILES = ["tailwind/styles.css", "css/sgr.css", "css/tokens.css", "js/color-mode.js", "tokens/sgr-colors.ts", "tokens/tokens.json",
              "tokens/tokens.dtcg.json", "guidelines.md", "llms-full.txt"] + sorted(f"fonts/{f.name}" for f in (OUT / "fonts").iterdir() if f.is_file()) \
@@ -965,9 +965,9 @@ doc = f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>designDocs</title>
-<meta name="claude:search" content="SmartGeoRisk Design Docs: the brand's design tokens and guidelines, laid out like a framework documentation site, for developers using Tailwind or plain CSS in any frontend framework, with a top bar, a left sidebar of pages and an On this page list. People browse colour, type, spacing, size, radius and shadow tokens in dark and light mode, try live components, and copy CSS, Tailwind, TypeScript and JSON code. Also called a design system, style guide or token reference.">
+<meta name="claude:search" content="Smart GeoRisk Design Docs: the brand's design tokens and guidelines, laid out like a framework documentation site, for developers using Tailwind or plain CSS in any frontend framework, with a top bar, a left sidebar of pages and an On this page list. People browse colour, type, spacing, size, radius and shadow tokens in dark and light mode, try live components, and copy CSS, Tailwind, TypeScript and JSON code. Also called a design system, style guide or token reference.">
 <meta name="theme-color" content="#020A1C">
-<meta name="description" content="SmartGeoRisk Design Docs: the SmartGeoRisk Design Kit's design tokens, components and guidelines, for any frontend framework, with Tailwind CSS v4 or plain CSS.">
+<meta name="description" content="Smart GeoRisk Design Docs: the Smart GeoRisk Design Kit's design tokens, components and guidelines, for any frontend framework, with Tailwind CSS v4 or plain CSS.">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jetbrains-mono-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -991,7 +991,7 @@ doc = f'''<!DOCTYPE html>
 <header class="topbar">
   <div class="topbar-inner">
     <button type="button" class="btn btn-ghost btn-sm btn-icon menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">{I_MENU}</button>
-    <a class="brand" href="#overview" aria-label="SmartGeoRisk Design Docs, overview">
+    <a class="brand" href="#overview" aria-label="Smart GeoRisk Design Docs, overview">
       <img class="logo-for-dark" src="{svg_uri("sgr-logo-reversed.svg")}" alt="">
       <img class="logo-for-light" src="{svg_uri("sgr-logo.svg")}" alt="">
       <span class="brand-name">Design Docs</span>
@@ -1014,7 +1014,7 @@ doc = f'''<!DOCTYPE html>
   <main id="main" tabindex="-1">
     {pages_html}
     <footer class="foot"><img class="logo-for-dark" src="{svg_uri("sgr-symbol-reversed.svg")}" alt=""><img class="logo-for-light" src="{svg_uri("sgr-symbol.svg")}" alt="">
-      <span>SmartGeoRisk Design Docs v1.0 · Latest update: {TODAY_SHORT}</span></footer>
+      <span>Smart GeoRisk Design Docs v1.0 · Latest update: {TODAY_SHORT}</span></footer>
   </main>
 </div>
 <div class="search-layer" data-search hidden>

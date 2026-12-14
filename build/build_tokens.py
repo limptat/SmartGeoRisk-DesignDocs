@@ -1,4 +1,4 @@
-"""Writes project/tokens.json and project/developers.md for the SmartGeoRisk design system.
+"""Writes project/tokens.json and project/developers.md for the Smart GeoRisk design system.
 
 Colour values are read from platform/src/styles.css every run; usage notes, type, spacing, radius,
 shadow and size come from the tables below (edit them here). Writes build/source/tokens.json and developers.md.
@@ -16,7 +16,7 @@ COLORS = [
     ("color-signature", "#00338f", "#00338f",
      "ASH Signature Blue, shared with AIROV: large brand moments, such as the depth behind the login seabed relief, and in light mode large mono readouts on `color-trench` (11.2:1). Never text in dark mode (1.7:1 on `color-trench`)."),
     ("color-sea", "#026be3", "#026be3",
-     "Sea Blue, the SmartGeoRisk wordmark. Fills of primary buttons (white label, 4.98:1), avatars, selected seats and the pressed mode switch in light mode; the current-page underline of `.nav-link` and `.tab` in light mode; the slider fill. Not text in dark mode (3.7:1)."),
+     "Sea Blue, the Smart GeoRisk wordmark. Fills of primary buttons (white label, 4.98:1), avatars, selected seats and the pressed mode switch in light mode; the current-page underline of `.nav-link` and `.tab` in light mode; the slider fill. Not text in dark mode (3.7:1)."),
     ("color-electric", "#00ccff", "#0079a8",
      "Electric Cyan. Focus outline on every control, selection, the current-page underline in dark mode, signal text, and plans drawn on the map (the anchor pattern, the scan line). As text it reads on `color-trench` and `color-hull` in both modes (4.88:1 light); on `color-abyss` in light mode it is 4.46:1, so use it there only at 24px or larger."),
     ("color-aqua", "#45d6c5", "#00857a",
@@ -100,7 +100,7 @@ TYPE_GROUPS = [
            "Login hero headline only, at font-stretch 125%, in two lines. Fluid in the app: clamp(2.2275rem, 4.6656vw, 4.05rem); 4.05rem is its largest size.", ls="-0.025em"),
         st("type-page-title", "2rem", 1.25, 600, "No studies yet",
            "The one headline of a page or empty state, at font-stretch 112%.", ls="-0.01em"),
-        st("type-brand-title", "1.8rem", 1.25, 600, "SmartGeoRisk",
+        st("type-brand-title", "1.8rem", 1.25, 600, "Smart GeoRisk",
            "Product name under the logo on the login panel, at font-stretch 112%.", ls="-0.01em"),
     ]},
     {"name": "Headings", "family": "sans", "styles": [
@@ -188,7 +188,7 @@ SHADOW = [
 ]
 
 tokens = {
-    "name": "SmartGeoRisk",
+    "name": "Smart GeoRisk",
     "version": 1,
     "meta": {"source": "platform", "paths": {"tokens": ["platform/src/styles.css"], "fonts": ["platform/assets/fonts"], "assets": ["platform/assets/img"]}, "synced": TODAY},
     "color": {
@@ -261,7 +261,7 @@ Everything on this page is ready to copy. The values match `platform/src/styles.
 | You need | Take |
 | --- | --- |
 | Every token as data (for scripts, Style Dictionary, a Figma plugin) | `project/tokens.json`, or the DTCG block below |
-| CSS variables for a Tailwind v4 app (the SmartGeoRisk stack) | The `@theme` block below → your `src/styles.css` |
+| CSS variables for a Tailwind v4 app (the Smart GeoRisk stack) | The `@theme` block below → your `src/styles.css` |
 | CSS variables without Tailwind | The plain CSS block below, or `project/tokens.css` (the page builds it; it uses `data-theme` instead of `data-color-mode`) |
 | Colours in canvas, D3 or WebGL code (maps and charts) | The TypeScript block below |
 | Component styles without Tailwind | `project/components/bundle.css` (plain CSS, light mode included) |
@@ -272,7 +272,7 @@ Colour mode is an attribute on `<html>`: `data-color-mode="dark"` (default) or `
 
 ## Tailwind v4 (`src/styles.css`)
 
-Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `border-electric`, `rounded-2xl` and so on. Tailwind's default spacing and radius scales already match the SmartGeoRisk ones, so only colours and fonts are declared. Shadows stay Tailwind utilities tinted with `shade`, e.g. `shadow-2xl shadow-shade/50`.
+Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `border-electric`, `rounded-2xl` and so on. Tailwind's default spacing and radius scales already match the Smart GeoRisk ones, so only colours and fonts are declared. Shadows stay Tailwind utilities tinted with `shade`, e.g. `shadow-2xl shadow-shade/50`.
 
 ```css
 @custom-variant light (&:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)));

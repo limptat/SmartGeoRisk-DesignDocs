@@ -6,7 +6,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
 
-  /* ── Colour mode (same attribute and storage key as the SmartGeoRisk app) ── */
+  /* ── Colour mode (same attribute and storage key as the Smart GeoRisk app) ── */
   const mode = () => (root.dataset.colorMode === 'light' ? 'light' : 'dark');
   function syncMode() {
     const m = mode();
@@ -181,7 +181,7 @@
       navLinks.forEach((a) => (a.dataset.nav === page.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
       $('[data-crumb-group]').textContent = page.dataset.group;
       $('[data-crumb-page]').textContent = page.dataset.title;
-      document.title = page.dataset.title + ' · SmartGeoRisk Design Docs';
+      document.title = page.dataset.title + ' · Smart GeoRisk Design Docs';
       setupToc(page);
       const sideLink = navLinks.find((a) => a.dataset.nav === page.id);
       if (sideLink) sideLink.scrollIntoView({ block: 'nearest' });

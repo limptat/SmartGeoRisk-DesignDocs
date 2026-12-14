@@ -1,4 +1,4 @@
-// SmartGeoRisk colours for canvas, D3 and WebGL code, which can't read CSS variables.
+// Smart GeoRisk colours for canvas, D3 and WebGL code, which can't read CSS variables.
 
 export type ColorMode = 'dark' | 'light';
 

@@ -7,7 +7,7 @@ Everything on this page is ready to copy. The values match `platform/src/styles.
 | You need | Take |
 | --- | --- |
 | Every token as data (for scripts, Style Dictionary, a Figma plugin) | `project/tokens.json`, or the DTCG block below |
-| CSS variables for a Tailwind v4 app (the SmartGeoRisk stack) | The `@theme` block below → your `src/styles.css` |
+| CSS variables for a Tailwind v4 app (the Smart GeoRisk stack) | The `@theme` block below → your `src/styles.css` |
 | CSS variables without Tailwind | The plain CSS block below, or `project/tokens.css` (the page builds it; it uses `data-theme` instead of `data-color-mode`) |
 | Colours in canvas, D3 or WebGL code (maps and charts) | The TypeScript block below |
 | Component styles without Tailwind | `project/components/bundle.css` (plain CSS, light mode included) |
@@ -18,7 +18,7 @@ Colour mode is an attribute on `<html>`: `data-color-mode="dark"` (default) or `
 
 ## Tailwind v4 (`src/styles.css`)
 
-Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `border-electric`, `rounded-2xl` and so on. Tailwind's default spacing and radius scales already match the SmartGeoRisk ones, so only colours and fonts are declared. Shadows stay Tailwind utilities tinted with `shade`, e.g. `shadow-2xl shadow-shade/50`.
+Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `border-electric`, `rounded-2xl` and so on. Tailwind's default spacing and radius scales already match the Smart GeoRisk ones, so only colours and fonts are declared. Shadows stay Tailwind utilities tinted with `shade`, e.g. `shadow-2xl shadow-shade/50`.
 
 ```css
 @custom-variant light (&:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)));
