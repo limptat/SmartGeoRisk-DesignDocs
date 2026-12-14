@@ -30,7 +30,7 @@ The footer date and the README date are set to the day of the build.
 | Platform change | Edit | Then |
 | --- | --- | --- |
 | A colour value in `src/styles.css` | nothing: it is read on every build. Check the usage note in `build_tokens.py` if it quotes a contrast figure. | rebuild |
-| A new colour token | add a row to `COLORS` in `build_tokens.py` (name, dark, light, usage) | rebuild |
+| A new colour token | add a row to `COLORS` in `build_tokens.py` (name, dark, light, usage) and a short label to `ROLE`; to show it on the Colour page, add it to a group in `GROUPS_C` in `build_docs.py` | rebuild |
 | Type, spacing, radius, shadow or size | the tables in `build_tokens.py` | rebuild |
 | A component's classes in `@layer components` | nothing for the look: the previews, the **Tailwind** tab and the **Without Tailwind** tab are all read from platform on every build. Update the HTML in `build_components.py` if platform's markup changed (a NOTE names any class a preview uses that platform no longer has). | rebuild |
 | A new component | add it to `build_components.py` (markup taken from platform's page), then to `ORDER`, `LABEL`, `KEYS`, `TWKEYS` and `HINT` in `build_docs.py`, and give its page a place in `NAV_ORDER`. Until then it is listed under Class reference › Other classes, and the build prints a NOTE. | rebuild |

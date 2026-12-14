@@ -36,6 +36,7 @@
     --color-abyss: #070B12;
     --color-trench: #0D131D;
     --color-hull: #151D2A;
+    --color-chocolate: #100A07;
     --color-warn: #F5B544;
     --color-alert: #FF7A85;
     --color-mist: #8E9BAE;
@@ -2179,7 +2180,7 @@
   color: #00A08E;
 }
 .relief-panel:not([data-color-mode="light"] *) {
-  --color-abyss: #100A07;
+  --color-abyss: var(--color-chocolate);
 }
 .relief-panel {
   background-color: var(--color-abyss);

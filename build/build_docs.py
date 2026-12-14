@@ -466,7 +466,7 @@ def swatch(n):
     return (f'<article class="swatch" id="tok-{n}"><div class="chips">{chips}</div><div class="swatch-body">'
             f'<div class="token-row"><code class="token">--{n}</code>{copy_btn(f"var(--{n})", f"Copy var(--{n})")}</div>'
             f'<p class="tw"><code>{tw_color(n)}</code></p><p class="usage">{md_inline(t["usage"])}</p></div></article>')
-GROUPS_C = [("Brand", ["color-signature", "color-sea", "color-electric", "color-aqua", "color-ice"]), ("Surfaces", ["color-abyss", "color-trench", "color-hull"]),
+GROUPS_C = [("Brand", ["color-signature", "color-sea", "color-electric", "color-aqua", "color-ice"]), ("Surfaces", ["color-abyss", "color-trench", "color-hull", "color-chocolate"]),
             ("Status and data", ["color-warn", "color-alert", "color-mist", "color-shade"])]
 TEXT = ["color-ice", "color-mist", "color-electric", "color-aqua", "color-warn", "color-alert"]; GROUNDS = ["color-abyss", "color-trench", "color-hull"]
 def grade(r): return ("AA", "pass") if r >= 4.5 else (("Large text", "large") if r >= 3 else ("Fails", "fail"))

@@ -47,6 +47,7 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
   --color-abyss: #070B12;         /* page background */
   --color-trench: #0D131D;        /* panels, dialogs */
   --color-hull: #151D2A;          /* menus, toasts, raised controls */
+  --color-chocolate: #100A07;     /* dark chocolate: warm brand ground */
   --color-warn: #F5B544;          /* waiting, warnings */
   --color-alert: #FF7A85;         /* errors, destructive actions */
   --color-mist: #8E9BAE;          /* neutral metadata */
@@ -116,6 +117,7 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
   --color-abyss: #070B12;         /* page background */
   --color-trench: #0D131D;        /* panels, dialogs */
   --color-hull: #151D2A;          /* menus, toasts, raised controls */
+  --color-chocolate: #100A07;     /* dark chocolate: warm brand ground */
   --color-warn: #F5B544;          /* waiting, warnings */
   --color-alert: #FF7A85;         /* errors, destructive actions */
   --color-mist: #8E9BAE;          /* neutral metadata */
@@ -203,6 +205,7 @@ export const SMARTGEORISK_COLORS = {
     abyss: '#070B12',
     trench: '#0D131D',
     hull: '#151D2A',
+    chocolate: '#100A07',
     warn: '#F5B544',
     alert: '#FF7A85',
     mist: '#8E9BAE',
@@ -221,6 +224,7 @@ export const SMARTGEORISK_COLORS = {
     abyss: '#F2F5F8',
     trench: '#FFFFFF',
     hull: '#FFFFFF',
+    chocolate: '#100A07',
     warn: '#875400',
     alert: '#C8323F',
     mist: '#5B6779',
@@ -254,6 +258,7 @@ For Style Dictionary, or Tokens Studio if the team ever wants the same values in
       "abyss": { "$type": "color", "$value": "#070B12" },
       "trench": { "$type": "color", "$value": "#0D131D" },
       "hull": { "$type": "color", "$value": "#151D2A" },
+      "chocolate": { "$type": "color", "$value": "#100A07" },
       "warn": { "$type": "color", "$value": "#F5B544" },
       "alert": { "$type": "color", "$value": "#FF7A85" },
       "mist": { "$type": "color", "$value": "#8E9BAE" },
@@ -274,6 +279,7 @@ For Style Dictionary, or Tokens Studio if the team ever wants the same values in
       "abyss": { "$type": "color", "$value": "#F2F5F8" },
       "trench": { "$type": "color", "$value": "#FFFFFF" },
       "hull": { "$type": "color", "$value": "#FFFFFF" },
+      "chocolate": { "$type": "color", "$value": "#100A07" },
       "warn": { "$type": "color", "$value": "#875400" },
       "alert": { "$type": "color", "$value": "#C8323F" },
       "mist": { "$type": "color", "$value": "#5B6779" },

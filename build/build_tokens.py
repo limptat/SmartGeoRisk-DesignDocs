@@ -29,6 +29,8 @@ COLORS = [
      "Panels, dialogs and cards (`.panel`, `.dialog`), the entry panel on the login page and the findings on the map."),
     ("color-hull", "#151d2a", "#ffffff",
      "Raised layers: menus, toasts, raised controls."),
+    ("color-chocolate", "#100a07", "#100a07",
+     "Dark chocolate, the same in both modes: a warm near-black ground for large brand moments, such as the login brand panel behind the seabed relief (dark mode only; in light mode the panel stays on `color-abyss`). On it, dark-mode text reads strongly: `color-ice` 17.5:1, Electric Cyan 10.4:1, `color-mist` 7.0:1. Sea Blue is for fills, not text (3.9:1). Not an app surface: pages, panels and controls stay on `color-abyss`, `color-trench` and `color-hull`."),
     ("color-warn", "#f5b544", "#875400",
      "Waiting states and warnings (`.pill-warn`, Caps Lock is on). Text reads on every surface and on its own pill tint in both modes (≥5.5:1)."),
     ("color-alert", "#ff7a85", "#c8323f",
@@ -217,7 +219,8 @@ def short(n): return n[len("color-"):]
 w = max(len(n) for n, *_ in COLORS)
 ROLE = {"color-signature": "Signature Blue", "color-sea": "Sea Blue: primary actions", "color-electric": "Electric Cyan: focus, selection",
         "color-aqua": "Aqua Teal: approved, healthy", "color-ice": "text; hairlines and tints at low opacity", "color-abyss": "page background",
-        "color-trench": "panels, dialogs", "color-hull": "menus, toasts, raised controls", "color-warn": "waiting, warnings",
+        "color-trench": "panels, dialogs", "color-hull": "menus, toasts, raised controls",
+        "color-chocolate": "dark chocolate: warm brand ground", "color-warn": "waiting, warnings",
         "color-alert": "errors, destructive actions", "color-mist": "neutral metadata", "color-shade": "shadow colour",
         "color-risk-low": "geohazard risk: low", "color-risk-medium": "geohazard risk: medium",
         "color-risk-high": "geohazard risk: high", "color-risk-critical": "geohazard risk: critical"}
