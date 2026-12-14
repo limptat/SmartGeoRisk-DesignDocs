@@ -380,12 +380,12 @@ FACTS_HTML = '<dl class="facts">' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v
 (OUT / "guidelines.md").write_text("# SmartGeoRisk guidelines\n\n" + LEAD + "\n\n" + "\n".join(f"- **{k}:** {v}" for k, v in FACTS) + "\n\n" + rest)
 GUIDE = {m.group(1).strip(): m.group(2) for m in re.finditer(r"^## (.+?)\n(.*?)(?=^## |\Z)", rest, re.S | re.M)}
 
-# Overview. The cover is the login page's seabed relief, read from platform on every build (same terrain, same
-# moving lights, see docs.js), framed on its crest: viewBox from y 210, sliced to the card's width.
+# Overview. The cover is the login page's seabed relief, read from platform on every build (the same terrain,
+# still: without the login's moving lights), framed on its crest: viewBox from y 210, sliced to the card's width.
 _login = PLATFORM / "login.html"
 _relief = re.search(r'<svg class="relief[^"]*"[^>]*>(.*?)</svg>', _login.read_text(), re.S) if _login.exists() else None
 if _relief:
-    _inner = re.sub(r"\n\s*", "", re.sub(r"<!--.*?-->", "", _relief.group(1), flags=re.S))
+    _inner = re.sub(r"\n\s*", "", re.sub(r"<!--.*?-->|<path class=\"glint\"[^>]*/>", "", _relief.group(1), flags=re.S))
     cover_svg = f'<svg class="cover-relief" viewBox="0 210 1000 560" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">{_inner}</svg>'
     HERO = ("hero-art hero-relief", '<div class="hero-glow"></div><div class="hero-scrim"></div>')
 else:

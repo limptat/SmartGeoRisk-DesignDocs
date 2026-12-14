@@ -761,7 +761,7 @@ A slider for a value on a scale, such as the opacity of the risk layer on the st
 - `.relief`, `.occlude`: Each profile is filled with the page colour, so nearer profiles hide the ones behind
 - `.profile`: Profiles: hairlines in the line colour, fading with distance (--o), appearing far to near on load (--k)
 - `.glint`: The glints: short lights in the brand colours, Electric Cyan with a Sea Blue glow (Sea Blue in light mode). login.js starts them one by one, each on a profile picked at random and placed right after it, so nearer profiles still hide it. It sets the dash and the width (2 px on screen) and runs each one with Web Animations.
-- `.glint-dot`: Where a glint stops it draws into this dot, which blinks, then stretches back into the line (login.js)
+- `.glint-dot`: Where a glint stops, its tail catches up into this dot at its tip; the dot blinks, then the line shoots out of it again (login.js)
 
 ## Dark and light mode
 
