@@ -2,9 +2,9 @@
 
 SmartGeoRisk is ASH's offshore geohazard and marine operations platform: AI extracts knowledge from survey and geotechnical reports, ranks geohazard risk and supports vessel and anchor planning, with a full audit trail.
 
-- **Name:** SmartGeoRisk. An ASH product
+- **Name:** SmartGeoRisk
 - **Tagline:** Decide on solid ground
-- **Look:** Seabed Risk Intelligence: a slate survey chart, contours and hex-ranked risk, with the ASH blues for plans and signal
+- **Look:** Seabed Risk Intelligence: the seabed as a survey-grade terrain wireframe in perspective, with short Electric Cyan lights that stop and blink as they read it, and the ASH blues for plans and signal
 - **Personality:** Evidence-led, precise, calm, decisive, industrial
 - **Modes:** Dark by default, with a light mode for bright rooms and printed maps
 

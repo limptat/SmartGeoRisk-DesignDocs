@@ -1798,6 +1798,17 @@
   stroke: #026BE3;
   filter: none;
 }
+.relief .glint-dot {
+  fill: var(--color-electric);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 4px #026BE3) drop-shadow(0 0 2px var(--color-electric));
+}
+[data-color-mode="light"] .relief .glint-dot {
+  fill: #026BE3;
+  filter: drop-shadow(0 0 3px rgb(2 107 227 / 0.5));
+}
 @keyframes relief-in {
   from {
     opacity: 0;
@@ -1807,7 +1818,7 @@
   .relief .profile {
     animation: none;
   }
-  .relief .glint {
+  .relief .glint, .relief .glint-dot {
     display: none;
   }
 }

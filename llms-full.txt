@@ -27,9 +27,9 @@ This file is for Claude and other AI coding tools: everything in SmartGeoRisk De
 
 ## Brand
 
-- **Name:** SmartGeoRisk. An ASH product
+- **Name:** SmartGeoRisk
 - **Tagline:** Decide on solid ground
-- **Look:** Seabed Risk Intelligence: a slate survey chart, contours and hex-ranked risk, with the ASH blues for plans and signal
+- **Look:** Seabed Risk Intelligence: the seabed as a survey-grade terrain wireframe in perspective, with short Electric Cyan lights that stop and blink as they read it, and the ASH blues for plans and signal
 - **Personality:** Evidence-led, precise, calm, decisive, industrial
 - **Modes:** Dark by default, with a light mode for bright rooms and printed maps
 
@@ -761,6 +761,7 @@ A slider for a value on a scale, such as the opacity of the risk layer on the st
 - `.relief`, `.occlude`: Each profile is filled with the page colour, so nearer profiles hide the ones behind
 - `.profile`: Profiles: hairlines in the line colour, fading with distance (--o), appearing far to near on load (--k)
 - `.glint`: The glints: short lights in the brand colours, Electric Cyan with a Sea Blue glow (Sea Blue in light mode). login.js starts them one by one, each on a profile picked at random and placed right after it, so nearer profiles still hide it. It sets the dash and the width (2 px on screen) and runs each one with Web Animations.
+- `.glint-dot`: Where a glint stops it draws into this dot, which blinks, then stretches back into the line (login.js)
 
 ## Dark and light mode
 

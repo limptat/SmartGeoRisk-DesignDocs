@@ -372,17 +372,27 @@ def sec(pid, title, body, subs=None):
 readme = (DS / "README.md").read_text()
 rest = readme[readme.index("## "):]
 LEAD = "SmartGeoRisk is ASH's offshore geohazard and marine operations platform: AI extracts knowledge from survey and geotechnical reports, ranks geohazard risk and supports vessel and anchor planning, with a full audit trail."
-FACTS = [("Name", "SmartGeoRisk. An ASH product"), ("Tagline", "Decide on solid ground"),
-         ("Look", "Seabed Risk Intelligence: a slate survey chart, contours and hex-ranked risk, with the ASH blues for plans and signal"),
+FACTS = [("Name", "SmartGeoRisk"), ("Tagline", "Decide on solid ground"),
+         ("Look", "Seabed Risk Intelligence: the seabed as a survey-grade terrain wireframe in perspective, with short Electric Cyan lights that stop and blink as they read it, and the ASH blues for plans and signal"),
          ("Personality", "Evidence-led, precise, calm, decisive, industrial"),
          ("Modes", "Dark by default, with a light mode for bright rooms and printed maps")]
 FACTS_HTML = '<dl class="facts">' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in FACTS) + "</dl>"
 (OUT / "guidelines.md").write_text("# SmartGeoRisk guidelines\n\n" + LEAD + "\n\n" + "\n".join(f"- **{k}:** {v}" for k, v in FACTS) + "\n\n" + rest)
 GUIDE = {m.group(1).strip(): m.group(2) for m in re.finditer(r"^## (.+?)\n(.*?)(?=^## |\Z)", rest, re.S | re.M)}
 
-# Overview
-cover = (DS / "components/Cover/preview.html").read_text()
-cover_svg = re.sub(r"<!--.*?-->", "", re.search(r"<svg.*?</svg>", cover, re.S).group(0), flags=re.S).replace('width="480" height="288"', 'aria-hidden="true"')
+# Overview. The cover is the login page's seabed relief, read from platform on every build (same terrain, same
+# moving lights, see docs.js), framed on its crest: viewBox from y 210, sliced to the card's width.
+_login = PLATFORM / "login.html"
+_relief = re.search(r'<svg class="relief[^"]*"[^>]*>(.*?)</svg>', _login.read_text(), re.S) if _login.exists() else None
+if _relief:
+    _inner = re.sub(r"\n\s*", "", re.sub(r"<!--.*?-->", "", _relief.group(1), flags=re.S))
+    cover_svg = f'<svg class="cover-relief" viewBox="0 210 1000 560" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">{_inner}</svg>'
+    HERO = ("hero-art hero-relief", '<div class="hero-glow"></div><div class="hero-scrim"></div>')
+else:
+    print("NOTE  platform/login.html has no seabed relief (svg.relief): the cover falls back to source/components/Cover")
+    cover = (DS / "components/Cover/preview.html").read_text()
+    cover_svg = re.sub(r"<!--.*?-->", "", re.search(r"<svg.*?</svg>", cover, re.S).group(0), flags=re.S).replace('width="480" height="288"', 'aria-hidden="true"')
+    HERO = ("hero-art stripes", "")
 CARDS = [("colour", "Foundations", "Colour, type, spacing, size and radius, dark and light mode, and shadows."),
          ("c-button", "Components", "Buttons, icons, states and every other component, live, with code for every framework in the menu, its Tailwind source and plain CSS."),
          ("claude", "Build with Claude", "Give Claude these docs, then ask for the SmartGeoRisk page you need."),
@@ -428,7 +438,7 @@ page("overview", "Getting started", "SmartGeoRisk", LEAD, [
         'See <a href="#colour-mode">Dark and light mode</a>.</li></ol>'
         '<p>Building with Claude? <a href="#claude">Build with Claude</a> shows how to give it these docs and ask for a new page.</p>'),
 ], nav_title="Overview", extra=FACTS_HTML, eyebrow="Overview", hide_title=True,
-     top=f'<div class="doc-top"><div class="hero-art stripes">{cover_svg}<div class="hero-words"><p class="hero-name">Smart<br>GeoRisk</p><p class="hero-tag">Decide on solid ground</p></div></div></div>')
+     top=f'<div class="doc-top"><div class="{HERO[0]}">{cover_svg}{HERO[1]}<div class="hero-words"><p class="hero-name">Smart<br>GeoRisk</p><p class="hero-tag">Decide on solid ground</p></div></div></div>')
 
 # Dark and light mode
 FORCED = '<div class="panel p-5">\n  <!-- Follows the page: light or dark -->\n  <div data-color-mode="dark" class="rounded-xl bg-abyss p-4 text-ice">\n    <!-- Always dark, e.g. a dark basemap -->\n  </div>\n</div>'
