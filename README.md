@@ -47,4 +47,4 @@ Every component page has its code for HTML, React, Next.js, Gatsby, Vue, Nuxt, A
 
 ## Keeping it in step
 
-Everything outside `build/` is generated, last on 14 December 2026. To change it, edit the source and rebuild with `python3 build/build.py` (see `build/README.md`), then upload the site again. Don't edit the generated files by hand.
+Everything outside `build/` is generated, last on 15 December 2026. To change it, edit the source and rebuild with `python3 build/build.py` (see `build/README.md`), then upload the site again. Don't edit the generated files by hand.

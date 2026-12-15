@@ -757,12 +757,31 @@ A slider for a value on a scale, such as the opacity of the risk layer on the st
 
 - `.scroll-thin`: Small helpers
 - `.logo-for-dark`, `.logo-for-light`: Logo that swaps with the mode: <img class="logo-for-dark"> + <img class="logo-for-light">
+- `.page-eyebrow`, `.page-title`, `.page-lede`: Page heading: eyebrow, title, one sentence on what the page is for, actions on the right
+- `.step-link`, `.step-num`: Context bar steps: like .nav-link, a full-height link with an underline for the current step
+- `.state-mark`, `.state-done`, `.state-attention`, `.state-blocked`, `.state-todo`: State marks for steps, checks and tasks: the same four everywhere. Colour is never the only cue: each has its own shape.
+- `.pill-sm`, `.pill-info`: Small pills for tables and dense lists
+- `.pill-unknown`: Hatched pill for "no data" and "unknown": never shown in a colour that could read as safe
+- `.panel-head`, `.panel-sub`: Panel header with a title and optional actions
+- `.tbl`, `.num`: Tables
+- `.callout`, `.callout-info`, `.callout-warn`, `.callout-alert`, `.callout-ok`: Callouts: one sentence of what is going on, one of what to do
+- `.chip`, `.chip-count`: Filter chips (aria-pressed) and segmented controls
+- `.kv`: Key–value list in a panel
+- `.stat-value`: Figures in summary tiles
+- `.link`: Inline link
+- `.badge-dot`: Count badge on an icon button
+- `.empty`, `.empty-icon`: Empty state
+- `.drawer`: Right-hand drawer (the assistant)
+- `.haz-1`, `.haz-2`, `.haz-3`, `.swatch`, `.swatch-nodata`: Hazard intensity (what is there and how severe) is a sequential amber scale, kept apart from the risk scale and from "no data", which is hatched.
+- `.watermark`: Watermark for illustrative results: on every map and result table that isn't governed
+- `.sgr-map`, `.grab`, `.nodata`, `.anchor-handle`, `.ring`: Map (inline SVG, drawn by map.js)
 - `.relief-panel`: The brand panel is dark chocolate in dark mode; the sign-in side keeps the slate surfaces. Redefining --color-abyss here also recolours the profile fills and the headline scrim inside the panel.
 - `.relief-sky`: Depth behind the terrain: a Sea Blue glow over the seamount, Signature Blue rising from the floor
 - `.relief`, `.occlude`: Each profile is filled with the page colour, so nearer profiles hide the ones behind
 - `.profile`: Profiles: hairlines in the line colour, fading with distance (--o), appearing far to near on load (--k)
-- `.glint`: The glints: short lights in the brand colours, Electric Cyan with a Sea Blue glow (Sea Blue in light mode). login.js starts them one by one, each on a profile picked at random and placed right after it, so nearer profiles still hide it. It sets the dash and the width (2 px on screen) and runs each one with Web Animations.
-- `.glint-dot`: Where a glint stops, its tail catches up into this dot at its tip; the dot blinks, then the line shoots out of it again (login.js)
+- `.glint`, `.glint-glow`, `.glint-wake`, `.glint-grad`: The glints: short lights in the brand colours, Electric Cyan (Sea Blue in light mode). Each is one line (.glint) stroked with its own gradient (.glint-grad): full at the head, fading smoothly to nothing at the tail, over a wider, fainter copy (.glint-glow) for its glow, with a long faint wake (.glint-wake) that tints the terrain line behind it. login.js starts them one by one, each on a profile picked at random and placed right after it, so nearer profiles still hide it, and draws every frame.
+- `.glint-dot`: Where a glint stops, its tail glides into its head and the line fades into this dot; the dot pulses, then the line grows out of it again (login.js)
+- `.glint-build`: What the dot builds: a small line drawing of an offshore structure (nine, see BUILDS in login.js) that draws itself from the dot, holds and fades away (login.js draws it in with stroke-dashoffset over pathLength 1)
 
 ## Dark and light mode
 

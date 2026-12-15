@@ -111,6 +111,7 @@
     --color-white: #fff;
     --spacing: 0.25rem;
     --container-md: 28rem;
+    --container-3xl: 48rem;
     --text-xs: 0.75rem;
     --text-xs--line-height: calc(1 / 0.75);
     --text-sm: 0.875rem;
@@ -119,10 +120,13 @@
     --text-base--line-height: calc(1.5 / 1);
     --text-lg: 1.125rem;
     --text-lg--line-height: calc(1.75 / 1.125);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
     --leading-tight: 1.25;
     --leading-relaxed: 1.625;
+    --radius-sm: 0.25rem;
     --radius-md: 0.375rem;
     --radius-lg: 0.5rem;
     --radius-xl: 0.75rem;
@@ -2197,6 +2201,855 @@
   [data-color-mode="light"] .logo-for-dark {
     display: none;
   }
+  .page-eyebrow {
+    font-size: 13px;
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    color: color-mix(in srgb, #EEF2F6 55%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-ice) 55%, transparent);
+    }
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      color: color-mix(in srgb, #EEF2F6 65%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, var(--color-ice) 65%, transparent);
+      }
+    }
+  }
+  .page-title {
+    font-size: 1.75rem;
+    --tw-leading: var(--leading-tight);
+    line-height: var(--leading-tight);
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    --tw-tracking: -0.01em;
+    letter-spacing: -0.01em;
+    font-stretch: 112%;
+  }
+  .page-lede {
+    margin-top: calc(var(--spacing) * 2);
+    max-width: var(--container-3xl);
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+    text-wrap: pretty;
+    color: color-mix(in srgb, #EEF2F6 65%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-ice) 65%, transparent);
+    }
+  }
+  .step-link {
+    position: relative;
+    display: flex;
+    height: calc(var(--spacing) * 12);
+    flex-shrink: 0;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    border-radius: var(--radius-lg);
+    padding-inline: calc(var(--spacing) * 3);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    color: color-mix(in srgb, #EEF2F6 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-ice) 60%, transparent);
+    }
+    outline-offset: -8px;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    &::after {
+      content: var(--tw-content);
+      position: absolute;
+    }
+    &::after {
+      content: var(--tw-content);
+      inset-inline: calc(var(--spacing) * 3);
+    }
+    &::after {
+      content: var(--tw-content);
+      bottom: 0px;
+    }
+    &::after {
+      content: var(--tw-content);
+      height: calc(var(--spacing) * 0.5);
+    }
+    &::after {
+      content: var(--tw-content);
+      border-radius: calc(infinity * 1px);
+    }
+    &::after {
+      content: var(--tw-content);
+      background-color: transparent;
+    }
+    &:hover {
+      @media (hover: hover) {
+        color: var(--color-ice);
+      }
+    }
+    &:hover {
+      @media (hover: hover) {
+        &::after {
+          content: var(--tw-content);
+          background-color: color-mix(in srgb, #EEF2F6 20%, transparent);
+          @supports (color: color-mix(in lab, red, red)) {
+            background-color: color-mix(in oklab, var(--color-ice) 20%, transparent);
+          }
+        }
+      }
+    }
+    &:focus-visible {
+      outline-style: var(--tw-outline-style);
+      outline-width: 2px;
+    }
+    &:focus-visible {
+      outline-color: var(--color-electric);
+    }
+    &[aria-current="page"] {
+      color: var(--color-ice);
+    }
+    &[aria-current="page"] {
+      &::after {
+        content: var(--tw-content);
+        background-color: var(--color-electric);
+      }
+    }
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      color: color-mix(in srgb, #EEF2F6 72%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, var(--color-ice) 72%, transparent);
+      }
+    }
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      &[aria-current="page"] {
+        &::after {
+          content: var(--tw-content);
+          background-color: var(--color-sea);
+        }
+      }
+    }
+  }
+  .step-num {
+    display: grid;
+    width: calc(var(--spacing) * 5);
+    height: calc(var(--spacing) * 5);
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: calc(infinity * 1px);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: color-mix(in srgb, #EEF2F6 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-ice) 20%, transparent);
+    }
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: color-mix(in srgb, #EEF2F6 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-ice) 70%, transparent);
+    }
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      border-color: color-mix(in srgb, #EEF2F6 25%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        border-color: color-mix(in oklab, var(--color-ice) 25%, transparent);
+      }
+    }
+  }
+  .step-link[aria-current="page"] .step-num {
+    border-color: var(--color-electric);
+    background-color: var(--color-electric);
+    color: var(--color-abyss);
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      border-color: var(--color-sea);
+    }
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      background-color: var(--color-sea);
+    }
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      color: var(--color-white);
+    }
+  }
+  .state-mark {
+    display: inline-grid;
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: calc(infinity * 1px);
+  }
+  .state-done {
+    background-color: color-mix(in srgb, #45D6C5 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-aqua) 15%, transparent);
+    }
+    color: var(--color-aqua);
+  }
+  .state-attention {
+    background-color: color-mix(in srgb, #F5B544 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-warn) 15%, transparent);
+    }
+    color: var(--color-warn);
+  }
+  .state-blocked {
+    background-color: color-mix(in srgb, #FF7A85 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-alert) 15%, transparent);
+    }
+    color: var(--color-alert);
+  }
+  .state-todo {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    --tw-border-style: dashed;
+    border-style: dashed;
+    border-color: color-mix(in srgb, #EEF2F6 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-ice) 30%, transparent);
+    }
+    color: color-mix(in srgb, #EEF2F6 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-ice) 40%, transparent);
+    }
+  }
+  .pill-sm {
+    height: calc(var(--spacing) * 6);
+    gap: calc(var(--spacing) * 1.5);
+    padding-inline: calc(var(--spacing) * 2.5);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .pill-info {
+    border-color: color-mix(in srgb, #00CCFF 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-electric) 30%, transparent);
+    }
+    background-color: color-mix(in srgb, #00CCFF 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-electric) 10%, transparent);
+    }
+    color: var(--color-electric);
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      border-color: color-mix(in srgb, #026BE3 30%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        border-color: color-mix(in oklab, var(--color-sea) 30%, transparent);
+      }
+    }
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      background-color: color-mix(in srgb, #026BE3 7.000000000000001%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--color-sea) 7.000000000000001%, transparent);
+      }
+    }
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      color: var(--color-sea);
+    }
+  }
+  .pill-unknown {
+    --tw-border-style: dashed;
+    border-style: dashed;
+    border-color: color-mix(in srgb, #EEF2F6 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-ice) 25%, transparent);
+    }
+    color: color-mix(in srgb, #EEF2F6 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-ice) 70%, transparent);
+    }
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      color: color-mix(in srgb, #EEF2F6 80%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, var(--color-ice) 80%, transparent);
+      }
+    }
+    background-image: repeating-linear-gradient(135deg, color-mix(in srgb, #EEF2F6 9%, transparent) 0 2px, transparent 2px 6px);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-ice) 9%, transparent) 0 2px, transparent 2px 6px);
+    }
+  }
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: calc(var(--spacing) * 3);
+    row-gap: calc(var(--spacing) * 2);
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+    border-color: color-mix(in srgb, #EEF2F6 7.000000000000001%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-ice) 7.000000000000001%, transparent);
+    }
+    padding-inline: calc(var(--spacing) * 5);
+    padding-block: calc(var(--spacing) * 4);
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      border-color: color-mix(in srgb, #EEF2F6 10%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        border-color: color-mix(in oklab, var(--color-ice) 10%, transparent);
+      }
+    }
+  }
+  .panel-sub {
+    margin-top: calc(var(--spacing) * 0.5);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    color: color-mix(in srgb, #EEF2F6 55%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-ice) 55%, transparent);
+    }
+  }
+  .tbl {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .tbl th {
+    position: sticky;
+    top: 0px;
+    z-index: 1;
+    background-color: var(--color-trench);
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 2.5);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    color: color-mix(in srgb, #EEF2F6 55%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-ice) 55%, transparent);
+    }
+    --tw-shadow: inset 0 -1px 0 var(--tw-shadow-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-shadow-color: color-mix(in srgb, #EEF2F6 8%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-ice) 8%, transparent) var(--tw-shadow-alpha), transparent);
+    }
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      color: color-mix(in srgb, #EEF2F6 70%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, var(--color-ice) 70%, transparent);
+      }
+    }
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      --tw-shadow-color: color-mix(in srgb, #EEF2F6 12%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-ice) 12%, transparent) var(--tw-shadow-alpha), transparent);
+      }
+    }
+  }
+  .tbl td {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+    border-color: color-mix(in srgb, #EEF2F6 6%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-ice) 6%, transparent);
+    }
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 3);
+    vertical-align: top;
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      border-color: color-mix(in srgb, #EEF2F6 9%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        border-color: color-mix(in oklab, var(--color-ice) 9%, transparent);
+      }
+    }
+  }
+  .tbl tbody tr:first-child td {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 0px;
+  }
+  .tbl tbody tr[data-row] {
+    cursor: pointer;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    &:hover {
+      @media (hover: hover) {
+        background-color: color-mix(in srgb, #EEF2F6 3%, transparent);
+        @supports (color: color-mix(in lab, red, red)) {
+          background-color: color-mix(in oklab, var(--color-ice) 3%, transparent);
+        }
+      }
+    }
+    &[aria-selected="true"] {
+      background-color: color-mix(in srgb, #026BE3 10%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--color-sea) 10%, transparent);
+      }
+    }
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      &[aria-selected="true"] {
+        background-color: color-mix(in srgb, #026BE3 6%, transparent);
+        @supports (color: color-mix(in lab, red, red)) {
+          background-color: color-mix(in oklab, var(--color-sea) 6%, transparent);
+        }
+      }
+    }
+  }
+  .tbl .num {
+    text-align: right;
+    font-family: var(--font-mono);
+    --tw-numeric-spacing: tabular-nums;
+    font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );
+  }
+  .tbl tbody th {
+    position: static;
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+    border-color: color-mix(in srgb, #EEF2F6 6%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-ice) 6%, transparent);
+    }
+    background-color: transparent;
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 3);
+    text-align: left;
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    color: color-mix(in srgb, #EEF2F6 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-ice) 70%, transparent);
+    }
+    --tw-shadow: 0 0 #0000;
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      border-color: color-mix(in srgb, #EEF2F6 9%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        border-color: color-mix(in oklab, var(--color-ice) 9%, transparent);
+      }
+    }
+  }
+  .tbl tbody tr:first-child th {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 0px;
+  }
+  .callout {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(var(--spacing) * 3);
+    border-radius: var(--radius-xl);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 3.5);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .callout-info {
+    border-color: color-mix(in srgb, #00CCFF 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-electric) 25%, transparent);
+    }
+    background-color: color-mix(in srgb, #00CCFF 6%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-electric) 6%, transparent);
+    }
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      border-color: color-mix(in srgb, #026BE3 25%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        border-color: color-mix(in oklab, var(--color-sea) 25%, transparent);
+      }
+    }
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      background-color: color-mix(in srgb, #026BE3 5%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--color-sea) 5%, transparent);
+      }
+    }
+  }
+  .callout-warn {
+    border-color: color-mix(in srgb, #F5B544 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-warn) 30%, transparent);
+    }
+    background-color: color-mix(in srgb, #F5B544 7.000000000000001%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-warn) 7.000000000000001%, transparent);
+    }
+  }
+  .callout-alert {
+    border-color: color-mix(in srgb, #FF7A85 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-alert) 30%, transparent);
+    }
+    background-color: color-mix(in srgb, #FF7A85 7.000000000000001%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-alert) 7.000000000000001%, transparent);
+    }
+  }
+  .callout-ok {
+    border-color: color-mix(in srgb, #45D6C5 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-aqua) 30%, transparent);
+    }
+    background-color: color-mix(in srgb, #45D6C5 7.000000000000001%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-aqua) 7.000000000000001%, transparent);
+    }
+  }
+  .chip {
+    display: inline-flex;
+    height: calc(var(--spacing) * 8);
+    cursor: pointer;
+    align-items: center;
+    gap: calc(var(--spacing) * 1.5);
+    border-radius: calc(infinity * 1px);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: color-mix(in srgb, #EEF2F6 12%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-ice) 12%, transparent);
+    }
+    background-color: color-mix(in srgb, #EEF2F6 3%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-ice) 3%, transparent);
+    }
+    padding-inline: calc(var(--spacing) * 3);
+    font-size: 13px;
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    color: color-mix(in srgb, #EEF2F6 75%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-ice) 75%, transparent);
+    }
+    outline-offset: 2px;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    &:hover {
+      @media (hover: hover) {
+        border-color: color-mix(in srgb, #EEF2F6 25%, transparent);
+        @supports (color: color-mix(in lab, red, red)) {
+          border-color: color-mix(in oklab, var(--color-ice) 25%, transparent);
+        }
+      }
+    }
+    &:hover {
+      @media (hover: hover) {
+        color: var(--color-ice);
+      }
+    }
+    &:focus-visible {
+      outline-style: var(--tw-outline-style);
+      outline-width: 2px;
+    }
+    &:focus-visible {
+      outline-color: var(--color-electric);
+    }
+    &[aria-pressed="true"] {
+      border-color: color-mix(in srgb, #00CCFF 60%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        border-color: color-mix(in oklab, var(--color-electric) 60%, transparent);
+      }
+    }
+    &[aria-pressed="true"] {
+      background-color: color-mix(in srgb, #026BE3 15%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--color-sea) 15%, transparent);
+      }
+    }
+    &[aria-pressed="true"] {
+      color: var(--color-ice);
+    }
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      border-color: color-mix(in srgb, #EEF2F6 15%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        border-color: color-mix(in oklab, var(--color-ice) 15%, transparent);
+      }
+    }
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      background-color: var(--color-trench);
+    }
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      &[aria-pressed="true"] {
+        border-color: var(--color-sea);
+      }
+    }
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      &[aria-pressed="true"] {
+        background-color: color-mix(in srgb, #026BE3 8%, transparent);
+        @supports (color: color-mix(in lab, red, red)) {
+          background-color: color-mix(in oklab, var(--color-sea) 8%, transparent);
+        }
+      }
+    }
+  }
+  .chip-count {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: color-mix(in srgb, #EEF2F6 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-ice) 50%, transparent);
+    }
+  }
+  .kv {
+    display: grid;
+    grid-template-columns: minmax(7rem,auto) minmax(0,1fr);
+    column-gap: calc(var(--spacing) * 4);
+    row-gap: calc(var(--spacing) * 2.5);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .kv dt {
+    color: color-mix(in srgb, #EEF2F6 55%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-ice) 55%, transparent);
+    }
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      color: color-mix(in srgb, #EEF2F6 65%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, var(--color-ice) 65%, transparent);
+      }
+    }
+  }
+  .kv dd {
+    min-width: 0px;
+    color: var(--color-ice);
+  }
+  .stat-value {
+    margin-top: var(--spacing);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+    --tw-leading: 1;
+    line-height: 1;
+    color: var(--color-ice);
+    --tw-numeric-spacing: tabular-nums;
+    font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );
+  }
+  .link {
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-electric);
+    text-underline-offset: 2px;
+    outline-offset: 2px;
+    &:hover {
+      @media (hover: hover) {
+        text-decoration-line: underline;
+      }
+    }
+    &:focus-visible {
+      outline-style: var(--tw-outline-style);
+      outline-width: 2px;
+    }
+    &:focus-visible {
+      outline-color: var(--color-electric);
+    }
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      color: var(--color-sea);
+    }
+  }
+  .badge-dot {
+    position: absolute;
+    top: calc(var(--spacing) * -0.5);
+    right: calc(var(--spacing) * -0.5);
+    display: grid;
+    height: calc(var(--spacing) * 4);
+    min-width: calc(var(--spacing) * 4);
+    place-items: center;
+    border-radius: calc(infinity * 1px);
+    background-color: var(--color-alert);
+    padding-inline: var(--spacing);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    --tw-leading: 1;
+    line-height: 1;
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-white);
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--color-abyss);
+  }
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-inline: calc(var(--spacing) * 6);
+    padding-block: calc(var(--spacing) * 10);
+    text-align: center;
+  }
+  .empty-icon {
+    display: grid;
+    width: calc(var(--spacing) * 12);
+    height: calc(var(--spacing) * 12);
+    place-items: center;
+    border-radius: var(--radius-2xl);
+    background-color: color-mix(in srgb, #EEF2F6 5%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-ice) 5%, transparent);
+    }
+    color: color-mix(in srgb, #EEF2F6 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-ice) 50%, transparent);
+    }
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      background-color: color-mix(in srgb, #EEF2F6 4%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--color-ice) 4%, transparent);
+      }
+    }
+  }
+  .drawer {
+    position: fixed;
+    inset-block: 0px;
+    right: 0px;
+    z-index: 70;
+    display: flex;
+    width: min(28rem, 100vw);
+    flex-direction: column;
+    border-left-style: var(--tw-border-style);
+    border-left-width: 1px;
+    border-color: color-mix(in srgb, #EEF2F6 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-ice) 10%, transparent);
+    }
+    background-color: var(--color-hull);
+    color: var(--color-ice);
+    --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-shadow-color: color-mix(in srgb, #000 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-shade) 50%, transparent) var(--tw-shadow-alpha), transparent);
+    }
+    transition-property: transform, translate, scale, rotate;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    --tw-duration: 300ms;
+    transition-duration: 300ms;
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
+    @media (prefers-reduced-motion: reduce) {
+      transition-property: none;
+    }
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      border-color: color-mix(in srgb, #EEF2F6 12%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        border-color: color-mix(in oklab, var(--color-ice) 12%, transparent);
+      }
+    }
+  }
+  .drawer[aria-hidden="true"] {
+    pointer-events: none;
+    --tw-translate-x: 100%;
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .haz-1 {
+    color: var(--color-risk-medium);
+  }
+  .haz-2 {
+    color: var(--color-risk-high);
+  }
+  .haz-3 {
+    color: var(--color-risk-critical);
+  }
+  .swatch {
+    display: inline-block;
+    width: calc(var(--spacing) * 3);
+    height: calc(var(--spacing) * 3);
+    flex-shrink: 0;
+    border-radius: 3px;
+    background-color: currentcolor;
+  }
+  .swatch-nodata {
+    display: inline-block;
+    width: calc(var(--spacing) * 3);
+    height: calc(var(--spacing) * 3);
+    flex-shrink: 0;
+    border-radius: 3px;
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: color-mix(in srgb, #EEF2F6 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-ice) 40%, transparent);
+    }
+    background-image: repeating-linear-gradient(135deg, color-mix(in srgb, #EEF2F6 45%, transparent) 0 1px, transparent 1px 3px);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-ice) 45%, transparent) 0 1px, transparent 1px 3px);
+    }
+  }
+  .watermark {
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .watermark > span {
+    rotate: calc(18deg * -1);
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    --tw-tracking: 0.2em;
+    letter-spacing: 0.2em;
+    white-space: nowrap;
+    color: color-mix(in srgb, #EEF2F6 5%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-ice) 5%, transparent);
+    }
+    text-transform: uppercase;
+    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
+      color: color-mix(in srgb, #EEF2F6 6%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, var(--color-ice) 6%, transparent);
+      }
+    }
+  }
+}
+.sgr-map {
+  --map-sea: #0B1420;
+  --map-land: #1A2230;
+  --map-land-line: rgb(238 242 246 / 0.22);
+  --map-label: rgb(238 242 246 / 0.55);
+}
+[data-color-mode="light"] .sgr-map {
+  --map-sea: #E4ECF3;
+  --map-land: #F7F7F4;
+  --map-land-line: rgb(14 23 38 / 0.25);
+  --map-label: rgb(14 23 38 / 0.6);
+}
+.sgr-map > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.sgr-map .grab {
+  cursor: grab;
+}
+.sgr-map .grab:active {
+  cursor: grabbing;
+}
+.sgr-map .nodata {
+  fill: url(#sgr-hatch);
+}
+.sgr-map .anchor-handle {
+  cursor: grab;
+}
+.sgr-map .anchor-handle:focus-visible {
+  outline: none;
+}
+.sgr-map .anchor-handle:focus-visible circle.ring {
+  stroke: var(--color-electric);
+  stroke-width: 3;
 }
 @layer utilities {
   [class~="text-ice/35"] {
@@ -2299,32 +3152,43 @@
   animation: relief-in 0.9s ease-out both;
   animation-delay: calc(0.1s + var(--k) * 16ms);
 }
-.relief .glint {
+.relief .glint, .relief .glint-glow, .relief .glint-wake {
   fill: none;
-  stroke: var(--color-electric);
-  stroke-width: 2;
   stroke-linecap: round;
-  stroke-dasharray: 0 1;
   opacity: 0;
-  filter: drop-shadow(0 0 3px #026BE3);
+}
+.relief .glint-grad stop {
+  stop-color: var(--color-electric);
 }
 [data-color-mode="light"] .relief .profile {
   stroke-opacity: calc(var(--o) * 0.8);
 }
-[data-color-mode="light"] .relief .glint {
-  stroke: #026BE3;
-  filter: none;
+[data-color-mode="light"] .relief .glint-grad stop {
+  stop-color: #026BE3;
 }
 .relief .glint-dot {
   fill: var(--color-electric);
   opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  filter: drop-shadow(0 0 4px #026BE3) drop-shadow(0 0 2px var(--color-electric));
+  filter: drop-shadow(0 0 4px #026BE3);
 }
 [data-color-mode="light"] .relief .glint-dot {
   fill: #026BE3;
   filter: drop-shadow(0 0 3px rgb(2 107 227 / 0.5));
+}
+.relief .glint-build {
+  fill: none;
+  stroke: var(--color-electric);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  filter: drop-shadow(0 0 3px #026BE3);
+}
+[data-color-mode="light"] .relief .glint-build {
+  stroke: #026BE3;
+  filter: none;
 }
 @keyframes relief-in {
   from {
@@ -2335,7 +3199,7 @@
   .relief .profile {
     animation: none;
   }
-  .relief .glint, .relief .glint-dot {
+  .relief .glint, .relief .glint-glow, .relief .glint-wake, .relief .glint-dot, .relief .glint-build {
     display: none;
   }
 }
@@ -2490,6 +3354,26 @@
   syntax: "*";
   inherits: false;
 }
+@property --tw-ordinal {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-slashed-zero {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-figure {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-spacing {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-fraction {
+  syntax: "*";
+  inherits: false;
+}
 @keyframes beacon {
   0% {
     transform: scale(1);
@@ -2537,6 +3421,11 @@
       --tw-tracking: initial;
       --tw-duration: initial;
       --tw-ease: initial;
+      --tw-ordinal: initial;
+      --tw-slashed-zero: initial;
+      --tw-numeric-figure: initial;
+      --tw-numeric-spacing: initial;
+      --tw-numeric-fraction: initial;
     }
   }
 }
@@ -7328,6 +8217,126 @@ One primary action: New study. Add it to the main navigation first.</code></pre>
 <span class="w">  </span><span class="o">[</span><span class="nt">data-color-mode</span><span class="o">=</span><span class="s2">"light"</span><span class="o">]</span><span class="w"> </span><span class="p">.</span><span class="nc">logo-for-dark</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 <span class="p">}</span>
 
+<span class="c">/* ── Workspace (every page after login) ─────────────────────────────────────</span>
+<span class="c">   The same shell as AIROV (sticky header, nav links, user menu), plus Smart GeoRisk's own context bar:</span>
+<span class="c">   on study pages it names the study and shows the seven workflow steps, each with its state. */</span>
+<span class="p">@</span><span class="k">layer</span><span class="w"> </span><span class="nt">components</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c">/* Page heading: eyebrow, title, one sentence on what the page is for, actions on the right */</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">page-eyebrow</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">text-[13px]</span><span class="w"> </span><span class="err">font-medium</span><span class="w"> </span><span class="err">text-ice/55</span><span class="w"> </span><span class="n">light</span><span class="p">:</span><span class="kc">text</span><span class="o">-</span><span class="n">ice</span><span class="o">/</span><span class="mi">65</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">page-title</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">text-[1.75rem]</span><span class="w"> </span><span class="err">leading-tight</span><span class="w"> </span><span class="err">font-semibold</span><span class="w"> </span><span class="err">tracking-[-0.01em]</span><span class="w"> </span><span class="err">[</span><span class="k">font-stretch</span><span class="p">:</span><span class="mi">112</span><span class="kt">%</span><span class="p">];</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">page-lede</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">mt-2</span><span class="w"> </span><span class="err">max-w-3xl</span><span class="w"> </span><span class="err">text-base</span><span class="w"> </span><span class="err">leading-relaxed</span><span class="w"> </span><span class="err">text-pretty</span><span class="w"> </span><span class="err">text-ice/65</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c">/* Context bar steps: like .nav-link, a full-height link with an underline for the current step */</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">step-link</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="err">@apply</span><span class="w"> </span><span class="err">relative</span><span class="w"> </span><span class="err">flex</span><span class="w"> </span><span class="err">h-12</span><span class="w"> </span><span class="err">shrink-0</span><span class="w"> </span><span class="err">items-center</span><span class="w"> </span><span class="err">gap-2</span><span class="w"> </span><span class="err">rounded-lg</span><span class="w"> </span><span class="err">px-3</span><span class="w"> </span><span class="err">text-sm</span><span class="w"> </span><span class="err">font-medium</span><span class="w"> </span><span class="err">whitespace-nowrap</span><span class="w"> </span><span class="err">text-ice/60</span><span class="w"> </span><span class="err">transition-colors</span>
+<span class="w">           </span><span class="err">outline-offset-[-8px]</span><span class="w"> </span><span class="n">hover</span><span class="p">:</span><span class="kc">text</span><span class="o">-</span><span class="n">ice</span><span class="w"> </span><span class="n">focus-visible</span><span class="o">:</span><span class="k">outline</span><span class="mi">-2</span><span class="w"> </span><span class="n">focus-visible</span><span class="o">:</span><span class="k">outline</span><span class="o">-</span><span class="n">electric</span>
+<span class="w">           </span><span class="n">after</span><span class="o">:</span><span class="kc">absolute</span><span class="w"> </span><span class="n">after</span><span class="o">:</span><span class="kc">inset</span><span class="o">-</span><span class="n">x-3</span><span class="w"> </span><span class="n">after</span><span class="o">:</span><span class="kc">bottom</span><span class="mi">-0</span><span class="w"> </span><span class="n">after</span><span class="o">:</span><span class="n">h-0</span><span class="mf">.5</span><span class="w"> </span><span class="n">after</span><span class="o">:</span><span class="n">rounded-full</span><span class="w"> </span><span class="n">after</span><span class="o">:</span><span class="n">bg-transparent</span><span class="w"> </span><span class="n">hover</span><span class="o">:</span><span class="n">after</span><span class="o">:</span><span class="n">bg-ice</span><span class="o">/</span><span class="mi">20</span>
+<span class="w">           </span><span class="n">aria-</span><span class="p">[</span><span class="n">current</span><span class="o">=</span><span class="kc">page</span><span class="p">]</span><span class="o">:</span><span class="kc">text</span><span class="o">-</span><span class="n">ice</span><span class="w"> </span><span class="n">aria-</span><span class="p">[</span><span class="n">current</span><span class="o">=</span><span class="kc">page</span><span class="p">]</span><span class="o">:</span><span class="n">after</span><span class="o">:</span><span class="n">bg-electric</span>
+<span class="w">           </span><span class="n">light</span><span class="o">:</span><span class="kc">text</span><span class="o">-</span><span class="n">ice</span><span class="o">/</span><span class="mi">72</span><span class="w"> </span><span class="n">light</span><span class="o">:</span><span class="n">aria-</span><span class="p">[</span><span class="n">current</span><span class="o">=</span><span class="kc">page</span><span class="p">]</span><span class="o">:</span><span class="n">after</span><span class="o">:</span><span class="n">bg-sea</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">step-num</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="err">@apply</span><span class="w"> </span><span class="err">grid</span><span class="w"> </span><span class="err">size-5</span><span class="w"> </span><span class="err">shrink-0</span><span class="w"> </span><span class="err">place-items-center</span><span class="w"> </span><span class="err">rounded-full</span><span class="w"> </span><span class="err">border</span><span class="w"> </span><span class="err">border-ice/20</span><span class="w"> </span><span class="err">font-mono</span><span class="w"> </span><span class="err">text-[11px]</span><span class="w"> </span><span class="err">text-ice/70</span><span class="w"> </span><span class="n">light</span><span class="p">:</span><span class="k">border</span><span class="o">-</span><span class="n">ice</span><span class="o">/</span><span class="mi">25</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">step-link</span><span class="o">[</span><span class="nt">aria-current</span><span class="o">=</span><span class="s2">"page"</span><span class="o">]</span><span class="w"> </span><span class="p">.</span><span class="nc">step-num</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">border-electric</span><span class="w"> </span><span class="err">bg-electric</span><span class="w"> </span><span class="err">text-abyss</span><span class="w"> </span><span class="n">light</span><span class="p">:</span><span class="k">border</span><span class="o">-</span><span class="n">sea</span><span class="w"> </span><span class="n">light</span><span class="o">:</span><span class="n">bg-sea</span><span class="w"> </span><span class="n">light</span><span class="o">:</span><span class="kc">text</span><span class="o">-</span><span class="kc">white</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c">/* State marks for steps, checks and tasks: the same four everywhere. Colour is never the only cue: each has its own shape. */</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">state-mark</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">inline-grid</span><span class="w"> </span><span class="err">size-4</span><span class="w"> </span><span class="err">shrink-0</span><span class="w"> </span><span class="err">place-items-center</span><span class="w"> </span><span class="err">rounded-full</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">state-done</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">bg-aqua/15</span><span class="w"> </span><span class="err">text-aqua</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">state-attention</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">bg-warn/15</span><span class="w"> </span><span class="err">text-warn</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">state-blocked</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">bg-alert/15</span><span class="w"> </span><span class="err">text-alert</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">state-todo</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">border</span><span class="w"> </span><span class="err">border-dashed</span><span class="w"> </span><span class="err">border-ice/30</span><span class="w"> </span><span class="err">text-ice/40</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c">/* Small pills for tables and dense lists */</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">pill-sm</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">h-6</span><span class="w"> </span><span class="err">gap-1.5</span><span class="w"> </span><span class="err">px-2.5</span><span class="w"> </span><span class="err">text-xs</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">pill-info</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">border-electric/30</span><span class="w"> </span><span class="err">bg-electric/10</span><span class="w"> </span><span class="err">text-electric</span><span class="w"> </span><span class="n">light</span><span class="p">:</span><span class="k">border</span><span class="o">-</span><span class="n">sea</span><span class="o">/</span><span class="mi">30</span><span class="w"> </span><span class="n">light</span><span class="o">:</span><span class="n">bg-sea</span><span class="o">/</span><span class="p">[</span><span class="mf">0.07</span><span class="p">]</span><span class="w"> </span><span class="n">light</span><span class="o">:</span><span class="kc">text</span><span class="o">-</span><span class="n">sea</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="c">/* Hatched pill for "no data" and "unknown": never shown in a colour that could read as safe */</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">pill-unknown</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="err">@apply</span><span class="w"> </span><span class="err">border-dashed</span><span class="w"> </span><span class="err">border-ice/25</span><span class="w"> </span><span class="err">text-ice/70</span><span class="w"> </span><span class="n">light</span><span class="p">:</span><span class="kc">text</span><span class="o">-</span><span class="n">ice</span><span class="o">/</span><span class="mi">80</span><span class="p">;</span>
+<span class="w">    </span><span class="k">background-image</span><span class="p">:</span><span class="w"> </span><span class="nb">repeating-linear-gradient</span><span class="p">(</span><span class="mi">135</span><span class="kt">deg</span><span class="p">,</span><span class="w"> </span><span class="kc">color</span><span class="nv">-mix</span><span class="err">(</span><span class="n">in</span><span class="w"> </span><span class="n">srgb</span><span class="p">,</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--color-ice</span><span class="p">)</span><span class="w"> </span><span class="mi">9</span><span class="kt">%</span><span class="p">,</span><span class="w"> </span><span class="kc">transparent</span><span class="p">)</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="p">,</span><span class="w"> </span><span class="kc">transparent</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c">/* Panel header with a title and optional actions */</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">panel-head</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">flex</span><span class="w"> </span><span class="err">flex-wrap</span><span class="w"> </span><span class="err">items-center</span><span class="w"> </span><span class="err">justify-between</span><span class="w"> </span><span class="err">gap-x-3</span><span class="w"> </span><span class="err">gap-y-2</span><span class="w"> </span><span class="err">border-b</span><span class="w"> </span><span class="err">border-ice/[0.07]</span><span class="w"> </span><span class="err">px-5</span><span class="w"> </span><span class="err">py-4</span><span class="w"> </span><span class="n">light</span><span class="p">:</span><span class="k">border</span><span class="o">-</span><span class="n">ice</span><span class="o">/</span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">panel-sub</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">mt-0.5</span><span class="w"> </span><span class="err">text-sm</span><span class="w"> </span><span class="err">text-ice/55</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c">/* Tables */</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">tbl</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">w-full</span><span class="w"> </span><span class="err">border-collapse</span><span class="w"> </span><span class="err">text-left</span><span class="w"> </span><span class="err">text-sm</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">tbl</span><span class="w"> </span><span class="nt">th</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">sticky</span><span class="w"> </span><span class="err">top-0</span><span class="w"> </span><span class="err">z-[1]</span><span class="w"> </span><span class="err">bg-trench</span><span class="w"> </span><span class="err">px-4</span><span class="w"> </span><span class="err">py-2.5</span><span class="w"> </span><span class="err">text-xs</span><span class="w"> </span><span class="err">font-medium</span><span class="w"> </span><span class="err">whitespace-nowrap</span><span class="w"> </span><span class="err">text-ice/55</span><span class="w"> </span><span class="err">shadow-[inset_0_-1px_0]</span><span class="w"> </span><span class="err">shadow-ice/[0.08]</span><span class="w"> </span><span class="n">light</span><span class="p">:</span><span class="kc">text</span><span class="o">-</span><span class="n">ice</span><span class="o">/</span><span class="mi">70</span><span class="w"> </span><span class="n">light</span><span class="o">:</span><span class="n">shadow-ice</span><span class="o">/</span><span class="mi">12</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">tbl</span><span class="w"> </span><span class="nt">td</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">border-t</span><span class="w"> </span><span class="err">border-ice/[0.06]</span><span class="w"> </span><span class="err">px-4</span><span class="w"> </span><span class="err">py-3</span><span class="w"> </span><span class="err">align-top</span><span class="w"> </span><span class="n">light</span><span class="p">:</span><span class="k">border</span><span class="o">-</span><span class="n">ice</span><span class="o">/</span><span class="p">[</span><span class="mf">0.09</span><span class="p">];</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">tbl</span><span class="w"> </span><span class="nt">tbody</span><span class="w"> </span><span class="nt">tr</span><span class="p">:</span><span class="nd">first-child</span><span class="w"> </span><span class="nt">td</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">border-t-0</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">tbl</span><span class="w"> </span><span class="nt">tbody</span><span class="w"> </span><span class="nt">tr</span><span class="o">[</span><span class="nt">data-row</span><span class="o">]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">cursor-pointer</span><span class="w"> </span><span class="err">transition-colors</span><span class="w"> </span><span class="n">hover</span><span class="p">:</span><span class="n">bg-ice</span><span class="o">/</span><span class="p">[</span><span class="mf">0.03</span><span class="p">]</span><span class="w"> </span><span class="n">aria-selected</span><span class="o">:</span><span class="n">bg-sea</span><span class="o">/</span><span class="mi">10</span><span class="w"> </span><span class="n">light</span><span class="o">:</span><span class="n">aria-selected</span><span class="o">:</span><span class="n">bg-sea</span><span class="o">/</span><span class="p">[</span><span class="mf">0.06</span><span class="p">];</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">tbl</span><span class="w"> </span><span class="p">.</span><span class="nc">num</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">text-right</span><span class="w"> </span><span class="err">font-mono</span><span class="w"> </span><span class="err">tabular-nums</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">tbl</span><span class="w"> </span><span class="nt">tbody</span><span class="w"> </span><span class="nt">th</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">static</span><span class="w"> </span><span class="err">border-t</span><span class="w"> </span><span class="err">border-ice/[0.06]</span><span class="w"> </span><span class="err">bg-transparent</span><span class="w"> </span><span class="err">px-4</span><span class="w"> </span><span class="err">py-3</span><span class="w"> </span><span class="err">text-left</span><span class="w"> </span><span class="err">text-sm</span><span class="w"> </span><span class="err">font-medium</span><span class="w"> </span><span class="err">whitespace-nowrap</span><span class="w"> </span><span class="err">text-ice/70</span><span class="w"> </span><span class="err">shadow-none</span><span class="w"> </span><span class="n">light</span><span class="p">:</span><span class="k">border</span><span class="o">-</span><span class="n">ice</span><span class="o">/</span><span class="p">[</span><span class="mf">0.09</span><span class="p">];</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">tbl</span><span class="w"> </span><span class="nt">tbody</span><span class="w"> </span><span class="nt">tr</span><span class="p">:</span><span class="nd">first-child</span><span class="w"> </span><span class="nt">th</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">border-t-0</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c">/* Callouts: one sentence of what is going on, one of what to do */</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">callout</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">flex</span><span class="w"> </span><span class="err">items-start</span><span class="w"> </span><span class="err">gap-3</span><span class="w"> </span><span class="err">rounded-xl</span><span class="w"> </span><span class="err">border</span><span class="w"> </span><span class="err">px-4</span><span class="w"> </span><span class="err">py-3.5</span><span class="w"> </span><span class="err">text-sm</span><span class="w"> </span><span class="err">leading-relaxed</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">callout-info</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">border-electric/25</span><span class="w"> </span><span class="err">bg-electric/[0.06]</span><span class="w"> </span><span class="n">light</span><span class="p">:</span><span class="k">border</span><span class="o">-</span><span class="n">sea</span><span class="o">/</span><span class="mi">25</span><span class="w"> </span><span class="n">light</span><span class="o">:</span><span class="n">bg-sea</span><span class="o">/</span><span class="p">[</span><span class="mf">0.05</span><span class="p">];</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">callout-warn</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">border-warn/30</span><span class="w"> </span><span class="err">bg-warn/[0.07]</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">callout-alert</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">border-alert/30</span><span class="w"> </span><span class="err">bg-alert/[0.07]</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">callout-ok</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">border-aqua/30</span><span class="w"> </span><span class="err">bg-aqua/[0.07]</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c">/* Filter chips (aria-pressed) and segmented controls */</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">chip</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="err">@apply</span><span class="w"> </span><span class="err">inline-flex</span><span class="w"> </span><span class="err">h-8</span><span class="w"> </span><span class="err">cursor-pointer</span><span class="w"> </span><span class="err">items-center</span><span class="w"> </span><span class="err">gap-1.5</span><span class="w"> </span><span class="err">rounded-full</span><span class="w"> </span><span class="err">border</span><span class="w"> </span><span class="err">border-ice/12</span><span class="w"> </span><span class="err">bg-ice/[0.03]</span><span class="w"> </span><span class="err">px-3</span><span class="w"> </span><span class="err">text-[13px]</span><span class="w"> </span><span class="err">font-medium</span><span class="w"> </span><span class="err">whitespace-nowrap</span><span class="w"> </span><span class="err">text-ice/75</span><span class="w"> </span><span class="err">transition-colors</span>
+<span class="w">           </span><span class="err">outline-offset-2</span><span class="w"> </span><span class="n">hover</span><span class="p">:</span><span class="k">border</span><span class="o">-</span><span class="n">ice</span><span class="o">/</span><span class="mi">25</span><span class="w"> </span><span class="n">hover</span><span class="o">:</span><span class="kc">text</span><span class="o">-</span><span class="n">ice</span><span class="w"> </span><span class="n">focus-visible</span><span class="o">:</span><span class="k">outline</span><span class="mi">-2</span><span class="w"> </span><span class="n">focus-visible</span><span class="o">:</span><span class="k">outline</span><span class="o">-</span><span class="n">electric</span>
+<span class="w">           </span><span class="n">aria-pressed</span><span class="o">:</span><span class="k">border</span><span class="o">-</span><span class="n">electric</span><span class="o">/</span><span class="mi">60</span><span class="w"> </span><span class="n">aria-pressed</span><span class="o">:</span><span class="n">bg-sea</span><span class="o">/</span><span class="mi">15</span><span class="w"> </span><span class="n">aria-pressed</span><span class="o">:</span><span class="kc">text</span><span class="o">-</span><span class="n">ice</span>
+<span class="w">           </span><span class="n">light</span><span class="o">:</span><span class="k">border</span><span class="o">-</span><span class="n">ice</span><span class="o">/</span><span class="mi">15</span><span class="w"> </span><span class="n">light</span><span class="o">:</span><span class="n">bg-trench</span><span class="w"> </span><span class="n">light</span><span class="o">:</span><span class="n">aria-pressed</span><span class="o">:</span><span class="k">border</span><span class="o">-</span><span class="n">sea</span><span class="w"> </span><span class="n">light</span><span class="o">:</span><span class="n">aria-pressed</span><span class="o">:</span><span class="n">bg-sea</span><span class="o">/</span><span class="p">[</span><span class="mf">0.08</span><span class="p">];</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">chip-count</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">font-mono</span><span class="w"> </span><span class="err">text-xs</span><span class="w"> </span><span class="err">text-ice/50</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c">/* Key–value list in a panel */</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">kv</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">grid</span><span class="w"> </span><span class="err">grid-cols-[minmax(7rem,auto)_minmax(0,1fr)]</span><span class="w"> </span><span class="err">gap-x-4</span><span class="w"> </span><span class="err">gap-y-2.5</span><span class="w"> </span><span class="err">text-sm</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">kv</span><span class="w"> </span><span class="nt">dt</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">text-ice/55</span><span class="w"> </span><span class="n">light</span><span class="p">:</span><span class="kc">text</span><span class="o">-</span><span class="n">ice</span><span class="o">/</span><span class="mi">65</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">kv</span><span class="w"> </span><span class="nt">dd</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">min-w-0</span><span class="w"> </span><span class="err">text-ice</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c">/* Figures in summary tiles */</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">stat-value</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">mt-1</span><span class="w"> </span><span class="err">font-mono</span><span class="w"> </span><span class="err">text-2xl</span><span class="w"> </span><span class="err">leading-none</span><span class="w"> </span><span class="err">text-ice</span><span class="w"> </span><span class="err">tabular-nums</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c">/* Inline link */</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">link</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">cursor-pointer</span><span class="w"> </span><span class="err">rounded-sm</span><span class="w"> </span><span class="err">font-medium</span><span class="w"> </span><span class="err">text-electric</span><span class="w"> </span><span class="err">underline-offset-2</span><span class="w"> </span><span class="err">outline-offset-2</span><span class="w"> </span><span class="n">hover</span><span class="p">:</span><span class="kc">underline</span><span class="w"> </span><span class="n">focus-visible</span><span class="o">:</span><span class="k">outline</span><span class="mi">-2</span><span class="w"> </span><span class="n">focus-visible</span><span class="o">:</span><span class="k">outline</span><span class="o">-</span><span class="n">electric</span><span class="w"> </span><span class="n">light</span><span class="o">:</span><span class="kc">text</span><span class="o">-</span><span class="n">sea</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c">/* Count badge on an icon button */</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">badge-dot</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">absolute</span><span class="w"> </span><span class="err">-top-0.5</span><span class="w"> </span><span class="err">-right-0.5</span><span class="w"> </span><span class="err">grid</span><span class="w"> </span><span class="err">h-4</span><span class="w"> </span><span class="err">min-w-4</span><span class="w"> </span><span class="err">place-items-center</span><span class="w"> </span><span class="err">rounded-full</span><span class="w"> </span><span class="err">bg-alert</span><span class="w"> </span><span class="err">px-1</span><span class="w"> </span><span class="err">font-mono</span><span class="w"> </span><span class="err">text-[10px]</span><span class="w"> </span><span class="err">leading-none</span><span class="w"> </span><span class="err">font-semibold</span><span class="w"> </span><span class="err">text-white</span><span class="w"> </span><span class="err">ring-2</span><span class="w"> </span><span class="err">ring-abyss</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c">/* Empty state */</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">empty</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">flex</span><span class="w"> </span><span class="err">flex-col</span><span class="w"> </span><span class="err">items-center</span><span class="w"> </span><span class="err">px-6</span><span class="w"> </span><span class="err">py-10</span><span class="w"> </span><span class="err">text-center</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">empty-icon</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">grid</span><span class="w"> </span><span class="err">size-12</span><span class="w"> </span><span class="err">place-items-center</span><span class="w"> </span><span class="err">rounded-2xl</span><span class="w"> </span><span class="err">bg-ice/[0.05]</span><span class="w"> </span><span class="err">text-ice/50</span><span class="w"> </span><span class="n">light</span><span class="p">:</span><span class="n">bg-ice</span><span class="o">/</span><span class="p">[</span><span class="mf">0.04</span><span class="p">];</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c">/* Right-hand drawer (the assistant) */</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">drawer</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="err">@apply</span><span class="w"> </span><span class="err">fixed</span><span class="w"> </span><span class="err">inset-y-0</span><span class="w"> </span><span class="err">right-0</span><span class="w"> </span><span class="err">z-[70]</span><span class="w"> </span><span class="err">flex</span><span class="w"> </span><span class="err">w-[min(28rem,100vw)]</span><span class="w"> </span><span class="err">flex-col</span><span class="w"> </span><span class="err">border-l</span><span class="w"> </span><span class="err">border-ice/10</span><span class="w"> </span><span class="err">bg-hull</span><span class="w"> </span><span class="err">text-ice</span><span class="w"> </span><span class="err">shadow-2xl</span><span class="w"> </span><span class="err">shadow-shade/50</span>
+<span class="w">           </span><span class="err">transition-transform</span><span class="w"> </span><span class="err">duration-300</span><span class="w"> </span><span class="err">ease-out</span><span class="w"> </span><span class="n">motion-reduce</span><span class="p">:</span><span class="k">transition</span><span class="o">-</span><span class="kc">none</span><span class="w"> </span><span class="n">light</span><span class="o">:</span><span class="k">border</span><span class="o">-</span><span class="n">ice</span><span class="o">/</span><span class="mi">12</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">drawer</span><span class="o">[</span><span class="nt">aria-hidden</span><span class="o">=</span><span class="s2">"true"</span><span class="o">]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">pointer-events-none</span><span class="w"> </span><span class="err">translate-x-full</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c">/* Hazard intensity (what is there and how severe) is a sequential amber scale, kept apart from the risk scale</span>
+<span class="c">     and from "no data", which is hatched. */</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">haz-1</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--color-risk-medium</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">haz-2</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--color-risk-high</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">haz-3</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--color-risk-critical</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">swatch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">inline-block</span><span class="w"> </span><span class="err">size-3</span><span class="w"> </span><span class="err">shrink-0</span><span class="w"> </span><span class="err">rounded-[3px]</span><span class="w"> </span><span class="err">bg-current</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">swatch-nodata</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="err">@apply</span><span class="w"> </span><span class="err">inline-block</span><span class="w"> </span><span class="err">size-3</span><span class="w"> </span><span class="err">shrink-0</span><span class="w"> </span><span class="err">rounded-[3px]</span><span class="w"> </span><span class="err">border</span><span class="w"> </span><span class="err">border-ice/40</span><span class="p">;</span>
+<span class="w">    </span><span class="k">background-image</span><span class="p">:</span><span class="w"> </span><span class="nb">repeating-linear-gradient</span><span class="p">(</span><span class="mi">135</span><span class="kt">deg</span><span class="p">,</span><span class="w"> </span><span class="kc">color</span><span class="nv">-mix</span><span class="err">(</span><span class="n">in</span><span class="w"> </span><span class="n">srgb</span><span class="p">,</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--color-ice</span><span class="p">)</span><span class="w"> </span><span class="mi">45</span><span class="kt">%</span><span class="p">,</span><span class="w"> </span><span class="kc">transparent</span><span class="p">)</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="p">,</span><span class="w"> </span><span class="kc">transparent</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="mi">3</span><span class="kt">px</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c">/* Watermark for illustrative results: on every map and result table that isn't governed */</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">watermark</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">pointer-events-none</span><span class="w"> </span><span class="err">absolute</span><span class="w"> </span><span class="err">inset-0</span><span class="w"> </span><span class="err">grid</span><span class="w"> </span><span class="err">place-items-center</span><span class="w"> </span><span class="err">overflow-hidden</span><span class="w"> </span><span class="err">select-none</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">watermark</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nt">span</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">-rotate-[18deg]</span><span class="w"> </span><span class="err">text-[clamp(1.5rem,4vw,3rem)]</span><span class="w"> </span><span class="err">font-semibold</span><span class="w"> </span><span class="err">tracking-[0.2em]</span><span class="w"> </span><span class="err">whitespace-nowrap</span><span class="w"> </span><span class="err">text-ice/[0.05]</span><span class="w"> </span><span class="err">uppercase</span><span class="w"> </span><span class="n">light</span><span class="p">:</span><span class="kc">text</span><span class="o">-</span><span class="n">ice</span><span class="o">/</span><span class="p">[</span><span class="mf">0.06</span><span class="p">];</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c">/* Map (inline SVG, drawn by map.js) */</span>
+<span class="p">.</span><span class="nc">sgr-map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">--map-sea</span><span class="p">:</span><span class="w"> </span><span class="mh">#0B1420</span><span class="p">;</span><span class="w"> </span><span class="nv">--map-land</span><span class="p">:</span><span class="w"> </span><span class="mh">#1A2230</span><span class="p">;</span><span class="w"> </span><span class="nv">--map-land-line</span><span class="p">:</span><span class="w"> </span><span class="nb">rgb</span><span class="p">(</span><span class="mi">238</span><span class="w"> </span><span class="mi">242</span><span class="w"> </span><span class="mi">246</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">0.22</span><span class="p">);</span><span class="w"> </span><span class="nv">--map-label</span><span class="p">:</span><span class="w"> </span><span class="nb">rgb</span><span class="p">(</span><span class="mi">238</span><span class="w"> </span><span class="mi">242</span><span class="w"> </span><span class="mi">246</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">0.55</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="o">[</span><span class="nt">data-color-mode</span><span class="o">=</span><span class="s2">"light"</span><span class="o">]</span><span class="w"> </span><span class="p">.</span><span class="nc">sgr-map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">--map-sea</span><span class="p">:</span><span class="w"> </span><span class="mh">#E4ECF3</span><span class="p">;</span><span class="w"> </span><span class="nv">--map-land</span><span class="p">:</span><span class="w"> </span><span class="mh">#F7F7F4</span><span class="p">;</span><span class="w"> </span><span class="nv">--map-land-line</span><span class="p">:</span><span class="w"> </span><span class="nb">rgb</span><span class="p">(</span><span class="mi">14</span><span class="w"> </span><span class="mi">23</span><span class="w"> </span><span class="mi">38</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">0.25</span><span class="p">);</span><span class="w"> </span><span class="nv">--map-label</span><span class="p">:</span><span class="w"> </span><span class="nb">rgb</span><span class="p">(</span><span class="mi">14</span><span class="w"> </span><span class="mi">23</span><span class="w"> </span><span class="mi">38</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">0.6</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">.</span><span class="nc">sgr-map</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nt">svg</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">block</span><span class="p">;</span><span class="w"> </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="kt">%</span><span class="p">;</span><span class="w"> </span><span class="k">height</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="kt">%</span><span class="p">;</span><span class="w"> </span><span class="n">touch-action</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">.</span><span class="nc">sgr-map</span><span class="w"> </span><span class="p">.</span><span class="nc">grab</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">cursor</span><span class="p">:</span><span class="w"> </span><span class="n">grab</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">.</span><span class="nc">sgr-map</span><span class="w"> </span><span class="p">.</span><span class="nc">grab</span><span class="p">:</span><span class="nd">active</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">cursor</span><span class="p">:</span><span class="w"> </span><span class="n">grabbing</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">.</span><span class="nc">sgr-map</span><span class="w"> </span><span class="p">.</span><span class="nc">nodata</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">fill</span><span class="p">:</span><span class="w"> </span><span class="nb">url</span><span class="p">(</span><span class="sx">#sgr-hatch</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">.</span><span class="nc">sgr-map</span><span class="w"> </span><span class="p">.</span><span class="nc">anchor-handle</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">cursor</span><span class="p">:</span><span class="w"> </span><span class="n">grab</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">.</span><span class="nc">sgr-map</span><span class="w"> </span><span class="p">.</span><span class="nc">anchor-handle</span><span class="p">:</span><span class="nd">focus-visible</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">outline</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">.</span><span class="nc">sgr-map</span><span class="w"> </span><span class="p">.</span><span class="nc">anchor-handle</span><span class="p">:</span><span class="nd">focus-visible</span><span class="w"> </span><span class="nt">circle</span><span class="p">.</span><span class="nc">ring</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">stroke</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--color-electric</span><span class="p">);</span><span class="w"> </span><span class="k">stroke-width</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
 <span class="c">/* Secondary text set with text-ice/NN gets a little more opacity, so even small text keeps</span>
 <span class="c">   at least 4.5:1 contrast on every surface it sits on (panels, raised controls, selected rows).</span>
 <span class="c">   Same specificity as the utility and later in the layer, so hover:/aria-* variants still win.</span>
@@ -7386,27 +8395,32 @@ One primary action: New study. Add it to the main navigation first.</code></pre>
 <span class="w">  </span><span class="k">fill</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span><span class="w"> </span><span class="k">stroke</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--relief-line</span><span class="p">);</span><span class="w"> </span><span class="k">stroke-opacity</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--o</span><span class="p">);</span><span class="w"> </span><span class="k">stroke-width</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">vector-effect</span><span class="p">:</span><span class="w"> </span><span class="n">non-scaling-stroke</span><span class="p">;</span>
 <span class="w">  </span><span class="k">animation</span><span class="p">:</span><span class="w"> </span><span class="n">relief-in</span><span class="w"> </span><span class="mf">0.9</span><span class="kt">s</span><span class="w"> </span><span class="kc">ease-out</span><span class="w"> </span><span class="kc">both</span><span class="p">;</span><span class="w"> </span><span class="k">animation-delay</span><span class="p">:</span><span class="w"> </span><span class="nb">calc</span><span class="p">(</span><span class="mf">0.1</span><span class="kt">s</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--k</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">16</span><span class="kt">ms</span><span class="p">);</span>
 <span class="p">}</span>
-<span class="c">/* The glints: short lights in the brand colours, Electric Cyan with a Sea Blue glow (Sea Blue in light mode).</span>
+<span class="c">/* The glints: short lights in the brand colours, Electric Cyan (Sea Blue in light mode). Each is one line (.glint)</span>
+<span class="c">   stroked with its own gradient (.glint-grad): full at the head, fading smoothly to nothing at the tail, over a wider,</span>
+<span class="c">   fainter copy (.glint-glow) for its glow, with a long faint wake (.glint-wake) that tints the terrain line behind it.</span>
 <span class="c">   login.js starts them one by one, each on a profile picked at random and placed right after it, so nearer profiles</span>
-<span class="c">   still hide it. It sets the dash and the width (2 px on screen) and runs each one with Web Animations. */</span>
-<span class="p">.</span><span class="nc">relief</span><span class="w"> </span><span class="p">.</span><span class="nc">glint</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="k">fill</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span><span class="w"> </span><span class="k">stroke</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--color-electric</span><span class="p">);</span><span class="w"> </span><span class="k">stroke-width</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="k">stroke-linecap</span><span class="p">:</span><span class="w"> </span><span class="kc">round</span><span class="p">;</span><span class="w"> </span><span class="k">stroke-dasharray</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="k">opacity</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">  </span><span class="k">filter</span><span class="p">:</span><span class="w"> </span><span class="nb">drop-shadow</span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">3</span><span class="kt">px</span><span class="w"> </span><span class="mh">#026BE3</span><span class="p">);</span>
-<span class="p">}</span>
+<span class="c">   still hide it, and draws every frame. */</span>
+<span class="p">.</span><span class="nc">relief</span><span class="w"> </span><span class="p">.</span><span class="nc">glint</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">relief</span><span class="w"> </span><span class="p">.</span><span class="nc">glint-glow</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">relief</span><span class="w"> </span><span class="p">.</span><span class="nc">glint-wake</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">fill</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span><span class="w"> </span><span class="k">stroke-linecap</span><span class="p">:</span><span class="w"> </span><span class="kc">round</span><span class="p">;</span><span class="w"> </span><span class="k">opacity</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">.</span><span class="nc">relief</span><span class="w"> </span><span class="p">.</span><span class="nc">glint-grad</span><span class="w"> </span><span class="nt">stop</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">stop-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--color-electric</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
 <span class="o">[</span><span class="nt">data-color-mode</span><span class="o">=</span><span class="s2">"light"</span><span class="o">]</span><span class="w"> </span><span class="p">.</span><span class="nc">relief</span><span class="w"> </span><span class="p">.</span><span class="nc">profile</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">stroke-opacity</span><span class="p">:</span><span class="w"> </span><span class="nb">calc</span><span class="p">(</span><span class="nf">var</span><span class="p">(</span><span class="nv">--o</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.8</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
-<span class="o">[</span><span class="nt">data-color-mode</span><span class="o">=</span><span class="s2">"light"</span><span class="o">]</span><span class="w"> </span><span class="p">.</span><span class="nc">relief</span><span class="w"> </span><span class="p">.</span><span class="nc">glint</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">stroke</span><span class="p">:</span><span class="w"> </span><span class="mh">#026BE3</span><span class="p">;</span><span class="w"> </span><span class="k">filter</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
-<span class="c">/* Where a glint stops, its tail catches up into this dot at its tip; the dot blinks, then the line shoots out of it again (login.js) */</span>
-<span class="p">.</span><span class="nc">relief</span><span class="w"> </span><span class="p">.</span><span class="nc">glint-dot</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="k">fill</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--color-electric</span><span class="p">);</span><span class="w"> </span><span class="k">opacity</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="k">transform-box</span><span class="p">:</span><span class="w"> </span><span class="kc">fill-box</span><span class="p">;</span><span class="w"> </span><span class="k">transform-origin</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
-<span class="w">  </span><span class="k">filter</span><span class="p">:</span><span class="w"> </span><span class="nb">drop-shadow</span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="w"> </span><span class="mh">#026BE3</span><span class="p">)</span><span class="w"> </span><span class="nb">drop-shadow</span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--color-electric</span><span class="p">));</span>
-<span class="p">}</span>
+<span class="o">[</span><span class="nt">data-color-mode</span><span class="o">=</span><span class="s2">"light"</span><span class="o">]</span><span class="w"> </span><span class="p">.</span><span class="nc">relief</span><span class="w"> </span><span class="p">.</span><span class="nc">glint-grad</span><span class="w"> </span><span class="nt">stop</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">stop-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#026BE3</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="c">/* Where a glint stops, its tail glides into its head and the line fades into this dot; the dot pulses, then the line</span>
+<span class="c">   grows out of it again (login.js) */</span>
+<span class="p">.</span><span class="nc">relief</span><span class="w"> </span><span class="p">.</span><span class="nc">glint-dot</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">fill</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--color-electric</span><span class="p">);</span><span class="w"> </span><span class="k">opacity</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="k">filter</span><span class="p">:</span><span class="w"> </span><span class="nb">drop-shadow</span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="w"> </span><span class="mh">#026BE3</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
 <span class="o">[</span><span class="nt">data-color-mode</span><span class="o">=</span><span class="s2">"light"</span><span class="o">]</span><span class="w"> </span><span class="p">.</span><span class="nc">relief</span><span class="w"> </span><span class="p">.</span><span class="nc">glint-dot</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">fill</span><span class="p">:</span><span class="w"> </span><span class="mh">#026BE3</span><span class="p">;</span><span class="w"> </span><span class="k">filter</span><span class="p">:</span><span class="w"> </span><span class="nb">drop-shadow</span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">3</span><span class="kt">px</span><span class="w"> </span><span class="nb">rgb</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="mi">107</span><span class="w"> </span><span class="mi">227</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">0.5</span><span class="p">));</span><span class="w"> </span><span class="p">}</span>
 
+<span class="c">/* What the dot builds: a small line drawing of an offshore structure (nine, see BUILDS in login.js) that draws itself from the dot,</span>
+<span class="c">   holds and fades away (login.js draws it in with stroke-dashoffset over pathLength 1) */</span>
+<span class="p">.</span><span class="nc">relief</span><span class="w"> </span><span class="p">.</span><span class="nc">glint-build</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">fill</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span><span class="w"> </span><span class="k">stroke</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--color-electric</span><span class="p">);</span><span class="w"> </span><span class="k">stroke-width</span><span class="p">:</span><span class="w"> </span><span class="mf">1.4</span><span class="p">;</span><span class="w"> </span><span class="k">stroke-linecap</span><span class="p">:</span><span class="w"> </span><span class="kc">round</span><span class="p">;</span><span class="w"> </span><span class="k">stroke-linejoin</span><span class="p">:</span><span class="w"> </span><span class="kc">round</span><span class="p">;</span>
+<span class="w">  </span><span class="k">stroke-dasharray</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="k">stroke-dashoffset</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="k">opacity</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="k">filter</span><span class="p">:</span><span class="w"> </span><span class="nb">drop-shadow</span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">3</span><span class="kt">px</span><span class="w"> </span><span class="mh">#026BE3</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="o">[</span><span class="nt">data-color-mode</span><span class="o">=</span><span class="s2">"light"</span><span class="o">]</span><span class="w"> </span><span class="p">.</span><span class="nc">relief</span><span class="w"> </span><span class="p">.</span><span class="nc">glint-build</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">stroke</span><span class="p">:</span><span class="w"> </span><span class="mh">#026BE3</span><span class="p">;</span><span class="w"> </span><span class="k">filter</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 <span class="p">@</span><span class="k">keyframes</span><span class="w"> </span><span class="nt">relief-in</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">from</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">opacity</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
 
 <span class="p">@</span><span class="k">media</span><span class="w"> </span><span class="o">(</span><span class="nt">prefers-reduced-motion</span><span class="o">:</span><span class="w"> </span><span class="nt">reduce</span><span class="o">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="p">.</span><span class="nc">relief</span><span class="w"> </span><span class="p">.</span><span class="nc">profile</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">animation</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
-<span class="w">  </span><span class="p">.</span><span class="nc">relief</span><span class="w"> </span><span class="p">.</span><span class="nc">glint</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">relief</span><span class="w"> </span><span class="p">.</span><span class="nc">glint-dot</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">relief</span><span class="w"> </span><span class="p">.</span><span class="nc">glint</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">relief</span><span class="w"> </span><span class="p">.</span><span class="nc">glint-glow</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">relief</span><span class="w"> </span><span class="p">.</span><span class="nc">glint-wake</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">relief</span><span class="w"> </span><span class="p">.</span><span class="nc">glint-dot</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">relief</span><span class="w"> </span><span class="p">.</span><span class="nc">glint-build</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 <span class="p">}</span></code></pre></div></div></section><section class="doc-sec" aria-labelledby="token-files-without-tailwind-sgr-css-h"><h2 id="token-files-without-tailwind-sgr-css"><a class="anchor" href="#token-files-without-tailwind-sgr-css" aria-label="Link to Without Tailwind: sgr.css"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></a><span id="token-files-without-tailwind-sgr-css-h">Without Tailwind: sgr.css</span></h2><p><code>css/sgr.css</code>: the same stylesheet compiled by Tailwind into plain CSS, so it needs nothing else. Link it once. Each component page shows its part under <strong>Without Tailwind</strong>.</p><p class="kit-row"><a class="btn btn-secondary btn-sm" href="css/sgr.css" download="sgr.css" data-download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span>Download sgr.css</span></a><a class="btn btn-ghost btn-sm" href="css/sgr.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Open</span></a></p></section><section class="doc-sec" aria-labelledby="token-files-mode-script-color-mode-js-h"><h2 id="token-files-mode-script-color-mode-js"><a class="anchor" href="#token-files-mode-script-color-mode-js" aria-label="Link to Mode script: color-mode.js"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></a><span id="token-files-mode-script-color-mode-js-h">Mode script: color-mode.js</span></h2><p><code>js/color-mode.js</code>: dark and light mode, the same script Smart GeoRisk uses. See <a href="#colour-mode">Dark and light mode</a>.</p></section><section class="doc-sec" aria-labelledby="token-files-tokens-only-tokens-css-h"><h2 id="token-files-tokens-only-tokens-css"><a class="anchor" href="#token-files-tokens-only-tokens-css" aria-label="Link to Tokens only: tokens.css"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></a><span id="token-files-tokens-only-tokens-css-h">Tokens only: tokens.css</span></h2><p><code>css/tokens.css</code>: just the CSS variables, dark and light, for a project that wants the colours and sizes but not the components.</p><div class="code-window" data-color-mode="dark"><div class="cw-head"><span class="cw-label">tokens.css</span><div class="cw-actions"><button type="button" class="btn btn-ghost btn-sm btn-icon cw-copy" aria-label="Copy code" data-tip="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div></div><div class="cw-pane" role="region" id="cw29-p0" aria-label="tokens.css code"><pre tabindex="0"><code class="hl"><span class="p">:</span><span class="nd">root</span><span class="o">,</span>
 <span class="o">[</span><span class="nt">data-color-mode</span><span class="o">=</span><span class="s2">"dark"</span><span class="o">]</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nv">--color-signature</span><span class="p">:</span><span class="w"> </span><span class="mh">#00338F</span><span class="p">;</span><span class="w">     </span><span class="c">/* Signature Blue */</span>
@@ -7679,9 +8693,9 @@ One primary action: New study. Add it to the main navigation first.</code></pre>
 <td>2px solid <code>color-electric</code> outline, 2px offset</td>
 </tr>
 </tbody>
-</table></div></section><section class="doc-sec" aria-labelledby="class-reference-other-classes-h"><h2 id="class-reference-other-classes"><a class="anchor" href="#class-reference-other-classes" aria-label="Link to Other classes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></a><span id="class-reference-other-classes-h">Other classes</span></h2><p>The rest of the classes in <code>tailwind/styles.css</code> and <code>css/sgr.css</code>, with what Smart GeoRisk uses them for: the login page's seabed relief and small helpers. This list is read from the stylesheet on every update.</p><div class="table-wrap"><table class=""><thead><tr><th scope="col">Classes</th><th scope="col">What they're for</th></tr></thead><tbody><tr><td><code>.scroll-thin</code></td><td>Small helpers</td></tr><tr><td><code>.logo-for-dark</code> <code>.logo-for-light</code></td><td>Logo that swaps with the mode: &lt;img class=&quot;logo-for-dark&quot;&gt; + &lt;img class=&quot;logo-for-light&quot;&gt;</td></tr><tr><td><code>.relief-panel</code></td><td>The brand panel is dark chocolate in dark mode; the sign-in side keeps the slate surfaces. Redefining --color-abyss here also recolours the profile fills and the headline scrim inside the panel.</td></tr><tr><td><code>.relief-sky</code></td><td>Depth behind the terrain: a Sea Blue glow over the seamount, Signature Blue rising from the floor</td></tr><tr><td><code>.relief</code> <code>.occlude</code></td><td>Each profile is filled with the page colour, so nearer profiles hide the ones behind</td></tr><tr><td><code>.profile</code></td><td>Profiles: hairlines in the line colour, fading with distance (--o), appearing far to near on load (--k)</td></tr><tr><td><code>.glint</code></td><td>The glints: short lights in the brand colours, Electric Cyan with a Sea Blue glow (Sea Blue in light mode). login.js starts them one by one, each on a profile picked at random and placed right after it, so nearer profiles still hide it. It sets the dash and the width (2 px on screen) and runs each one with Web Animations.</td></tr><tr><td><code>.glint-dot</code></td><td>Where a glint stops, its tail catches up into this dot at its tip; the dot blinks, then the line shoots out of it again (login.js)</td></tr></tbody></table></div></section><nav class="pager" aria-label="Previous and next page"><a class="pager-link prev" href="#token-files"><span class="pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Previous</span><span class="pager-title">Files</span></a><span></span></nav></div><aside class="toc" aria-label="On this page"><p class="toc-head">On this page</p><ul><li><a href="#class-reference-classes" data-toc="class-reference-classes">Classes</a></li><li><a href="#class-reference-other-classes" data-toc="class-reference-other-classes">Other classes</a></li></ul></aside></article>
+</table></div></section><section class="doc-sec" aria-labelledby="class-reference-other-classes-h"><h2 id="class-reference-other-classes"><a class="anchor" href="#class-reference-other-classes" aria-label="Link to Other classes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></a><span id="class-reference-other-classes-h">Other classes</span></h2><p>The rest of the classes in <code>tailwind/styles.css</code> and <code>css/sgr.css</code>, with what Smart GeoRisk uses them for: the login page's seabed relief and small helpers. This list is read from the stylesheet on every update.</p><div class="table-wrap"><table class=""><thead><tr><th scope="col">Classes</th><th scope="col">What they're for</th></tr></thead><tbody><tr><td><code>.scroll-thin</code></td><td>Small helpers</td></tr><tr><td><code>.logo-for-dark</code> <code>.logo-for-light</code></td><td>Logo that swaps with the mode: &lt;img class=&quot;logo-for-dark&quot;&gt; + &lt;img class=&quot;logo-for-light&quot;&gt;</td></tr><tr><td><code>.page-eyebrow</code> <code>.page-title</code> <code>.page-lede</code></td><td>Page heading: eyebrow, title, one sentence on what the page is for, actions on the right</td></tr><tr><td><code>.step-link</code> <code>.step-num</code></td><td>Context bar steps: like .nav-link, a full-height link with an underline for the current step</td></tr><tr><td><code>.state-mark</code> <code>.state-done</code> <code>.state-attention</code> <code>.state-blocked</code> <code>.state-todo</code></td><td>State marks for steps, checks and tasks: the same four everywhere. Colour is never the only cue: each has its own shape.</td></tr><tr><td><code>.pill-sm</code> <code>.pill-info</code></td><td>Small pills for tables and dense lists</td></tr><tr><td><code>.pill-unknown</code></td><td>Hatched pill for &quot;no data&quot; and &quot;unknown&quot;: never shown in a colour that could read as safe</td></tr><tr><td><code>.panel-head</code> <code>.panel-sub</code></td><td>Panel header with a title and optional actions</td></tr><tr><td><code>.tbl</code> <code>.num</code></td><td>Tables</td></tr><tr><td><code>.callout</code> <code>.callout-info</code> <code>.callout-warn</code> <code>.callout-alert</code> <code>.callout-ok</code></td><td>Callouts: one sentence of what is going on, one of what to do</td></tr><tr><td><code>.chip</code> <code>.chip-count</code></td><td>Filter chips (aria-pressed) and segmented controls</td></tr><tr><td><code>.kv</code></td><td>Key–value list in a panel</td></tr><tr><td><code>.stat-value</code></td><td>Figures in summary tiles</td></tr><tr><td><code>.link</code></td><td>Inline link</td></tr><tr><td><code>.badge-dot</code></td><td>Count badge on an icon button</td></tr><tr><td><code>.empty</code> <code>.empty-icon</code></td><td>Empty state</td></tr><tr><td><code>.drawer</code></td><td>Right-hand drawer (the assistant)</td></tr><tr><td><code>.haz-1</code> <code>.haz-2</code> <code>.haz-3</code> <code>.swatch</code> <code>.swatch-nodata</code></td><td>Hazard intensity (what is there and how severe) is a sequential amber scale, kept apart from the risk scale and from &quot;no data&quot;, which is hatched.</td></tr><tr><td><code>.watermark</code></td><td>Watermark for illustrative results: on every map and result table that isn&#x27;t governed</td></tr><tr><td><code>.sgr-map</code> <code>.grab</code> <code>.nodata</code> <code>.anchor-handle</code> <code>.ring</code></td><td>Map (inline SVG, drawn by map.js)</td></tr><tr><td><code>.relief-panel</code></td><td>The brand panel is dark chocolate in dark mode; the sign-in side keeps the slate surfaces. Redefining --color-abyss here also recolours the profile fills and the headline scrim inside the panel.</td></tr><tr><td><code>.relief-sky</code></td><td>Depth behind the terrain: a Sea Blue glow over the seamount, Signature Blue rising from the floor</td></tr><tr><td><code>.relief</code> <code>.occlude</code></td><td>Each profile is filled with the page colour, so nearer profiles hide the ones behind</td></tr><tr><td><code>.profile</code></td><td>Profiles: hairlines in the line colour, fading with distance (--o), appearing far to near on load (--k)</td></tr><tr><td><code>.glint</code> <code>.glint-glow</code> <code>.glint-wake</code> <code>.glint-grad</code></td><td>The glints: short lights in the brand colours, Electric Cyan (Sea Blue in light mode). Each is one line (.glint) stroked with its own gradient (.glint-grad): full at the head, fading smoothly to nothing at the tail, over a wider, fainter copy (.glint-glow) for its glow, with a long faint wake (.glint-wake) that tints the terrain line behind it. login.js starts them one by one, each on a profile picked at random and placed right after it, so nearer profiles still hide it, and draws every frame.</td></tr><tr><td><code>.glint-dot</code></td><td>Where a glint stops, its tail glides into its head and the line fades into this dot; the dot pulses, then the line grows out of it again (login.js)</td></tr><tr><td><code>.glint-build</code></td><td>What the dot builds: a small line drawing of an offshore structure (nine, see BUILDS in login.js) that draws itself from the dot, holds and fades away (login.js draws it in with stroke-dashoffset over pathLength 1)</td></tr></tbody></table></div></section><nav class="pager" aria-label="Previous and next page"><a class="pager-link prev" href="#token-files"><span class="pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Previous</span><span class="pager-title">Files</span></a><span></span></nav></div><aside class="toc" aria-label="On this page"><p class="toc-head">On this page</p><ul><li><a href="#class-reference-classes" data-toc="class-reference-classes">Classes</a></li><li><a href="#class-reference-other-classes" data-toc="class-reference-other-classes">Other classes</a></li></ul></aside></article>
     <footer class="foot"><img class="logo-for-dark" src="img/sgr-symbol-reversed.svg" alt=""><img class="logo-for-light" src="img/sgr-symbol.svg" alt="">
-      <span>Smart GeoRisk Design Docs v1.0 · Latest update: 14 Dec 2026</span></footer>
+      <span>Smart GeoRisk Design Docs v1.0 · Latest update: 15 Dec 2026</span></footer>
   </main>
 </div>
 <div class="search-layer" data-search hidden>
